@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing engine, a demo build by Parshwa Panchiwala</title>
+<meta name="description" content="One product sheet and raw photos in, upload-ready marketplace sheets out. Label facts are copied, never written by AI, and a colour check catches a photo of the wrong shade. Demo brand and sample data. 19 automated tests.">
+<meta name="theme-color" content="#090d14">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Listing engine, a demo build by Parshwa Panchiwala">
+<meta property="og:description" content="One product sheet and raw photos in, upload-ready marketplace sheets out. Label facts are copied, never written by AI, and a colour check catches a photo of the wrong shade. Demo brand and sample data. 19 automated tests.">
+<meta property="og:url" content="https://parshwa9324.github.io/work/listing-engine.html">
+<meta property="og:image" content="https://parshwa9324.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="nav">
+  <div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name">Parshwa Panchiwala</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Main"><a href="../#experience">Experience</a><a href="../#work" aria-current="page">Work</a><a href="../#proof">How I test</a><a href="../#skills">Skills</a><a href="../#education">Education</a><a href="../#contact" class="nav-contact">Contact</a></nav>
+  </div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="p-hero" aria-labelledby="p-title">
+<div class="shell">
+  <a class="back" href="../#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+  <div class="p-hero-grid">
+    <div><p class="eyebrow">Product data, image checks</p><h1 class="p-title" id="p-title" style="view-transition-name:t-listing">Listing engine</h1><p class="p-lede">One product sheet and raw photos in, upload-ready marketplace sheets out. AI writes the titles, bullets and keywords. Label facts are copied word for word, and anything missing stops the row instead of being guessed.</p><div class="chips-row"><span class="fact">1200 x 1200 photos</span><span class="fact">CIEDE2000 colour check</span><span class="fact ok">19 automated tests</span><span class="fact">Demo brand Aurelle, sample data</span></div></div>
+    <div class="stamp-box" aria-hidden="true">Parshwa Panchiwala<br>Demo build, 2026</div>
+  </div>
+  <dl class="p-facts"><div><dt>Role</dt><dd>Built end to end</dd></div><div><dt>Stack</dt><dd>Python, image cleaning, CIEDE2000 colour checks</dd></div><div><dt>Checked by</dt><dd>19 automated tests</dd></div><div><dt>Demo run</dt><dd>11 shades in, 9 ready, 2 stopped on purpose</dd></div><div><dt>Data</dt><dd>Demo brand Aurelle and sample products</dd></div></dl>
+  <div class="p-stage one">
+    <div class="compare" style="--pos:50%">
+      <img class="c-after" src="../assets/img/le/ndp-clean.webp" alt="After: the lipstick centred on a white square, ready for marketplace checks" width="900" height="900">
+      <div class="c-before"><img src="../assets/img/le/ndp-raw.webp" alt="Before: the raw photo, off centre on a grey background" width="900" height="900"></div>
+      <span class="c-line" aria-hidden="true"></span>
+      <label class="sr" for="cmp">Move to compare the raw photo with the cleaned one</label>
+      <input type="range" id="cmp" min="0" max="100" value="50">
+      <span class="c-tag l" aria-hidden="true">Raw photo</span><span class="c-tag r" aria-hidden="true">Cleaned</span>
+    </div>
+    <div class="compare-copy">
+      <h2 class="cc-h">Same shade, cleaner photo</h2>
+      <p>The background becomes white and the product is centred on a 1200 × 1200 square. The product's own pixels are never colour-edited.</p>
+      <p>Then the engine proves it: it measures the shade before and after with CIEDE2000. For this lipstick the difference is 0.00. A change you could see fails the row.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="p-sec" aria-labelledby="h-notes"><div class="wrap">
+  <p class="eyebrow">Implementation</p><h2 id="h-notes" class="p-h2">Build notes</h2>
+  <div class="notes4">
+    <div><h3>The problem</h3><p>New products go onto Indian marketplaces through each seller's bulk upload sheet. The slow part is everything before the upload: a row per shade, titles inside the limit, label facts copied exactly, and photos that pass quality checks without changing the shade. A wrong label fact gets a listing rejected, and a photo of the wrong shade means returns.</p></div>
+    <div><h3>What I built</h3><p>A Python engine that reads one master sheet and the raw photos, writes the copy for each shade, cleans every photo, checks every colour and exports one upload sheet per marketplace, a single review sheet, a JSON log and a visual report.</p></div>
+    <div><h3>How it's checked</h3><p>Missing label values block the row; AI never fills them. A copy guard flags risky claims and any number that isn't in the product facts. Two colour checks catch a changed shade and a photo mapped to the wrong shade. If a marketplace changes its template, the engine stops.</p></div>
+    <div><h3>What it never does</h3><p>It never logs in to a seller account and never uploads anything. A person reviews one sheet, then uploads each file in the seller panel, so the seller's logins stay with the seller.</p></div>
+  </div>
+</div></section>
+<section class="p-sec" aria-labelledby="h-watch"><div class="wrap">
+  <div class="p-stage one">
+    <figure><video muted loop playsinline preload="none" poster="../assets/img/poster-listing.webp" width="1080" height="1350" data-auto aria-label="Demo video of a listing engine run on the sample brand. No sound."><source data-src="../assets/video/listing-engine.mp4" type="video/mp4"></video></figure>
+    <div class="compare-copy"><p class="eyebrow">Walkthrough</p><h2 id="h-watch" class="cc-h">Watch a run</h2><p>A run of the demo, start to finish, in 19 seconds with no sound.</p><p>It never logs in to a seller account and never uploads. A person reviews one sheet, then uploads each file in the seller panel.</p></div>
+  </div>
+</div></section>
+<section class="p-sec run-sec" aria-labelledby="h-run"><div class="wrap">
+  <p class="eyebrow">Demo run</p><h2 id="h-run" class="p-h2">One run, two stopped on purpose</h2>
+  <p class="p-sub">The demo sheet has two planted mistakes. Here is the real output.</p>
+  <div class="run">
+    <dl class="tally">
+      <div><dt>Shades in</dt><dd>11</dd></div>
+      <div><dt>Ready to upload</dt><dd>9</dd></div>
+      <div class="bad"><dt>Stopped, with a reason</dt><dd>2</dd></div>
+    </dl>
+    <pre class="term" role="region" aria-label="Terminal output of the demo run" tabindex="0"><code><span class="pr">$</span> python run.py --sheet master_sheet.xlsx --photos photos/
+<span class="dm">reading 11 rows, checking label fields, writing copy</span>
+<span class="dm">cleaning photos, measuring shades (CIEDE2000)</span>
+Rows: 11, <span class="ok">ready: 9</span>, <span class="no">blocked: 2</span>
+  Flipkart-style upload sheet: <span class="ok">9 rows</span>
+  Meesho-style catalog sheet: <span class="ok">9 rows</span>
+  <span class="no">BLOCKED</span> AUR-LS-BRY: photo does not look like the shade. Wrong photo mapped?
+  <span class="no">BLOCKED</span> AUR-EL-NVY: licence number missing. Copy it from the label. <span class="ok">Not guessed.</span></code></pre>
+  </div>
+</div></section>
+<section class="p-sec" aria-labelledby="h-shades"><div class="wrap">
+  <p class="eyebrow">The output</p><h2 id="h-shades" class="p-h2">Every shade, checked</h2>
+  <p class="p-sub">The run report, rebuilt from the demo's real log. The colour dot is the shade the sheet asks for.</p>
+  <ul class="skus" role="list">
+      <li class="sku">
+        <img src="../assets/img/le/AUR-LS-RSW.webp" alt="Velvet Matte Lipstick in Rosewood, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#8E4A49" title="Shade in the sheet: #8E4A49"></span>AUR-LS-RSW, Rosewood</p>
+          <p class="sku-t">Aurelle Velvet Matte Lipstick - Rosewood | Matte Finish | Long-lasting colour | 4.2 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.0</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-LS-BRK.webp" alt="Velvet Matte Lipstick in Brick Red, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#9B2F2B" title="Shade in the sheet: #9B2F2B"></span>AUR-LS-BRK, Brick Red</p>
+          <p class="sku-t">Aurelle Velvet Matte Lipstick - Brick Red | Matte Finish | Long-lasting colour | 4.2 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.3</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-LS-NDP.webp" alt="Velvet Matte Lipstick in Nude Pink, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#C98B83" title="Shade in the sheet: #C98B83"></span>AUR-LS-NDP, Nude Pink</p>
+          <p class="sku-t">Aurelle Velvet Matte Lipstick - Nude Pink | Matte Finish | Long-lasting colour | 4.2 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.5</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku blocked">
+        <img src="../assets/img/le/AUR-LS-BRY.webp" alt="Velvet Matte Lipstick in Berry Wine, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Blocked</p>
+          <p class="sku-id"><span class="swatch" style="--c:#6B2140" title="Shade in the sheet: #6B2140"></span>AUR-LS-BRY, Berry Wine</p>
+          <p class="sku-t">Aurelle Velvet Matte Lipstick - Berry Wine | Matte Finish | Long-lasting colour | 4.2 g</p>
+          <p class="why">Photo doesn&#x27;t look like the shade in the sheet (ΔE 25.2). Wrong photo mapped?</p>
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 25.2</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-KJ-BLK.webp" alt="Smudge-Proof Kajal in Jet Black, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#141414" title="Shade in the sheet: #141414"></span>AUR-KJ-BLK, Jet Black</p>
+          <p class="sku-t">Aurelle Smudge-Proof Kajal - Jet Black | Smudge-proof wear | 0.35 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.3</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-KJ-BRN.webp" alt="Smudge-Proof Kajal in Deep Brown, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#4A2E22" title="Shade in the sheet: #4A2E22"></span>AUR-KJ-BRN, Deep Brown</p>
+          <p class="sku-t">Aurelle Smudge-Proof Kajal - Deep Brown | Smudge-proof wear | 0.35 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.3</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-CP-IVR.webp" alt="Soft Matte Compact in Ivory, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#E8CDB3" title="Shade in the sheet: #E8CDB3"></span>AUR-CP-IVR, Ivory</p>
+          <p class="sku-t">Aurelle Soft Matte Compact - Ivory | Matte Finish | Light coverage | 9 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.4</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-CP-BGE.webp" alt="Soft Matte Compact in Beige, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#D5AE8C" title="Shade in the sheet: #D5AE8C"></span>AUR-CP-BGE, Beige</p>
+          <p class="sku-t">Aurelle Soft Matte Compact - Beige | Matte Finish | Light coverage | 9 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.3</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-CP-HNY.webp" alt="Soft Matte Compact in Honey, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#BF8A5F" title="Shade in the sheet: #BF8A5F"></span>AUR-CP-HNY, Honey</p>
+          <p class="sku-t">Aurelle Soft Matte Compact - Honey | Matte Finish | Light coverage | 9 g</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.3</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku">
+        <img src="../assets/img/le/AUR-EL-BLK.webp" alt="Precision Liquid Eyeliner in Carbon Black, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Ready to upload</p>
+          <p class="sku-id"><span class="swatch" style="--c:#121212" title="Shade in the sheet: #121212"></span>AUR-EL-BLK, Carbon Black</p>
+          <p class="sku-t">Aurelle Precision Liquid Eyeliner - Carbon Black | Glossy Finish | Fine tip | 3.5 ml</p>
+          
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.0</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+      <li class="sku blocked">
+        <img src="../assets/img/le/AUR-EL-NVY.webp" alt="Precision Liquid Eyeliner in Midnight Navy, cleaned on white" loading="lazy" width="640" height="640">
+        <div class="sku-b">
+          <p class="tag">Blocked</p>
+          <p class="sku-id"><span class="swatch" style="--c:#1D2A4A" title="Shade in the sheet: #1D2A4A"></span>AUR-EL-NVY, Midnight Navy</p>
+          <p class="sku-t">Aurelle Precision Liquid Eyeliner - Midnight Navy</p>
+          <p class="why">Licence number missing. Copy it from the pack label. Not guessed.</p>
+          <ul class="chips2" role="list"><li>Shade kept: ΔE 0.00</li><li>Photo match: ΔE 0.3</li><li>1200 × 1200</li></ul>
+        </div>
+      </li>
+  </ul>
+</div></section>
+<section class="p-sec" aria-labelledby="h-steps"><div class="wrap">
+  <p class="eyebrow">The pipeline</p><h2 id="h-steps" class="p-h2">What happens to each row</h2>
+  <ol class="pipe" role="list">
+    <li><h3>Read</h3><p>Loads the master sheet, one row per shade.</p><p class="rule">Duplicate product codes are blocked.</p></li>
+    <li><h3>Check the label facts</h3><p>MRP, net quantity, HSN, GST, maker, licence number, shelf life, origin.</p><p class="rule">Missing values block the row. They are never filled by AI.</p></li>
+    <li><h3>Write the copy</h3><p>Title, four bullets, description and keywords for each shade.</p><p class="rule">Risky claims and any number not in the product facts are flagged.</p></li>
+    <li><h3>Clean the photo</h3><p>White background, product centred on a 1200 × 1200 square.</p><p class="rule">The product's pixels are never colour-edited.</p></li>
+    <li><h3>Prove the shade</h3><p>CIEDE2000 between the original and the cleaned photo.</p><p class="rule">The row fails if the shade changed.</p></li>
+    <li><h3>Match the photo</h3><p>Checks the photo really shows the shade colour in the sheet.</p><p class="rule">Catches a photo mapped to the wrong shade.</p></li>
+    <li><h3>Work out payouts</h3><p>Per marketplace, from a fee table.</p><p class="rule">Warns on a loss. The demo's fee tables are samples.</p></li>
+    <li><h3>Export</h3><p>One upload sheet per marketplace, a review sheet, a JSON log and a visual report.</p><p class="rule">Blocked rows never reach an upload sheet.</p></li>
+    <li><h3>Guard the template</h3><p>Fingerprints a real downloaded template's header row.</p><p class="rule">Stops if the marketplace changed the template.</p></li>
+  </ol>
+</div></section>
+<section class="next-sec" aria-label="Next project">
+<div class="shell">
+  <a class="next-link" href="elocia.html"><span><span class="next-k">Next project</span><span class="next-t">Elocia, AI English speaking tutor</span></span><span class="next-ar" aria-hidden="true">&#8599;</span></a>
+  <div class="strip"><p>Questions about this build? Write to me.</p><div><div class="row"><a class="button" href="mailto:parshwapanchiwala@gmail.com">Email me</a><button class="button quiet" type="button" data-copy="parshwapanchiwala@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p></div></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner"><span>Built and tested by Parshwa Panchiwala in Ahmedabad, India. Demo builds use invented projects or sample data. No cookies, no tracking.</span><div class="footer-links"><a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:parshwapanchiwala@gmail.com">Email</a></div></div>
+</footer>
+<script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

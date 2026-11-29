@@ -1,0 +1,11 @@
+# Never public
+.env
+.env.*
+*.zip
+*.log
+
+# Tool output
+node_modules/
+test-results/
+playwright-report/
+.lighthouseci/

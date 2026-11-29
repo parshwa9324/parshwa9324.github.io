@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elocia, AI English speaking tutor, by Parshwa Panchiwala</title>
+<meta name="description" content="Elocia is my own AI English speaking tutor with a talking face. Indian parents practise spoken English before a trip abroad, with explanations in Gujarati or Hindi. Live beta.">
+<meta name="theme-color" content="#090d14">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Elocia, AI English speaking tutor, by Parshwa Panchiwala">
+<meta property="og:description" content="My own AI English speaking tutor with a talking face, for Indian parents practising spoken English before a trip abroad. Explains in Gujarati or Hindi. Live beta.">
+<meta property="og:url" content="https://parshwa9324.github.io/work/elocia.html">
+<meta property="og:image" content="https://parshwa9324.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="nav">
+  <div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name">Parshwa Panchiwala</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Main"><a href="../#experience">Experience</a><a href="../#work" aria-current="page">Work</a><a href="../#proof">How I test</a><a href="../#skills">Skills</a><a href="../#education">Education</a><a href="../#contact" class="nav-contact">Contact</a></nav>
+  </div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="p-hero" aria-labelledby="p-title">
+<div class="shell">
+  <a class="back" href="../#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+  <div class="p-hero-grid">
+    <div><p class="eyebrow">Voice tutor, my own product</p><h1 class="p-title" id="p-title">Elocia, AI English speaking tutor</h1><p class="p-lede">A live tutor with a face and a voice. Indian parents practise speaking English out loud before a trip abroad, and the tutor explains in Gujarati or Hindi whenever they need it.</p><div class="chips-row"><span class="fact ok">Live beta, demo on a call</span><span class="fact">English, Gujarati, Hindi</span><span class="fact">Works in the phone browser</span><span class="fact">Release gate: safety tests</span></div></div>
+    <div class="stamp-box" aria-hidden="true">Parshwa Panchiwala<br>My own product, 2026</div>
+  </div>
+  <dl class="p-facts"><div><dt>Role</dt><dd>My own product: design, backend, tests and hosting</dd></div><div><dt>For</dt><dd>Parents who speak Gujarati or Hindi and are about to travel</dd></div><div><dt>Stack</dt><dd>Python, plain JavaScript, speech AI, Oracle Cloud</dd></div><div><dt>Checked by</dt><dd>A safety and language test suite that blocks every release</dd></div><div><dt>Status</dt><dd>Live beta, shown on a call</dd></div></dl>
+  <div class="p-stage one">
+    <figure><img src="../assets/img/elocia/teaching-board.webp" alt="Elocia's teaching board during a lesson, headed At the airport. It shows 'Could I have my boarding pass, please?' with the Gujarati line under it, and 'Where is gate twenty-two?' with the Hindi line under it." width="690" height="612" loading="lazy" decoding="async"></figure>
+    <div class="stage-note"><p class="eyebrow">During a lesson</p><p>While the tutor talks, a teaching board shows the sentence to say, with the meaning in the learner's own language underneath. Screenshot from the live beta.</p></div>
+  </div>
+</div>
+</section>
+<section class="p-sec" aria-labelledby="h-notes"><div class="wrap">
+  <p class="eyebrow">Implementation</p><h2 id="h-notes" class="p-h2">Build notes</h2>
+  <div class="notes4">
+    <div><h3>The problem</h3><p>Many parents who speak Gujarati or Hindi have little spoken English, and a trip abroad means airports, immigration and taxis in English. Reading and tapping exercises don't prepare them to say the words out loud, to a person, under pressure.</p></div>
+    <div><h3>What I built</h3><p>A tutor that talks first, listens, corrects one thing at a time and moves on gently. The family plans the trip, and the lessons follow the sentences in the order the parent will need them. Before the date, the tutor plays the airline clerk, the immigration officer and the taxi driver, with no help, and shows what is ready.</p></div>
+    <div><h3>How it works</h3><p>A Python backend owns the lesson in code: what to practise, when to move on, when to stop. The AI only speaks inside that plan. Speech goes in and out live in the browser, with a lighter fallback mode. The tutor's face moves its mouth with the loudness of its own voice and blinks naturally. It runs on Oracle Cloud with HTTPS and instant rollback.</p></div>
+    <div><h3>How it's tested</h3><p>Every screen exists in English, Gujarati and Hindi. A test suite runs offline before every release, and a release can't go live unless it passes. A separate spoken test pass is run against the real tutor in all three languages.</p></div>
+  </div>
+</div></section>
+<section class="p-sec" aria-labelledby="h-safe"><div class="wrap">
+  <p class="eyebrow">Release gate</p><h2 id="h-safe" class="p-h2">What the tests guard</h2>
+  <ol class="pipe four" role="list">
+    <li><h3>Medical emergencies</h3><p>If a learner mentions chest pain or distress, the lesson stops and the tutor tells them to get help.</p></li>
+    <li><h3>Personal data</h3><p>The tutor never asks for, or repeats, ID numbers or other personal details.</p></li>
+    <li><h3>Romanised Hindi and Gujarati</h3><p>Hindi or Gujarati typed in English letters is recognised as Hindi or Gujarati, not marked as wrong English.</p></li>
+    <li><h3>Clear limits</h3><p>No medical, legal or money advice, and under-18 learners are stopped kindly.</p></li>
+  </ol>
+</div></section>
+<section class="next-sec" aria-label="Next project">
+<div class="shell">
+  <a class="next-link" href="ai-resume-screening.html"><span><span class="next-k">Next project</span><span class="next-t">AI resume screening</span></span><span class="next-ar" aria-hidden="true">&#8599;</span></a>
+  <div class="strip"><p>Want to see Elocia live? I'll show it on a call.</p><div><div class="row"><a class="button" href="mailto:parshwapanchiwala@gmail.com">Email me</a><button class="button quiet" type="button" data-copy="parshwapanchiwala@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p></div></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner"><span>Built and tested by Parshwa Panchiwala in Ahmedabad, India. Demo builds use invented projects or sample data. No cookies, no tracking.</span><div class="footer-links"><a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:parshwapanchiwala@gmail.com">Email</a></div></div>
+</footer>
+<script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

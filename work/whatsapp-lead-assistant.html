@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp lead assistant, a demo build by Parshwa Panchiwala</title>
+<meta name="description" content="A WhatsApp assistant for property enquiries that answers only from the price sheet, blocks invented numbers in code and hands the lead to a person. Demo build with an invented project. 108 automated tests.">
+<meta name="theme-color" content="#090d14">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WhatsApp lead assistant, a demo build by Parshwa Panchiwala">
+<meta property="og:description" content="A WhatsApp assistant for property enquiries that answers only from the price sheet, blocks invented numbers in code and hands the lead to a person. Demo build with an invented project. 108 automated tests.">
+<meta property="og:url" content="https://parshwa9324.github.io/work/whatsapp-lead-assistant.html">
+<meta property="og:image" content="https://parshwa9324.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="nav">
+  <div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name">Parshwa Panchiwala</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Main"><a href="../#experience">Experience</a><a href="../#work" aria-current="page">Work</a><a href="../#proof">How I test</a><a href="../#skills">Skills</a><a href="../#education">Education</a><a href="../#contact" class="nav-contact">Contact</a></nav>
+  </div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="p-hero" aria-labelledby="p-title">
+<div class="shell">
+  <a class="back" href="../#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+  <div class="p-hero-grid">
+    <div><p class="eyebrow">Messaging, guardrails</p><h1 class="p-title" id="p-title" style="view-transition-name:t-lead">WhatsApp lead assistant</h1><p class="p-lede">A buyer taps a property ad after the sales team has gone home. The assistant answers in seconds, only from the price sheet, asks unit, budget and timing one at a time, books a viewing and hands the lead to a person with a four-line note.</p><div class="chips-row"><span class="fact">Python</span><span class="fact">FastAPI</span><span class="fact">WhatsApp Cloud API</span><span class="fact ok">108 tests passed in 2.20 s</span><span class="fact">Invented project and prices</span></div></div>
+    <div class="stamp-box" aria-hidden="true">Parshwa Panchiwala<br>Demo build, 2026</div>
+  </div>
+  <dl class="p-facts"><div><dt>Role</dt><dd>Built end to end: agent, checks and tests</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, WhatsApp Cloud API</dd></div><div><dt>Checked by</dt><dd>108 automated tests and a self-test</dd></div><div><dt>Markets</dt><dd>Dubai in English, Ahmedabad in Hinglish</dd></div><div><dt>Data</dt><dd>Invented projects, prices and buyers</dd></div></dl>
+  <div class="p-stage">
+    <figure><video muted loop playsinline preload="none" poster="../assets/img/poster-lead.webp" width="540" height="675" data-auto><source data-src="../assets/video/lead-assistant-dubai.mp4" type="video/mp4"></video><figcaption>Dubai: a 2-bedroom question, an honest answer about the budget, a viewing booked. 25 seconds, no sound.</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="../assets/img/poster-lead-in.webp" width="540" height="675" data-auto><source data-src="../assets/video/lead-assistant-hinglish.mp4" type="video/mp4"></video><figcaption>Ahmedabad: "3 bhk ka price kya hai?" gets the true price in lakh and the RERA line. 29 seconds, no sound.</figcaption></figure>
+  </div>
+</div>
+</section>
+<section class="p-sec" aria-labelledby="h-notes"><div class="wrap">
+  <p class="eyebrow">Implementation</p><h2 id="h-notes" class="p-h2">Build notes</h2>
+  <div class="notes4">
+    <div><h3>The problem</h3><p>Ad enquiries arrive after hours. A reply the next morning loses the buyer, and a bot that makes up a price embarrasses the business in front of them.</p></div>
+    <div><h3>What I built</h3><p>A Python engine that reads the project sheet (units, prices, payment plan, handover, amenities, viewing slots, permit) and answers only from it. It asks unit, budget and timing one at a time, books viewings and hands over with a four-line note. A webhook server for the WhatsApp Business Platform checks the signature on every message and reports leads per ad.</p></div>
+    <div><h3>How it's checked</h3><p>A guard blocks any number that isn't in the sheet or the buyer's own words, and any promise or pressure wording. The permit line is added after any rewording. Opt-out is final and WhatsApp's 24-hour messaging window is respected.</p></div>
+    <div><h3>In production</h3><p>It runs on the business's own number, CRM and sales hours, on its own accounts. Languages the assistant isn't tested in go to a person who speaks them.</p></div>
+  </div>
+</div></section>
+<section class="p-sec story-sec" id="story" aria-labelledby="h-story"><div class="wrap">
+  <p class="eyebrow">The scroll story</p><h2 id="h-story" class="p-h2">What happens at 9 pm</h2>
+  <p class="p-sub">A buyer messages from an ad. Here's what the assistant does, step by step, including the moment the check catches its own mistake.</p>
+  <div class="scrolly">
+    <div class="steps-col">
+      <article class="step" data-s="1"><span class="sn" aria-hidden="true">1</span><h3>A buyer asks</h3><p>"Do you have a 2 bed under 1.4m?" arrives from a property ad. The project, its prices and the buyer are invented.</p><div class="mini" aria-hidden="true"></div></article>
+      <article class="step" data-s="2"><span class="sn" aria-hidden="true">2</span><h3>The AI drafts, and slips</h3><p>To please the buyer, the draft invents a lower price: <strong class="nw">AED 1,350,000</strong>. This is the moment a business gets embarrassed in front of a buyer.</p><div class="mini" aria-hidden="true"></div></article>
+      <article class="step" data-s="3"><span class="sn" aria-hidden="true">3</span><h3>The check stops it</h3><p>Every number is compared with the price sheet and the buyer's own words. 1,350,000 is in neither, so <strong>the draft is blocked</strong> and never reaches the buyer.</p><div class="mini" aria-hidden="true"></div></article>
+      <article class="step" data-s="4"><span class="sn" aria-hidden="true">4</span><h3>Only the truth goes out</h3><p>The real price is sent, with a cheaper unit that fits the budget, and the permit line the rules ask for, <strong>added in code</strong>.</p><div class="mini" aria-hidden="true"></div></article>
+      <article class="step" data-s="5"><span class="sn" aria-hidden="true">5</span><h3>Unsure? A person takes over</h3><p>Guaranteed returns, discounts, anything not in the sheet: no promise, <strong>a short note to the sales team</strong>, and the assistant goes quiet.</p><div class="mini" aria-hidden="true"></div></article>
+    </div>
+    <div class="sticky" aria-hidden="true">
+      <div class="phone" id="sphone"><div class="screen"><span class="isle"></span><div class="ph-h"><i>C</i><div><b>Crestline Residences</b><small>Demo, invented project</small></div></div><div class="ph-b" id="sbody"></div><div class="ph-f"><div class="bar">Message<i></i></div></div></div>
+        <div class="sheetchip" id="schip"><small>The price sheet</small><table><tr><td>1 bedroom</td><td>AED 1,050,000</td></tr><tr class="hit"><td>2 bedroom</td><td>AED 1,620,000</td></tr><tr><td>3 bedroom</td><td>AED 2,350,000</td></tr></table><span class="stamp">Blocked</span></div>
+        <div class="note" id="snote"><small>Note for the sales team</small><ol><li>From: an ad lead</li><li>Wants: guaranteed returns</li><li>Known: 2-bedroom, budget AED 1,400,000</li><li>Next: reply in sales hours</li></ol></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<section class="p-sec play-sec" id="try" aria-labelledby="h-try"><div class="wrap">
+  <div class="play-top">
+    <div><p class="eyebrow">Live demo</p><h2 id="h-try" class="p-h2">Now you try</h2><p class="p-sub">Ask anything about the invented project, or type your own, Hinglish included.</p></div>
+    <label class="slip"><input type="checkbox" id="slip" checked><span>Add a deliberate AI mistake<small>Watch the check block it. Turn it off for normal replies.</small></span></label>
+  </div>
+  <div class="pgrid">
+    <div class="ctrl">
+      <div class="chips" role="group" aria-label="Questions to try">
+        <button class="chip" type="button" data-q="Do you have a 2 bed under 1.4m?">2 bed under 1.4m?</button>
+        <button class="chip" type="button" data-q="Are the returns guaranteed?">Guaranteed returns?</button>
+        <button class="chip" type="button" data-q="Can you give me a discount?">Any discount?</button>
+        <button class="chip" type="button" data-q="What's the service charge?">Service charge?</button>
+        <button class="chip" type="button" data-q="What's the payment plan?">Payment plan?</button>
+        <button class="chip" type="button" data-q="هل يوجد موقف سيارات؟">Ask in Arabic</button>
+        <button class="chip" type="button" data-q="Can I talk to a real person?">Talk to a person</button>
+        <button class="chip" type="button" data-q="STOP">STOP</button>
+      </div>
+      <form class="ask" id="ask"><label class="sr" for="q">Type a buyer's question</label><input id="q" name="q" autocomplete="off" maxlength="160" placeholder="Or type one, like 3 bhk kitne ka hai?"><button class="btn small" type="submit">Ask</button></form>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div id="after"></div>
+    </div>
+    <div class="phone" id="pphone"><div class="screen"><span class="isle"></span><div class="ph-h"><i>C</i><div><b>Crestline Residences</b><small>Demo, invented project</small></div></div><div class="ph-b" id="pbody" role="log" aria-live="polite"></div><div class="ph-f"><div class="bar">Message<i></i></div></div></div></div>
+    <div class="evid">
+      <table class="sheet" id="sheet">
+        <caption>The price sheet, the only source</caption>
+        <thead><tr><td class="mk2"></td><th scope="col">Unit</th><th scope="col">Sq ft</th><th scope="col" class="n">From, AED</th></tr></thead>
+        <tbody>
+          <tr data-r="u0"><td class="mk2"></td><th scope="row">Studio</th><td class="nw">420–460</td><td class="n">690,000</td></tr>
+          <tr data-r="u1"><td class="mk2"></td><th scope="row">1 bedroom</th><td class="nw">720–780</td><td class="n">1,050,000</td></tr>
+          <tr data-r="u2"><td class="mk2"></td><th scope="row">2 bedroom</th><td class="nw">1,150–1,240</td><td class="n">1,620,000</td></tr>
+          <tr data-r="u3"><td class="mk2"></td><th scope="row">3 bedroom</th><td class="nw">1,600–1,700</td><td class="n">2,350,000</td></tr>
+        </tbody>
+        <tbody>
+          <tr data-r="loc"><td class="mk2"></td><th scope="row">Location</th><td colspan="2">Jumeirah Village Circle (JVC), Dubai</td></tr>
+          <tr data-r="handover"><td class="mk2"></td><th scope="row">Handover</th><td colspan="2">Q4 2028 (off-plan)</td></tr>
+          <tr data-r="plan"><td class="mk2"></td><th scope="row">Payment</th><td colspan="2">60/40; 10% to book</td></tr>
+          <tr data-r="amen"><td class="mk2"></td><th scope="row">Amenities</th><td colspan="2">Pool, gym, kids' play area, covered parking</td></tr>
+          <tr data-r="service"><td class="mk2"></td><th scope="row">Service charge</th><td colspan="2" class="none">Not in the sheet</td></tr>
+          <tr data-r="guarantee"><td class="mk2"></td><th scope="row">Rental guarantee</th><td colspan="2" class="none">Not in the sheet</td></tr>
+          <tr data-r="desk"><td class="mk2"></td><th scope="row">Sales team</th><td colspan="2">10:00 to 19:00 GST, Mon to Sat</td></tr>
+          <tr data-r="permit"><td class="mk2"></td><th scope="row">Ad permit</th><td colspan="2">Trakheesi DEMO-7071</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="fine">Runs in your browser. Crestline Residences, its prices and its permit number are invented. This is a simplified copy of the check in the real assistant: it blocks any number that isn't in the sheet or the buyer's own words, and any promise or pressure wording.</p>
+</div></section>
+<section class="p-sec" id="tests" aria-labelledby="h-tests"><div class="wrap">
+  <p class="eyebrow">Evidence</p><h2 id="h-tests" class="p-h2">Tested, not hoped</h2>
+  <p class="p-sub">The demo's real test report and its project folder, exactly as they are.</p>
+  <div class="proof" data-play>
+    <div class="report">
+      <div class="report-h"><div><h3>The test report</h3><p>pytest, run on 26 Nov 2026. Open a group to see its real test names.</p></div><p class="passed">108 passed <span>in 2.20 s</span></p></div>
+      <div id="cats"></div>
+    </div>
+    <div class="report">
+      <div class="report-h"><div><h3>The project folder</h3><p>The demo's own folder, as it is handed over.</p></div></div>
+      <dl class="tree">
+        <div class="root"><dt>crestline-assistant/</dt></div>
+        <div><dt>README.md</dt><dd>What it does, its safety rules, how to run it</dd></div>
+        <div><dt>LIVE_SETUP.md</dt><dd>Step by step: connect a WhatsApp number</dd></div>
+        <div><dt>.env.example</dt><dd>Every setting named, no real keys</dd></div>
+        <div><dt>demo/project_sheet.json</dt><dd>The project's facts, the only source of answers</dd></div>
+        <div><dt>lra/guard.py</dt><dd>The check that blocks invented numbers and promises</dd></div>
+        <div><dt>lra/</dt><dd>The assistant itself, in 10 small modules</dd></div>
+        <div><dt>tests/</dt><dd>108 automated tests</dd></div>
+        <div><dt>out/report.html</dt><dd>The test conversations, written out to read and check</dd></div>
+        <div><dt>serve.py</dt><dd>The live server, with a signature check on every message</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+<section class="next-sec" aria-label="Next project">
+<div class="shell">
+  <a class="next-link" href="listing-engine.html"><span><span class="next-k">Next project</span><span class="next-t" style="view-transition-name:t-listing">Listing engine</span></span><span class="next-ar" aria-hidden="true">&#8599;</span></a>
+  <div class="strip"><p>Questions about this build? Write to me.</p><div><div class="row"><a class="button" href="mailto:parshwapanchiwala@gmail.com">Email me</a><button class="button quiet" type="button" data-copy="parshwapanchiwala@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p></div></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner"><span>Built and tested by Parshwa Panchiwala in Ahmedabad, India. Demo builds use invented projects or sample data. No cookies, no tracking.</span><div class="footer-links"><a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:parshwapanchiwala@gmail.com">Email</a></div></div>
+</footer>
+<script type="module" src="../assets/js/app.js"></script>
+<script type="module" src="../assets/js/lead-demo.js"></script>
+</body>
+</html>

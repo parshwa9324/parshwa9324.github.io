@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI resume screening, by Parshwa Panchiwala</title>
+<meta name="description" content="An NLP resume-screening system built with BERT embeddings and OCI AI services during my Data Science internship at Arth Infosoft in 2025. It sorts resumes into categories and matches candidates to roles. Deployed as a web app.">
+<meta name="theme-color" content="#090d14">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI resume screening, by Parshwa Panchiwala">
+<meta property="og:description" content="NLP resume screening with BERT embeddings and OCI AI services: sorts resumes into categories and matches candidates to roles. Data Science internship, Arth Infosoft, 2025.">
+<meta property="og:url" content="https://parshwa9324.github.io/work/ai-resume-screening.html">
+<meta property="og:image" content="https://parshwa9324.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="nav">
+  <div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name">Parshwa Panchiwala</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Main"><a href="../#experience">Experience</a><a href="../#work" aria-current="page">Work</a><a href="../#proof">How I test</a><a href="../#skills">Skills</a><a href="../#education">Education</a><a href="../#contact" class="nav-contact">Contact</a></nav>
+  </div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="p-hero" aria-labelledby="p-title">
+<div class="shell">
+  <a class="back" href="../#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+  <div class="p-hero-grid">
+    <div><p class="eyebrow">NLP, web app</p><h1 class="p-title" id="p-title">AI resume screening</h1><p class="p-lede">A recruiter gets a pile of resumes for many different roles. This system reads each one, sorts it into the right category and matches the candidate to the roles that fit. I built it during my Data Science internship at Arth Infosoft, and it was deployed as a web app.</p><div class="chips-row"><span class="fact">Internship, 2025</span><span class="fact">NLP</span><span class="fact">BERT embeddings</span><span class="fact">Web app</span></div></div>
+    <div class="stamp-box" aria-hidden="true">Parshwa Panchiwala<br>Internship, 2025</div>
+  </div>
+  <dl class="p-facts"><div><dt>Role</dt><dd>Data Science Intern, Arth Infosoft, Ahmedabad</dd></div><div><dt>When</dt><dd>May to July 2025</dd></div><div><dt>Stack</dt><dd>Python, BERT embeddings, OCI AI services, web app</dd></div><div><dt>Output</dt><dd>A category for each resume, and a match to roles</dd></div><div><dt>Shipped as</dt><dd>A deployed web app</dd></div></dl>
+  <div class="p-stage one cv-hero">
+    <div class="cv-stage" aria-hidden="true">
+      <div class="jd-doc"><b>ROLE</b><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i></div>
+      <div class="cv-doc"><b>CV</b><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i></div>
+    </div>
+    <div class="stage-note"><p class="eyebrow">The idea</p><p>Compare what a resume means, not just which words it repeats, then match it to the roles where it fits best.</p></div>
+  </div>
+</div>
+</section>
+<section class="p-sec" aria-labelledby="h-notes"><div class="wrap">
+  <p class="eyebrow">Implementation</p><h2 id="h-notes" class="p-h2">Build notes</h2>
+  <div class="notes4">
+    <div><h3>The problem</h3><p>Screening resumes by hand is slow, and simple keyword search misses good candidates who describe the same skills in different words.</p></div>
+    <div><h3>What I built</h3><p>An NLP system that classifies resumes into categories and matches candidates to roles, with feature engineering tuned for each category. It was deployed as a web app.</p></div>
+    <div><h3>How it works</h3><p>Each resume's text is turned into BERT embeddings, so similar meaning lands close together even when the wording differs. Category-specific features sit on top, and OCI AI services handle part of the language processing.</p></div>
+    <div><h3>What I learned</h3><p>Good matching comes from the features chosen for each category, not only from the model. That is the same lesson behind my later work: put the important rules in code you can check.</p></div>
+  </div>
+</div></section>
+<section class="p-sec" aria-labelledby="h-how"><div class="wrap">
+  <p class="eyebrow">Pipeline</p><h2 id="h-how" class="p-h2">How a resume moves through it</h2>
+  <ol class="pipe four" role="list">
+    <li><h3>Read</h3><p>The resume's text is taken in through the web app.</p></li>
+    <li><h3>Embed</h3><p>BERT embeddings turn the text into numbers that capture its meaning.</p></li>
+    <li><h3>Classify</h3><p>Per-category features and a classifier place the resume in a category.</p></li>
+    <li><h3>Match</h3><p>The candidate is matched to the roles that fit.</p></li>
+  </ol>
+</div></section>
+<section class="next-sec" aria-label="Next project">
+<div class="shell">
+  <a class="next-link" href="whatsapp-lead-assistant.html"><span><span class="next-k">Next project</span><span class="next-t" style="view-transition-name:t-lead">WhatsApp lead assistant</span></span><span class="next-ar" aria-hidden="true">&#8599;</span></a>
+  <div class="strip"><p>Questions about this project? Write to me.</p><div><div class="row"><a class="button" href="mailto:parshwapanchiwala@gmail.com">Email me</a><button class="button quiet" type="button" data-copy="parshwapanchiwala@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p></div></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner"><span>Built and tested by Parshwa Panchiwala in Ahmedabad, India. Demo builds use invented projects or sample data. No cookies, no tracking.</span><div class="footer-links"><a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:parshwapanchiwala@gmail.com">Email</a></div></div>
+</footer>
+<script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>
