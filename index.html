@@ -16,11 +16,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://parshwa9324.github.io/assets/img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Parshwa Panchiwala","jobTitle":"AI Engineer","url":"https://parshwa9324.github.io/","image":"https://parshwa9324.github.io/assets/img/parshwa-760.webp","address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressCountry":"IN"},"knowsLanguage":["en","gu","hi"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Pandit Deendayal Energy University"},{"@type":"CollegeOrUniversity","name":"LJ University"}],"sameAs":["https://www.linkedin.com/in/parshwa-panchiwala","https://github.com/parshwa9324"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Parshwa Panchiwala","jobTitle":"AI Engineer","url":"https://parshwa9324.github.io/","image":"https://parshwa9324.github.io/assets/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressCountry":"IN"},"knowsLanguage":["en","gu","hi"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Pandit Deendayal Energy University"},{"@type":"CollegeOrUniversity","name":"LJ University"}],"sameAs":["https://www.linkedin.com/in/parshwa-panchiwala","https://github.com/parshwa9324"]}</script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/parshwa-400.avif 400w, assets/img/parshwa-600.avif 600w, assets/img/parshwa-760.avif 760w" imagesizes="(max-width: 860px) 78vw, 430px" fetchpriority="high">
+<link rel="preload" href="assets/img/portrait_color.webp" as="image" crossorigin>
+<link rel="preload" href="assets/img/portrait_depth.webp" as="image" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/css/home.css">
 
@@ -77,26 +78,19 @@
           <a class="btn ghost" href="#contact">Contact me <span aria-hidden="true">&#8599;</span></a>
         </div>
         <div class="inspect-box" data-depth>
-          <strong>Portrait renderer:</strong> The 3D view is a raw WebGL2 point cloud with zero 3D libraries, built from the same photo and a depth map. It loads only when you open it, reconstructs surface normals with 3-pixel central differences and falls back to the photo without WebGL.
+          <strong>Portrait renderer:</strong> Raw WebGL2 point cloud with zero 3D libraries, built from a photo and a depth map. Surface normals come from 3-pixel central differences on the 8-bit depth map; shaders compile in the background, and without WebGL a still cutout is shown.
         </div>
       </div>
 
-      <div class="hero-visual" id="heroVisual" data-view="photo">
+      <div class="hero-visual" id="heroVisual">
         <svg class="kite" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
           <path class="k1" vector-effect="non-scaling-stroke" d="M50 1 L99 27 L87 101 L50 119 L13 101 L1 27 Z"/>
           <path class="k2" vector-effect="non-scaling-stroke" d="M50 12 L88 32 L79 95 L50 109 L21 95 L12 32 Z M50 1 L50 119 M1 27 L99 27"/>
           <ellipse class="orbit" vector-effect="non-scaling-stroke" cx="50" cy="63" rx="64" ry="19" transform="rotate(-22 50 63)"/>
         </svg>
 
-        <figure class="photo-frame">
-          <picture>
-            <source type="image/avif" srcset="assets/img/parshwa-400.avif 400w, assets/img/parshwa-600.avif 600w, assets/img/parshwa-760.avif 760w" sizes="(max-width: 860px) 78vw, 430px">
-            <img src="assets/img/parshwa-600.webp" srcset="assets/img/parshwa-400.webp 400w, assets/img/parshwa-600.webp 600w, assets/img/parshwa-760.webp 760w" sizes="(max-width: 860px) 78vw, 430px" width="760" height="950" alt="Parshwa Panchiwala, smiling slightly, in a blue and white striped shirt" fetchpriority="high" decoding="async">
-          </picture>
-        </figure>
-
-        <div class="stage" hidden>
-          <canvas id="portrait" role="img" aria-label="Parshwa's face as a 3D cloud of light points that you can light up and scatter."></canvas>
+        <div class="stage">
+          <canvas id="portrait" role="img" aria-label="Parshwa's face as a 3D cloud of light points, built from his photo and a depth map."></canvas>
           <img class="fallback" src="assets/img/portrait_cutout.webp" alt="Portrait of Parshwa Panchiwala" width="576" height="720" loading="lazy">
         </div>
 
@@ -104,11 +98,7 @@
         <span class="vlabel hint" id="hint" aria-hidden="true">Light the face · Scatter it</span>
 
         <div class="view-bar">
-          <div class="view-switch" role="group" aria-label="Portrait view">
-            <button class="gl-btn" type="button" data-view-set="photo" aria-pressed="true">Photo</button>
-            <button class="gl-btn" type="button" data-view-set="3d" aria-pressed="false">See it in 3D</button>
-          </div>
-          <div class="gl-bar" role="group" aria-label="3D portrait shader controls" hidden>
+          <div class="gl-bar" role="group" aria-label="3D portrait shader controls">
             <button class="gl-btn" type="button" data-gl-mode="cloud" aria-pressed="true">Cloud</button>
             <button class="gl-btn" type="button" data-gl-mode="depth" aria-pressed="false">Depth</button>
             <button class="gl-btn" type="button" data-gl-mode="scan" aria-pressed="false">Scan</button>
@@ -116,7 +106,6 @@
             <button class="gl-btn" type="button" id="glSweep">Sweep</button>
             <button class="gl-btn" type="button" id="glReplay">Replay</button>
           </div>
-          <p class="view-note" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>

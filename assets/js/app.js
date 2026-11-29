@@ -55,42 +55,31 @@ if (menuBtn && menu) {
   }));
 }
 
-/* hero: the real photo first; the 3D point-cloud face loads only when "See it in 3D" is pressed */
+/* hero: the 3D point-cloud face, tuned to read like the photo (natural colour, soft rim, every pixel a point) */
 const hero = $('#hero'), canvas = $('#portrait'), visual = $('#heroVisual');
-let portrait = null, mounted = false;
+let portrait = null;
 const ready = () => hero && hero.classList.add('ready');
 if (canvas && visual) {
   const wide = matchMedia('(min-width: 861px)').matches;
-  const stage = $('.stage', visual), glBar = $('.gl-bar', visual), note = $('.view-note', visual), viewBtns = $$('[data-view-set]', visual);
-  const noGL = () => { document.documentElement.classList.add('no-webgl'); };
-  const mount = () => {
-    if (mounted) return !!portrait;
-    mounted = true;
+  const noGL = () => { document.documentElement.classList.add('no-webgl'); ready(); };
+  const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) ? +q.get(k) : d);   /* ?tint=… only for tuning screenshots */
+  /* the face starts once the page has painted, so the words never wait for the GPU */
+  const start = () => {
     try {
       portrait = mountPortrait(canvas, {
-        offsetX: 0, offsetY: wide ? .02 : .01, fill: wide ? .8 : .82, size: 5.0, debug: film,
-        warm: [1.0, .72, .36], cool: [.28, .40, .58], rim: [.49, .89, .77],
-        step: wide ? 1 : 2, dust: wide ? 72 : 40, reduce, intro: 3.1, sweepEvery: 10, sweepDur: 2.0,
+        offsetX: 0, offsetY: wide ? .02 : .01, fill: wide ? .8 : .84, size: num('size', 5.6), debug: film,
+        tint: num('tint', .05), warm: [1.0, .78, .5], cool: [.32, .36, .44], rim: [.2, .32, .3],
+        step: 1, dust: wide ? 60 : 32, reduce, intro: 3.1, sweepEvery: 12, sweepDur: 2.0,
         onReady: () => { if (film) document.title = 'READY'; }
       });
       window.__portrait = portrait;
     } catch (e) { portrait = null; }
-    if (!portrait) { noGL(); return false; }
-    canvas.addEventListener('portrait-failed', () => { noGL(); setView('photo'); if (note) note.textContent = 'The 3D view isn’t available in this browser, so the photo stays.'; });
-    return true;
+    if (!portrait) return noGL();
+    canvas.addEventListener('portrait-failed', noGL);
   };
-  const setView = v => {
-    if (v === '3d' && !mount()) { if (note) note.textContent = 'The 3D view isn’t available in this browser, so the photo stays.'; v = 'photo'; }
-    visual.dataset.view = v;
-    stage.hidden = v !== '3d';
-    if (glBar) glBar.hidden = v !== '3d';
-    viewBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.viewSet === v)));
-  };
-  viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.viewSet)));
-  /* hide the 3D button up front where WebGL2 can't run (checked after the page has painted) */
-  const probe = () => { if (!('WebGL2RenderingContext' in window)) noGL(); };
-  if (film) setView('3d'); else addEventListener('load', () => (window.requestIdleCallback ? requestIdleCallback(probe, { timeout: 1500 }) : setTimeout(probe, 200)), { once: true });
-  if (!film) setTimeout(ready, reduce ? 0 : 120);
+  const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
+  if (film || document.readyState === 'complete') start(); else addEventListener('load', idleStart, { once: true });
+  if (!film) setTimeout(ready, reduce ? 0 : 400);
 
   const hint = $('#hint'); let played = 0;
   if (hint) hint.textContent = fine ? 'Move to light · Hover for depth lens · Click to scatter' : 'Drag on the face to light it. Tap to scatter.';
@@ -120,7 +109,7 @@ if (canvas && visual) {
   /* scrolling away: the face rises off like paper lanterns */
   if (!reduce) {
     const onLift = () => {
-      if (!portrait || !hero || visual.dataset.view !== '3d') return;
+      if (!portrait || !hero) return;
       const r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height * .8)));
       portrait.setScatter(p);
     };
