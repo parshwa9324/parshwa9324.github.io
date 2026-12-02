@@ -1,0 +1,12 @@
+Copyright (c) 2026 Parshwa Panchiwala. All rights reserved.
+
+This website, including its design, text, code, images, video, audio and the
+3D portrait, belongs to Parshwa Panchiwala.
+
+No permission is given to copy, reuse, modify, republish or sell any part of
+it, or to use his name, face or voice likeness, without his written consent.
+You may view the site in a browser and link to it.
+
+Exceptions, which keep their own licences:
+- assets/vendor/lenis.min.js (Lenis, MIT licence)
+- assets/fonts (Inter, Instrument Serif and JetBrains Mono, SIL Open Font Licence)
