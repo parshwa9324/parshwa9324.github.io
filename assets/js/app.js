@@ -1,6 +1,6 @@
 /* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies. The only thing kept is one local flag
    (set in intro.js) that remembers the opening was seen; it never leaves the browser. */
-import { mountPortrait } from './portrait.js?v=14';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
+import { mountPortrait } from './portrait.js?v=15';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -79,7 +79,7 @@ if (canvas && visual) {
       window.__portrait = portrait;
     } catch (e) { portrait = null; }
     if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
-    if (introMode) import('./intro.js?v=14').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
+    if (introMode) import('./intro.js?v=15').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
       .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
   const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
@@ -127,7 +127,7 @@ if (canvas && visual) {
   const btn = $('#tourStart');
   if (btn) {
     btn.hidden = false;
-    const tour = () => import('./tour.js?v=14');
+    const tour = () => import('./tour.js?v=15');
     btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
     /* after the first-visit opening, the avatar says hello once (silent unless sound was turned on there) */
     document.addEventListener('intro-done', e => { if (!reduce) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });

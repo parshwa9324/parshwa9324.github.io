@@ -57,10 +57,8 @@
 .t-stop span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:5px 8px;white-space:nowrap;border:1px solid var(--line-2);background:rgba(9,13,20,.96);color:var(--ink-2);font:400 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .18s}
 .t-stops.tips .t-stop:hover span,.t-stop:focus-visible span{opacity:1}
 
-.t-script{position:absolute;left:calc(var(--face) + 38px);right:-1px;bottom:calc(100% + 16px);margin:0;padding:14px 18px 6px 38px;max-height:min(44vh,380px);overflow:auto;border:1px solid var(--line-2);background:rgba(9,13,20,.98);color:var(--ink-2);font-size:.86rem;line-height:1.55;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
-.t-script li{margin-bottom:8px}.t-script b{color:var(--ink);font-weight:600}
 .t-paused{position:fixed;left:50%;bottom:calc(var(--tour-h,150px) + 14px);z-index:320;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border:1px solid rgba(255,184,92,.6);background:rgba(9,13,20,.96);color:var(--ink-2);font:400 .8rem/1 var(--sans);white-space:nowrap}
-.t-paused[hidden],.t-script[hidden]{display:none}
+.t-paused[hidden]{display:none}
 .t-paused button{min-height:36px;padding:0 14px;border:0;background:var(--amber);color:var(--dark);font:700 .78rem/1 var(--sans);cursor:pointer}
 .tour :focus-visible,.t-greet :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
@@ -109,10 +107,9 @@ body.tour-on .tour-start{visibility:hidden}
   .t-ctl{grid-column:3;gap:0}
   .t-ctl button{min-width:44px;min-height:44px;padding:0 6px}
   .t-ctl .t-main{margin-right:0}
-  .t-ctl [data-a="prev"],.t-ctl [data-a="next"],.t-ctl [data-a="mute"],.t-ctl [data-a="text"]{display:none}
+  .t-ctl [data-a="prev"],.t-ctl [data-a="next"],.t-ctl [data-a="mute"]{display:none}
   .t-ctl [data-a="close"]{font-size:0;gap:0}
   .t-ctl [data-a="close"] span{font-size:.95rem}
-  .t-script{left:-1px;max-height:40vh}
   .t-greet{right:0;left:0;bottom:0;width:auto;border-width:1px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   .tg-face{width:76px}
 }

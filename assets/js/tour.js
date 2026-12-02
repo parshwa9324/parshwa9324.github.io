@@ -4,7 +4,7 @@
    Mouth shapes come from a track computed offline from the audio; captions are the approved script. No libraries. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BASE = new URL('../tour/', import.meta.url).href, V = '?v=14';   /* bump with each release that changes the tour's files */
+const BASE = new URL('../tour/', import.meta.url).href, V = '?v=15';   /* bump with each release that changes the tour's files */
 const SHAPES = [null, 'mouth_small', 'mouth_open', 'mouth_round', 'mouth_wide'];
 let data = null, meta = null, loading = null;
 
@@ -92,17 +92,15 @@ export async function start(from = 0) {
         <button type="button" data-a="prev" aria-label="Previous chapter">${ICON.prev}</button>
         <button type="button" data-a="next" aria-label="Next chapter">${ICON.next}</button>
         <button type="button" data-a="mute" aria-pressed="false" aria-label="Mute">${ICON.vol}</button>
-        <button type="button" data-a="text" aria-expanded="false">Transcript</button>
         <button type="button" data-a="close" aria-label="Close the tour">Close ${ICON.x}</button>
       </div>
       <ol class="t-stops">${chapters.map((c, i) => `<li><button type="button" class="t-stop" aria-label="Chapter ${i + 1} of ${n}: ${c.label}"><i></i><span>${c.label}</span></button></li>`).join('')}</ol>
-      <ol class="t-script" tabindex="0" aria-label="Transcript of the tour" hidden>${chapters.map(c => `<li><b>${c.label}.</b> ${c.cues.map(q => q.t).join(' ')}</li>`).join('')}</ol>
     </div>
     <div class="t-paused" hidden><span>Paused while you look around</span><button type="button" data-a="resume">Resume tour</button></div>`;
   $('.t-face', el).appendChild(av.el);
   document.body.appendChild(el); document.body.classList.add('tour-on');
   const bar = $('.t-bar', el), face = $('.t-face', el), cap = $('.t-cap', el), chEl = $('.t-ch', el), live = $('.sr', el), pausedEl = $('.t-paused', el),
-    main = $('.t-main', el), stops = $$('.t-stop', el), script = $('.t-script', el), lead = $('.t-lead', el), leadPaths = $$('path', lead), leadDot = $('circle', lead), frame = $('.t-frame', el);
+    main = $('.t-main', el), stops = $$('.t-stop', el), lead = $('.t-lead', el), leadPaths = $$('path', lead), leadDot = $('circle', lead), frame = $('.t-frame', el);
   let i = -1, raf = 0, auto = 0, done = false, userPaused = false, lastCue = null, voice = 0;
   let steps = [], at = -1, box = null, leadAt = 0;      /* the claims of this chapter, the one being made, the frame's place on the page */
   /* how much of the bottom of the screen the guide takes: the page keeps that much clear */
@@ -229,14 +227,13 @@ export async function start(from = 0) {
     if (a === 'resume') resume();
     if (a === 'close') close();
     if (a === 'mute') { audio.muted = !audio.muted; const b = $('[data-a="mute"]', el); b.setAttribute('aria-pressed', String(audio.muted)); b.innerHTML = audio.muted ? ICON.muted : ICON.vol; b.setAttribute('aria-label', audio.muted ? 'Unmute' : 'Mute'); }
-    if (a === 'text') { const b = $('[data-a="text"]', el); script.hidden = !script.hidden; b.setAttribute('aria-expanded', String(!script.hidden)); }
   };
   el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
   stops.forEach((b, k) => b.addEventListener('click', () => go(k)));
   $('.t-stops', el).addEventListener('pointermove', e => e.currentTarget.classList.add('tips'), { once: true });
   const onKey = e => {
     if (e.key === 'Escape') return close();
-    if (e.target.closest('input, textarea, select, [contenteditable], .t-script')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
     if (e.key === 'ArrowRight') act('next'); else if (e.key === 'ArrowLeft') act('prev');
     else if (e.key === ' ' && !e.target.closest('button, a, summary')) { e.preventDefault(); act('toggle'); }
     else if (['PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp'].includes(e.key)) pauseForUser();
