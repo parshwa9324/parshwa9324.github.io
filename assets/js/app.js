@@ -1,5 +1,6 @@
-/* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies, no storage. */
-import { mountPortrait } from './portrait.js';
+/* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies. The only thing kept is one local flag
+   (set in intro.js) that remembers the opening was seen; it never leaves the browser. */
+import { mountPortrait } from './portrait.js?v=14';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -57,6 +58,7 @@ if (menuBtn && menu) {
 
 /* hero: the 3D point-cloud face, tuned to read like the photo (natural colour, soft rim, every pixel a point) */
 const hero = $('#hero'), canvas = $('#portrait'), visual = $('#heroVisual');
+const introMode = document.documentElement.classList.contains('intro');   /* first visit: the cold open plays, then docks this same canvas */
 let portrait = null;
 const ready = () => hero && hero.classList.add('ready');
 if (canvas && visual) {
@@ -66,20 +68,23 @@ if (canvas && visual) {
   /* the face starts once the page has painted, so the words never wait for the GPU */
   const start = () => {
     try {
+      const hd = q.has('hd') ? q.get('hd') === '1' : wide;   /* desktops get the sharper maps (full-size photo); phones keep the light ones */
       portrait = mountPortrait(canvas, {
-        offsetX: 0, offsetY: wide ? .02 : .01, fill: wide ? .8 : .84, size: num('size', 5.6), debug: film,
-        tint: num('tint', .05), warm: [1.0, .78, .5], cool: [.32, .36, .44], rim: [.2, .32, .3],
+        ...(hd ? { color: 'assets/img/portrait_hd_color.webp', depth: 'assets/img/portrait_hd_depth.webp', smooth: 2 } : {}),
+        offsetX: 0, offsetY: wide ? .02 : .01, fill: wide ? .8 : .84, size: num('size', hd ? 3.6 : 5.6), debug: film,
+        ambient: num('amb', hd ? .52 : .2), tint: num('tint', .05), warm: [1.0, .78, .5], cool: [.32, .36, .44], rim: [.2, .32, .3],
         step: 1, dust: wide ? 60 : 32, reduce, intro: 3.1, sweepEvery: 12, sweepDur: 2.0,
         onReady: () => { if (film) document.title = 'READY'; }
       });
       window.__portrait = portrait;
     } catch (e) { portrait = null; }
-    if (!portrait) return noGL();
-    canvas.addEventListener('portrait-failed', noGL);
+    if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
+    if (introMode) import('./intro.js?v=14').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
+      .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
   const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
-  if (film || document.readyState === 'complete') start(); else addEventListener('load', idleStart, { once: true });
-  if (!film) setTimeout(ready, reduce ? 0 : 400);
+  if (film || introMode || document.readyState === 'complete') start(); else addEventListener('load', idleStart, { once: true });
+  if (!film && !introMode) setTimeout(ready, reduce ? 0 : 400);
 
   const hint = $('#hint'); let played = 0;
   if (hint) hint.textContent = fine ? 'Move to light · Hover for depth lens · Click to scatter' : 'Drag on the face to light it. Tap to scatter.';
@@ -116,6 +121,19 @@ if (canvas && visual) {
     addEventListener('scroll', onLift, { passive: true });
   }
 } else if (hero) ready();
+
+/* the guide: an AI avatar that tours the page. Its code, voice and pictures load only when asked for */
+{
+  const btn = $('#tourStart');
+  if (btn) {
+    btn.hidden = false;
+    const tour = () => import('./tour.js?v=14');
+    btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
+    /* after the first-visit opening, the avatar says hello once (silent unless sound was turned on there) */
+    document.addEventListener('intro-done', e => { if (!reduce) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
+    if (/[?&]tour=1/.test(location.search)) addEventListener('load', () => tour().then(m => m.greet({})), { once: true });
+  }
+}
 
 /* one-time reveals that carry meaning: the check, the test bars */
 {

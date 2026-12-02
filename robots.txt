@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parshwa9324.github.io/sitemap.xml

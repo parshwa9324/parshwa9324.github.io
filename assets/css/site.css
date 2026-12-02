@@ -71,8 +71,8 @@ button{font:inherit;color:inherit}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px)}
 .nav a{color:#c4cbd1;font-size:.8rem;text-decoration:none;transition:color .25s}
 .nav a:hover,.nav a[aria-current]{color:var(--amber)}
-.nav .nav-contact{padding:11px 15px;border:1px solid rgba(255,184,92,.5);border-radius:3px;color:var(--amber)}
-.nav .nav-contact:hover{background:var(--amber);color:var(--dark)}
+.nav .nav-contact{padding:9px 16px;border:1px solid var(--amber);border-radius:3px;background:var(--amber);color:var(--dark);font-weight:600}
+.nav .nav-contact:hover{background:#ffcb85;border-color:#ffcb85;color:var(--dark)}
 .menu-btn{display:none;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:3px;background:transparent;cursor:pointer;font-size:.82rem;font-weight:600}
 @media (max-width:760px){
   .menu-btn{display:inline-flex;align-items:center}
@@ -587,3 +587,14 @@ button{font:inherit;color:inherit}
 .site-header{position:sticky}
 .scroll-line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);transform-origin:left;transform:scaleX(0);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.scroll-line{display:none}}
+
+/* ----- v14: pages change with a soft cross-fade, and a project's title travels from its card on the home page ----- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.site-header{view-transition-name:site-header}
+html:has(meta[property="og:url"][content$="whatsapp-lead-assistant.html"]) #p-title{view-transition-name:pt-whatsapp}
+html:has(meta[property="og:url"][content$="listing-engine.html"]) #p-title{view-transition-name:pt-listing}
+html:has(meta[property="og:url"][content$="elocia.html"]) #p-title{view-transition-name:pt-elocia}
+html:has(meta[property="og:url"][content$="ai-resume-screening.html"]) #p-title{view-transition-name:pt-resume}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

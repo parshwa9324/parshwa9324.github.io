@@ -1,0 +1,16 @@
+{
+ "size": 640,
+ "mouth": {
+  "x": 29.004,
+  "y": 38.477,
+  "w": 42.969,
+  "h": 34.961
+ },
+ "eyes": {
+  "x": 24.902,
+  "y": 24.316,
+  "w": 48.047,
+  "h": 17.969
+ },
+ "note": "AI avatar: an AI-edited portrait; mouth and blink patches sit on the base image."
+}

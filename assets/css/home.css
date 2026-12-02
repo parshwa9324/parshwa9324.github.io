@@ -97,13 +97,13 @@ html[data-mode="inspect"] span[data-depth]{display:inline-flex}
 .nav{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
 .nav a{color:var(--ink-2);font-size:.8rem;text-decoration:none;transition:color .2s;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{color:var(--amber)}
-.nav .nav-contact{padding:9px 14px;border:1px solid rgba(255,184,92,.5);border-radius:3px;color:var(--amber)}
-.nav .nav-contact:hover{background:var(--amber);color:var(--dark)}
+.nav .nav-contact{padding:9px 16px;border:1px solid var(--amber);border-radius:3px;background:var(--amber);color:var(--dark);font-weight:600}
+.nav .nav-contact:hover{background:#ffcb85;border-color:#ffcb85;color:var(--dark)}
 
 .header-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .mode-switch{display:inline-flex;padding:3px;border:1px solid var(--line-2);border-radius:3px;background:rgba(255,255,255,.03)}
 .mode-btn{min-height:36px;padding:0 11px;border:0;border-radius:2px;background:transparent;color:var(--ink-3);font:400 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
-.mode-btn[aria-pressed="true"]{background:var(--amber);color:var(--dark);font-weight:700}
+.mode-btn[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--ink)}
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:3px;background:transparent;cursor:pointer;font-size:.8rem;font-weight:600}
 
 @media (max-width:980px){
@@ -553,3 +553,97 @@ section[id],#bench{scroll-margin-top:86px}
 @media (max-width:860px){
   .hero h1{font-size:clamp(3rem,13vw,5rem)}
 }
+
+/* ---------- v13: the cold open (first visit only; assets/js/intro.js) ---------- */
+html.intro{overflow:hidden}
+html.intro body::before{content:"";position:fixed;inset:0;z-index:490;background:var(--night);animation:introSafe .5s 12s forwards}   /* hides the page until the intro mounts; lets go by itself if a script fails */
+html.intro-out body::before{display:none}
+@keyframes introSafe{to{opacity:0;visibility:hidden}}
+html.intro.js .hero-copy>*:not(h1),html.intro.js .hero h1 .l>span{animation-delay:13s}
+.intro{position:fixed;inset:0;z-index:500;overflow:hidden;color:var(--ink);--bar:11vh;--pad:clamp(16px,5vw,72px)}
+.intro-veil,.intro-film,.intro-shade{position:absolute;inset:0}
+.intro-veil{background:var(--night)}
+.intro-film{background:#05070b}
+.intro-film.gone{display:none}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);transform-origin:50% 40%;opacity:0;transition:opacity .5s}
+.intro.on .intro-video{opacity:1}
+.intro-stage{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.intro-stage .hero-visual{position:absolute;inset:0;width:auto;height:auto;min-height:0;margin:0;display:block;order:0}
+.intro-stage .hero-visual>:not(.stage),.intro-stage .hero-visual::before{display:none}
+.intro-stage .stage{inset:0}
+.intro-shade{pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,transparent 40%,rgba(4,6,10,.72) 100%);transition:opacity .6s}
+.intro-shade::after{content:"";position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.intro-bars i{position:absolute;left:0;right:0;height:var(--bar);background:#05070b;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+.intro-bars i:first-child{top:0}.intro-bars i:last-child{bottom:0}
+.intro-bars i:last-child::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:17vh;background:linear-gradient(180deg,rgba(5,7,11,0),rgba(5,7,11,.55) 60%,#05070b)}   /* the bust fades into the bar, no hard cut */
+.intro-line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--amber);box-shadow:0 0 16px 2px rgba(255,184,92,.6),0 0 70px 10px rgba(255,184,92,.16);opacity:0;will-change:transform}
+.intro-copy{position:absolute;left:clamp(20px,7vw,110px);bottom:calc(var(--bar) + 8vh);opacity:0;will-change:transform,opacity}
+.ic{margin:0;font:400 clamp(2.5rem,5.4vw,5.6rem)/.98 var(--serif);letter-spacing:-.025em;white-space:nowrap;text-shadow:0 2px 30px rgba(4,6,10,.8)}
+.ic.g{color:rgba(243,238,228,.66);filter:blur(.7px)}
+.ic.p{position:absolute;left:0;top:0;color:var(--ink)}
+.ic.p em{font-style:italic;color:var(--amber)}
+.intro-brand,.intro-skip,.intro-sound,.intro-tele{position:absolute;height:var(--bar);display:flex;align-items:center;gap:10px;margin:0;transition:opacity .35s}
+.intro-brand{left:var(--pad);top:0;color:var(--ink);font:600 .92rem/1 var(--sans)}
+.intro-skip,.intro-sound{padding:0;border:0;background:none;color:var(--ink-2);font:400 .68rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.intro-skip{right:var(--pad);top:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.intro-skip:hover,.intro-sound:hover{color:var(--amber)}
+.intro-skip svg{transform:rotate(-90deg);transition:transform .12s}
+.intro-skip.holding svg{transform:rotate(-90deg) scale(.94)}
+.intro-skip circle{fill:none;stroke-width:1.6}
+.intro-skip .t{stroke:rgba(243,238,228,.28)}
+.intro-skip .f{stroke:var(--amber);stroke-dasharray:97.4;stroke-dashoffset:97.4;stroke-linecap:round}
+.intro-sound{left:var(--pad);bottom:0}
+.intro-sound .w{display:none}.intro-sound[aria-pressed="true"] .w{display:inline}.intro-sound[aria-pressed="true"] .x{display:none}
+.intro-sound[aria-pressed="true"]{color:var(--amber)}
+.intro-tele{right:var(--pad);bottom:0;color:var(--ink-3);font:400 .66rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.intro :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.intro.out .intro-bars i:first-child{transform:translateY(-101%)}
+.intro.out .intro-bars i:last-child{transform:translateY(101%)}
+.intro.out .intro-copy,.intro.out .intro-brand,.intro.out .intro-skip,.intro.out .intro-sound,.intro.out .intro-tele,.intro.out .intro-shade,.intro.out .intro-line{opacity:0!important}
+.intro.out{pointer-events:none}
+.hv-slot{visibility:hidden}
+@media (max-width:860px){
+  .intro{--bar:9vh}
+  .intro-video{transform:scale(1.1)}
+  .intro-copy{left:22px;bottom:calc(var(--bar) + 7vh)}
+  .ic{font-size:clamp(2.3rem,11.4vw,3.3rem)}
+  .intro-tele{max-width:52%;font-size:.58rem}
+}
+
+/* v13: the tour button in the hero (the tour itself lives in tour.css, loaded on demand) */
+.tour-start{display:inline-flex;align-items:center;gap:12px;margin-top:16px;min-height:48px;padding:0 18px 0 8px;border:1px solid rgba(255,184,92,.5);border-radius:999px;background:rgba(255,184,92,.07);color:var(--ink);font:600 .9rem/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.tour-start[hidden]{display:none}
+.tour-start:hover{background:rgba(255,184,92,.16);border-color:var(--amber)}
+.tour-start.busy{opacity:.6;pointer-events:none}
+.ts-play{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--amber) url(../tour/avatar/base.webp) center 18%/128% no-repeat;box-shadow:inset 0 0 0 1.5px var(--amber)}
+.ts-play::after{content:"";position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--amber) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6v12l10-6z' fill='%230e141e'/></svg>") center/12px no-repeat}
+.tour-start small{color:var(--ink-3);font:400 .64rem/1 var(--mono);letter-spacing:.04em}
+.js .hero.ready .hero-copy>.tour-start{transition-delay:.48s}
+@media (max-width:520px){.tour-start{flex-wrap:wrap;row-gap:4px;padding:8px 16px 8px 8px;border-radius:26px}.tour-start small{flex-basis:100%;padding-left:46px}}
+
+/* ----- v14: what I build (each row points at its proof) ----- */
+.offer{padding-block:clamp(40px,5vw,64px) clamp(56px,7vw,92px);background:var(--night-2);border-bottom:1px solid var(--line)}
+.offer-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 40px;margin-bottom:clamp(16px,2.2vw,26px)}
+.offer-head h2{font:400 clamp(1.9rem,3.2vw,2.7rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.offer-head p{max-width:46ch;color:var(--ink-3);font-size:.92rem;line-height:1.6}
+.offer-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.offer-row{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr) minmax(0,.84fr);gap:10px clamp(24px,3.4vw,52px);align-items:start;padding:clamp(20px,2.3vw,30px) 0;border-bottom:1px solid var(--line);transition:border-color .25s}
+.offer-row:hover{border-bottom-color:rgba(255,184,92,.55)}
+.offer-row h3{font:400 clamp(1.32rem,2vw,1.72rem)/1.14 var(--serif);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.offer-row p{max-width:58ch;color:var(--ink-2);font-size:.96rem;line-height:1.65}
+.offer-proof{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding-top:5px}
+.offer-proof a{color:var(--amber);font:400 .72rem/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,184,92,.38)}
+.offer-proof a:hover{border-bottom-color:var(--amber);color:#ffd08f}
+@media (max-width:900px){.offer-row{grid-template-columns:1fr;gap:10px}.offer-proof{flex-direction:row;flex-wrap:wrap;gap:8px 20px;padding-top:2px}.offer-proof a{padding-block:6px}}
+.contact .contact-where{margin-top:14px;font:400 .74rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+/* ----- v14: pages change with a soft cross-fade, and a project's title travels from its card to its page (browsers without view transitions just navigate) ----- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.site-header{view-transition-name:site-header}
+.proj-body h3:has(a[href$="whatsapp-lead-assistant.html"]){view-transition-name:pt-whatsapp}
+.proj-body h3:has(a[href$="listing-engine.html"]){view-transition-name:pt-listing}
+.proj-body h3:has(a[href$="elocia.html"]){view-transition-name:pt-elocia}
+.proj-body h3:has(a[href$="ai-resume-screening.html"]){view-transition-name:pt-resume}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

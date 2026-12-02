@@ -16,14 +16,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://parshwa9324.github.io/assets/img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Parshwa Panchiwala","jobTitle":"AI Engineer","url":"https://parshwa9324.github.io/","image":"https://parshwa9324.github.io/assets/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressCountry":"IN"},"knowsLanguage":["en","gu","hi"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Pandit Deendayal Energy University"},{"@type":"CollegeOrUniversity","name":"LJ University"}],"sameAs":["https://www.linkedin.com/in/parshwa-panchiwala","https://github.com/parshwa9324"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Parshwa Panchiwala","jobTitle":"AI Engineer","url":"https://parshwa9324.github.io/","image":"https://parshwa9324.github.io/assets/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressCountry":"IN"},"knowsLanguage":["en","gu","hi"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Pandit Deendayal Energy University"},{"@type":"CollegeOrUniversity","name":"LJ University"}],"sameAs":["https://www.linkedin.com/in/parshwa-panchiwala","https://github.com/parshwa9324"],"description":"AI engineer in Ahmedabad, India. Builds LLM applications, AI agents and voice AI with guardrails in code and automated tests that prove them.","knowsAbout":["LLM applications","AI agents","Voice AI","AI video pipelines","Guardrails for AI","LLM test suites","Retrieval-augmented generation","Python","FastAPI","AWS"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Oracle Cloud Infrastructure 2025 Certified Data Science Professional","recognizedBy":{"@type":"Organization","name":"Oracle"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Oracle AI Vector Search Certified Professional (1Z0-184-25)","recognizedBy":{"@type":"Organization","name":"Oracle"}}]}</script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/portrait_color.webp" as="image" crossorigin>
 <link rel="preload" href="assets/img/portrait_depth.webp" as="image" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/css/home.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=location.search,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=localStorage.getItem('pp-intro');if(!rm&&(/[?&]intro=1/.test(s)||(!seen&&!/[?&](intro=0|film)/.test(s)))){d.classList.add('intro');var v=document.createElement('video');v.muted=true;v.preload='auto';v.playsInline=true;v.src=matchMedia('(max-width: 860px)').matches?'assets/video/intro-phone.mp4':'assets/video/intro.mp4';window.__introVideo=v}}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/home.css?v=14">
 
 </head>
 <body>
@@ -46,9 +46,9 @@
     </nav>
 
     <div class="header-right">
-      <div class="mode-switch" role="group" aria-label="Reading depth">
-        <button class="mode-btn" type="button" data-depth-set="brief" aria-pressed="true">30s brief</button>
-        <button class="mode-btn" type="button" data-depth-set="inspect" aria-pressed="false">Deep inspect</button>
+      <div class="mode-switch" role="group" aria-label="Reading depth: brief, or with technical notes">
+        <button class="mode-btn" type="button" data-depth-set="brief" aria-pressed="true">Brief</button>
+        <button class="mode-btn" type="button" data-depth-set="inspect" aria-pressed="false">Technical</button>
       </div>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
@@ -74,9 +74,10 @@
           <li>English, Gujarati, Hindi</li>
         </ul>
         <div class="hero-actions">
-          <a class="btn" href="#work">See selected work <span aria-hidden="true">&#8595;</span></a>
+          <a class="btn" href="#bench">Try the live check <span aria-hidden="true">&#8595;</span></a>
           <a class="btn ghost" href="#contact">Contact me <span aria-hidden="true">&#8599;</span></a>
         </div>
+        <button class="tour-start" id="tourStart" type="button" hidden><span class="ts-play" aria-hidden="true"></span><span>Take the tour with my AI avatar</span><small>80 seconds, with sound</small></button>
         <div class="inspect-box" data-depth>
           <strong>Portrait renderer:</strong> Raw WebGL2 point cloud with zero 3D libraries, built from a photo and a depth map. Surface normals come from 3-pixel central differences on the 8-bit depth map; shaders compile in the background, and without WebGL a still cutout is shown.
         </div>
@@ -119,9 +120,41 @@
         <h2 class="thesis-statement" id="about-title">I ship production LLM applications in Python, FastAPI and AWS, and I put the <em>guardrails in code,</em> backed by automated tests.</h2>
         <div class="thesis-foot">
           <p>I built core systems for 2 live client AI products: an AI video-ad platform and a real-time voice-agent app on the App Store and Google Play. I take on the hard last-mile problems, like multi-shot video continuity and mobile echo cancellation. I work in English, Gujarati and Hindi.</p>
-          <a class="inline-link" href="#experience">Experience <span aria-hidden="true">&#8595;</span></a>
+          <a class="inline-link" href="#build">What I build <span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BUILD -->
+  <section class="offer" id="build" aria-labelledby="build-title">
+    <div class="shell">
+      <div class="offer-head">
+        <h2 id="build-title">What I build</h2>
+        <p>Four kinds of AI system. Each one points at its proof on this site.</p>
+      </div>
+      <ul class="offer-list" role="list">
+        <li class="offer-row">
+          <h3>Assistants that answer only from real data</h3>
+          <p>Chat assistants, on WhatsApp for example, that reply only from a business's own price sheet or documents. Every number is checked in code before it is sent, and unsure questions go to a person.</p>
+          <div class="offer-proof"><a href="#bench">Try the live check</a><a href="work/whatsapp-lead-assistant.html">Case study, 108 tests</a></div>
+        </li>
+        <li class="offer-row">
+          <h3>Voice agents and talking avatars</h3>
+          <p>Real-time voice agents that sound natural, with echo and false interruptions fixed in the audio pipeline, and tutors or guides with a talking face.</p>
+          <div class="offer-proof"><a href="#experience">Voice-agent app, live on both app stores</a><a href="work/elocia.html">Elocia, my own tutor</a></div>
+        </li>
+        <li class="offer-row">
+          <h3>AI video and content pipelines</h3>
+          <p>From a brief to a finished piece: script, talking-head video from one photo, voice, captions and edit. Content automations keep a person approving before anything is published.</p>
+          <div class="offer-proof"><a href="#experience">Video-ad platform, about 4 minutes per ad</a><a href="work/listing-engine.html">Listing engine, 19 tests</a></div>
+        </li>
+        <li class="offer-row">
+          <h3>Tests and release gates for AI</h3>
+          <p>Automated tests for the ways an AI system fails: invented numbers, promises it cannot keep, unsafe answers. A release is blocked until they pass.</p>
+          <div class="offer-proof"><a href="#proof">How I test</a></div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -335,7 +368,7 @@
         </div>
 
         <!-- PROJECT 02 -->
-        <article class="proj-feature">
+        <article class="proj-feature" id="work-more">
           <div class="proj-media">
             <div class="proj-kicker"><span>02 · Product data &amp; image checks</span><b>19 tests · CIEDE2000</b></div>
             <div class="le-stage">
@@ -546,7 +579,8 @@
       <div>
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">Let's talk about the work.</h2>
-        <p>For AI engineering roles, project conversations or technical questions, write to me directly.</p>
+        <p>If you have an idea and want to make it work, or a question about anything here, write to me any time. A good first email says what the AI has to do, and what it must never get wrong.</p>
+        <p class="contact-where">Ahmedabad, India <span aria-hidden="true">/</span> IST, UTC+5:30</p>
         <a class="mail" href="mailto:parshwapanchiwala@gmail.com">parshwapanchiwala@gmail.com</a>
       </div>
       <div class="contact-actions">
@@ -563,15 +597,16 @@
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <span>Parshwa Panchiwala, AI engineer, Ahmedabad, India. No cookies, no tracking.</span>
+    <span>Parshwa Panchiwala, AI engineer, Ahmedabad, India. No cookies, no tracking. The opening shot and the tour's avatar and voice are AI-generated.</span>
     <div class="footer-links">
       <a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="mailto:parshwapanchiwala@gmail.com">Email</a>
+      <a href="?intro=1">Replay the opening</a>
     </div>
   </div>
 </footer>
-<script type="module" src="assets/js/app.js"></script>
-<script type="module" src="assets/js/lead-demo.js"></script>
+<script type="module" src="assets/js/app.js?v=14"></script>
+<script type="module" src="assets/js/lead-demo.js?v=14"></script>
 </body>
 </html>
