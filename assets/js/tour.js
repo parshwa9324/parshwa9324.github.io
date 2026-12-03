@@ -4,7 +4,7 @@
    Mouth shapes come from a track computed offline from the audio; captions are the approved script. No libraries. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BASE = new URL('../tour/', import.meta.url).href, V = '?v=16';   /* bump with each release that changes the tour's files */
+const BASE = new URL('../tour/', import.meta.url).href, V = '?v=17';   /* bump with each release that changes the tour's files */
 const SHAPES = [null, 'mouth_small', 'mouth_open', 'mouth_round', 'mouth_wide'];
 let data = null, meta = null, loading = null;
 
