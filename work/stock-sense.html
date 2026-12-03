@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0flQjGXto4tn0ZOb5/xnQOrnVF4VVAFFXH4yPYlrt0Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Sense, a signal-only stock research system, by Parshwa Panchiwala</title>
+<meta name="description" content="Stock Sense studies 500 Indian stocks every night and sends buy signals to my family. It never places an order. Nine ideas were built, measured on real data and rejected.">
+<meta name="author" content="Parshwa Panchiwala">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://parshwa9324.github.io/work/stock-sense.html">
+<meta name="theme-color" content="#090d14">
+<meta property="og:site_name" content="Parshwa Panchiwala">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Parshwa Panchiwala","item":"https://parshwa9324.github.io/"},{"@type":"ListItem","position":2,"name":"All work","item":"https://parshwa9324.github.io/work/"},{"@type":"ListItem","position":3,"name":"Stock Sense","item":"https://parshwa9324.github.io/work/stock-sense.html"}]},{"@type":"CreativeWork","@id":"https://parshwa9324.github.io/work/stock-sense.html#work","url":"https://parshwa9324.github.io/work/stock-sense.html","name":"Stock Sense","headline":"Stock Sense, a signal-only stock research system, by Parshwa Panchiwala","description":"Stock Sense studies 500 Indian stocks every night and sends buy signals to my family. It never places an order. Nine ideas were built, measured on real data and rejected.","inLanguage":"en","author":{"@type":"Person","@id":"https://parshwa9324.github.io/#person","name":"Parshwa Panchiwala","url":"https://parshwa9324.github.io/"},"creator":{"@id":"https://parshwa9324.github.io/#person"},"copyrightHolder":{"@id":"https://parshwa9324.github.io/#person"},"copyrightYear":2026,"isPartOf":{"@id":"https://parshwa9324.github.io/#website"},"image":"https://parshwa9324.github.io/assets/img/og/stock-sense.jpg"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stock Sense, a signal-only stock research system, by Parshwa Panchiwala">
+<meta property="og:description" content="My own research system: 500 Indian stocks scored every night, signals only, 46 regression tests, and nine ideas built, measured and rejected.">
+<meta property="og:url" content="https://parshwa9324.github.io/work/stock-sense.html">
+<meta property="og:image" content="https://parshwa9324.github.io/assets/img/og/stock-sense.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=16">
+<script>(function(){var d=document.documentElement;d.classList.add('js');if(top!==self){d.style.display='none';try{top.location=self.location}catch(e){}}})()</script>
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="nav">
+  <div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name">Parshwa Panchiwala</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Main"><a href="../#experience">Experience</a><a href="../#work" aria-current="page">Work</a><a href="../#proof">How I test</a><a href="../#skills">Skills</a><a href="../#education">Education</a><a href="../#contact" class="nav-contact">Contact</a></nav>
+  </div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="p-hero" aria-labelledby="p-title">
+<div class="shell">
+  <a class="back" href="../#work"><span aria-hidden="true">&larr;</span> Back to work</a>
+  <div class="p-hero-grid">
+    <div><p class="eyebrow">Research system, my own</p><h1 class="p-title" id="p-title">Stock Sense</h1><p class="p-lede">A system that studies 500 Indian stocks every night, scores them, and sends my family a short list of buy signals, each with an entry, a stop and two targets. It only gives signals. It never places an order.</p><div class="chips-row"><span class="fact ok">Signal only</span><span class="fact">46 regression tests</span><span class="fact">9 ideas built, 9 rejected</span><span class="fact">Paused</span></div></div>
+    <div class="stamp-box" aria-hidden="true">Parshwa Panchiwala<br>My own system, 2026</div>
+  </div>
+  <dl class="p-facts"><div><dt>Role</dt><dd>My own system, built with AI coding agents under my direction</dd></div><div><dt>For</dt><dd>My family. Not a product, and not for sale</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, SQLite, Next.js, Linux</dd></div><div><dt>Checked by</dt><dd>46 regression tests and an evening verifier</dd></div><div><dt>Status</dt><dd>Paused. No closed live trades, so no live result is proven</dd></div></dl>
+  <div class="p-stage one">
+    <figure>
+      <table class="clock"><caption class="sr">What runs each trading day, and when (India time)</caption>
+        <tbody>
+          <tr><th scope="row">08:50</th><td>Morning digest to the family</td></tr>
+          <tr><th scope="row">15:45</th><td>Research data collected after the market closes</td></tr>
+          <tr class="hit"><th scope="row">18:00</th><td>Regression tests run first</td></tr>
+          <tr><th scope="row">18:30</th><td>The main run: collect, score, signal, report</td></tr>
+          <tr class="hit"><th scope="row">19:15</th><td>A verifier re-derives what was stored and raises an alert if it disagrees</td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <div class="stage-note"><p class="eyebrow">Every evening, unattended</p><p>The tests run before the main run, and a verifier checks the result after it. 13 scheduled jobs and 5 services ran it without me.</p></div>
+  </div>
+</div>
+</section>
+<section class="p-sec" aria-labelledby="h-run"><div class="wrap">
+  <p class="eyebrow">The nightly run</p><h2 id="h-run" class="p-h2">Collect, score, signal</h2>
+  <ol class="pipe" role="list">
+    <li><h3>Collect</h3><p>Prices, delivery data, fundamentals, news for each company and option chains for 500 stocks. Each collector is wrapped, so one failure never stops the rest.</p></li>
+    <li><h3>Score</h3><p>Four scores for each stock: technical, fundamental, market and sentiment. They are combined into one grade, with weights that change with the state of the market.</p></li>
+    <li><h3>Signal</h3><p>The best grades become signals with an entry zone, a stop and two targets. Every signal is sized, tracked until it resolves, and reported on Telegram and a read-only dashboard.</p></li>
+  </ol>
+</div></section>
+<section class="p-sec" aria-labelledby="h-notes"><div class="wrap">
+  <p class="eyebrow">Implementation</p><h2 id="h-notes" class="p-h2">Build notes</h2>
+  <div class="notes4">
+    <div><h3>The problem</h3><p>A family that invests its own savings needs a method it can check. I wanted a system that shows its evidence, says what is not proven, and stops itself when the market turns.</p></div>
+    <div><h3>The risk rules, in code</h3><p>Each trade risks 1% of capital. No position is larger than 20% of capital, and nothing is borrowed. At most 8 positions are open, with limits for each sector. In a falling or volatile market it stops giving buy signals and only watches.</p></div>
+    <div><h3>How it's checked</h3><p>46 regression tests guard the money path: what to buy, at what size, and when to get out. A walk-forward backtest over 7 years reports its result with a confidence interval, and one reference run is pinned so a report cannot quietly switch to a better-looking one.</p></div>
+    <div><h3>The dashboard</h3><p>A read-only window onto the engine. Every database connection is opened read-only, every query is parameterised, and all input is checked against a whitelist first.</p></div>
+  </div>
+</div></section>
+<section class="p-sec" aria-labelledby="h-kill"><div class="wrap">
+  <p class="eyebrow">Negative results</p><h2 id="h-kill" class="p-h2">Nine ideas, built and removed</h2>
+  <p class="p-sub">Each of these was built, measured on real data, and taken out. A new idea gets tested against the data before it is believed.</p>
+  <table class="ledger">
+    <thead><tr><th scope="col">The idea</th><th scope="col">What the measurement said</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A machine-learning filter to pick the better signals</th><td>AUC 0.500, a coin flip</td></tr>
+      <tr><th scope="row">Trailing-stop exits</th><td>Worse than fixed targets</td></tr>
+      <tr><th scope="row">Intraday breakout trading</th><td>Lost money in walk-forward tests</td></tr>
+      <tr><th scope="row">Shorter holds of 10 and 15 days</th><td>Both worse than 24 days</td></tr>
+      <tr><th scope="row">Time stops, in four variants</th><td>All worse</td></tr>
+      <tr><th scope="row">Hold length set by confidence</th><td>Hold length could not be predicted</td></tr>
+      <tr><th scope="row">Ranking stocks by volatility</th><td>Much worse: a selection trap</td></tr>
+      <tr><th scope="row">Commodity trend-following</th><td>Lost to buy-and-hold on 7 of 7</td></tr>
+      <tr><th scope="row">A 15-minute swing strategy on silver</th><td>540 trades, lost to buy-and-hold</td></tr>
+    </tbody>
+  </table>
+  <p class="p-sub after">The result I learned most from: on the same silver data, the best of 400 random coin-flip strategies beat the best strategy I designed on purpose. Searching through more variants only finds luck, so the search stopped.</p>
+</div></section>
+<section class="p-sec" aria-labelledby="h-bugs"><div class="wrap">
+  <p class="eyebrow">What broke</p><h2 id="h-bugs" class="p-h2">The dangerous bugs don't crash</h2>
+  <p class="p-sub">Five bugs in one week had the same shape: a wrong number that looked right. Four of them, and what changed.</p>
+  <ol class="pipe four" role="list">
+    <li><h3>Old news counted as fresh</h3><p>The sentiment score counted every headline ever collected, because a 10-day limit existed and was never applied. The oldest counted headline was 17 years old.</p></li>
+    <li><h3>A check that watched the wrong thing</h3><p>A health check tested the data feed from a different process than the one doing the work. It said "live" while the monitor ran on delayed prices for a full day.</p></li>
+    <li><h3>A failure that read like a quiet day</h3><p>When data collection failed, the report said that no setups met the rules. A failure now says that it is a failure.</p></li>
+    <li><h3>Two jobs writing at once</h3><p>Two analysis jobs ran at the same time and quietly damaged stored scores. One stock's grade changed from A to B.</p></li>
+  </ol>
+</div></section>
+<section class="p-sec" aria-labelledby="h-not"><div class="wrap">
+  <p class="eyebrow">Plainly</p><h2 id="h-not" class="p-h2">What is not proven</h2>
+  <div class="notes4">
+    <div><h3>No live record</h3><p>It had no closed live trades when it was paused. A backtest is evidence, not a track record, and the project's own notes say so.</p></div>
+    <div><h3>Most of the score is untested</h3><p>Only the technical score has a backtest. The fundamental, market and sentiment scores, 60% of the grade, were being checked by a shadow portfolio that runs on the technical score alone.</p></div>
+    <div><h3>Not advice</h3><p>This is a private family tool. Nothing on this page is investment advice, and nothing here is for sale.</p></div>
+    <div><h3>Paused</h3><p>The system is paused for now, because of server problems. My family used it while it ran.</p></div>
+  </div>
+</div></section>
+<section class="next-sec" aria-label="Next project">
+<div class="shell">
+  <a class="next-link" href="this-site.html"><span><span class="next-k">Next project</span><span class="next-t">This site</span></span><span class="next-ar" aria-hidden="true">&#8599;</span></a>
+  <div class="strip"><p>A question about how it tests an idea? Write to me.</p><div><div class="row"><a class="button" href="mailto:parshwapanchiwala@gmail.com">Email me</a><button class="button quiet" type="button" data-copy="parshwapanchiwala@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p></div></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner"><span>&copy; 2026 Parshwa Panchiwala. All rights reserved. Built and tested in Ahmedabad, India. Demo builds use invented projects or sample data. No cookies, no tracking.</span><div class="footer-links"><a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:parshwapanchiwala@gmail.com">Email</a></div></div>
+</footer>
+<script type="module" src="../assets/js/app.js?v=16"></script>
+</body>
+</html>

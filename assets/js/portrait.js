@@ -294,7 +294,7 @@ export function mountPortrait(canvas, opts = {}) {
       if (ls >= 0 && ls < 1) sw = -.08 + 1.16 * (ls < .5 ? 2 * ls * ls : 1 - Math.pow(-2 * ls + 2, 2) / 2);
     }
     gl.uniform1f(u.uSweep, sw);
-    gl.uniform1f(u.uLine, cam && cam.line ? 1 : 0); gl.uniform1f(u.uLineY, cam && cam.lineY != null ? cam.lineY : 2); gl.uniform1f(u.uAmb, o.ambient); gl.uniform1f(u.uDense, Math.max(1, Math.min(3, count / 180000)));
+    gl.uniform1f(u.uLine, cam && cam.line ? 1 : 0); gl.uniform1f(u.uLineY, cam && cam.lineY != null ? cam.lineY : 2); gl.uniform1f(u.uAmb, o.ambient); gl.uniform1f(u.uDense, Math.max(count < 200000 ? 1.8 : 1, Math.min(3, count / 180000)));   /* the smaller phone cloud is packed into a small screen, so it gets the same dimming and never forms a white ball */
     gl.uniform2f(u.uMouse, st.mx, st.my);
     gl.uniform3f(u.uLight, (st.cl[0] - .5) * 2.2, (.5 - st.cl[1]) * 1.6 + .2, 1.0);
     gl.uniform3fv(u.uWarm, o.warm); gl.uniform3fv(u.uCool, o.cool); gl.uniform3fv(u.uRim, o.rim);

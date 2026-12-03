@@ -4,7 +4,7 @@
    Mouth shapes come from a track computed offline from the audio; captions are the approved script. No libraries. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BASE = new URL('../tour/', import.meta.url).href, V = '?v=15';   /* bump with each release that changes the tour's files */
+const BASE = new URL('../tour/', import.meta.url).href, V = '?v=16';   /* bump with each release that changes the tour's files */
 const SHAPES = [null, 'mouth_small', 'mouth_open', 'mouth_round', 'mouth_wide'];
 let data = null, meta = null, loading = null;
 
@@ -136,6 +136,8 @@ export async function start(from = 0) {
     return true;
   };
   /* a chapter opens: one scroll that shows every claim's proof if they fit together, else the first one */
+  /* proof that sits inside a closed project of the casebook: open that project */
+  const openCase = st => { const cx = st && st.els[0] && st.els[0].closest('.case-ex'); if (cx && !cx.classList.contains('on')) { const row = document.getElementById(cx.getAttribute('aria-labelledby')); if (row) row.click(); } };
   const openChapter = c => {
     const t = $(c.target), f = free(), natural = !t ? null : t.id === 'hero' ? 0 : t.getBoundingClientRect().top + scrollY - f.top + 12;
     const all = rectOf(steps.flatMap(x => x.els)), first = steps.length ? rectOf(steps[0].els) : null;
@@ -145,6 +147,7 @@ export async function start(from = 0) {
   /* a claim is made: bring its proof into the clear if it is not there, and move the frame and the line to it */
   const focus = (k, opening) => {
     at = k; const st = steps[k]; if (!st) { frame.classList.remove('on'); return; }
+    openCase(st);
     let moved = !!opening;
     if (!opening) { const u = rectOf(st.els), f = free(); if (u && !seen(u, f)) moved = scrollPage(aimAt(u, f, null), true); }
     frame.classList.add('on');
@@ -179,7 +182,7 @@ export async function start(from = 0) {
     cap.textContent = c.cues[0].t; lastCue = c.cues[0];
     steps = (c.proof || []).map(p => typeof p === 'string' ? { t: 0, els: $$(p) } : { t: timeOf(c, p.at), els: $$(p.sel) }).filter(x => x.els.length).sort((a, b) => a.t - b.t);
     box = null; at = -1; frame.classList.remove('on'); lead.classList.remove('go'); leadAt = 0;
-    const moved = openChapter(c); if (steps.length && steps[0].t <= .05) focus(0, moved || true);
+    openCase(steps[0]); const moved = openChapter(c); if (steps.length && steps[0].t <= .05) focus(0, moved || true);
     audio.src = src(c.id); audio.currentTime = 0;
     if (play) audio.play().catch(() => { userPaused = true; }).finally(setPlayIcon);
     if (i + 1 < n) { const pre = new Audio(); pre.preload = 'auto'; pre.src = src(chapters[i + 1].id); }   /* the next chapter buffers while this one plays */

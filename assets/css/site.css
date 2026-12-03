@@ -597,4 +597,39 @@ html:has(meta[property="og:url"][content$="whatsapp-lead-assistant.html"]) #p-ti
 html:has(meta[property="og:url"][content$="listing-engine.html"]) #p-title{view-transition-name:pt-listing}
 html:has(meta[property="og:url"][content$="elocia.html"]) #p-title{view-transition-name:pt-elocia}
 html:has(meta[property="og:url"][content$="ai-resume-screening.html"]) #p-title{view-transition-name:pt-resume}
+html:has(meta[property="og:url"][content$="stock-sense.html"]) #p-title{view-transition-name:pt-stock}
+html:has(meta[property="og:url"][content$="this-site.html"]) #p-title{view-transition-name:pt-site}
+html:has(meta[property="og:url"][content$="ai-kart.html"]) #p-title{view-transition-name:pt-aikart}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- v16: Stock Sense and This site ---------- */
+.clock{width:100%;border-collapse:collapse;background:var(--bg-2);border:1px solid var(--line)}
+.clock th,.clock td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.clock tr:last-child th,.clock tr:last-child td{border-bottom:0}
+.clock th{width:1%;white-space:nowrap;color:var(--ink-3);font:400 .82rem/1.5 var(--mono)}
+.clock td{color:var(--ink-2);font-size:.95rem;line-height:1.5}
+.clock .hit th{color:var(--amber)}
+.clock .hit td{color:var(--ink)}
+.ledger{width:100%;margin-top:clamp(28px,4vw,48px);border-collapse:collapse;border-top:1px solid var(--line-2)}
+.ledger th,.ledger td{padding:15px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.ledger thead th{color:var(--ink-3);font:400 .7rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ledger thead th:last-child,.ledger td{text-align:right}
+.ledger tbody th{padding-right:24px;color:var(--ink);font-weight:400;font-size:1.02rem;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:1.5px}
+.ledger td{color:var(--coral);font:400 .82rem/1.5 var(--mono)}
+.p-sub.after{max-width:62ch;margin-top:clamp(24px,3vw,36px);color:var(--ink)}
+.p-stage img.bare{border:0;background:none}
+@media (max-width:560px){
+  .ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .ledger tr{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+  .ledger th,.ledger td{display:block;padding:0;border:0;text-align:left}
+  .ledger td{margin-top:4px}
+  .clock th,.clock td{padding:12px 14px}
+}
+.pipe.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(18px,2.2vw,34px)}
+.pipe.five h3{font-size:1.42rem}
+@media (max-width:1199px){.pipe.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:999px){.pipe.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pipe.five{grid-template-columns:1fr}}
+.wide-video{margin:clamp(28px,4vw,48px) 0 0}
+.wide-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);background:var(--bg-2)}
+.wide-video figcaption{max-width:70ch;margin-top:14px;color:var(--ink-3);font-size:.9rem;line-height:1.6}

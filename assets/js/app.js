@@ -1,6 +1,6 @@
 /* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies. The only thing kept is one local flag
    (set in intro.js) that remembers the opening was seen; it never leaves the browser. */
-import { mountPortrait } from './portrait.js?v=15';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
+import { mountPortrait } from './portrait.js?v=16';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -79,7 +79,7 @@ if (canvas && visual) {
       window.__portrait = portrait;
     } catch (e) { portrait = null; }
     if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
-    if (introMode) import('./intro.js?v=15').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
+    if (introMode) import('./intro.js?v=16').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
       .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
   const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
@@ -127,7 +127,7 @@ if (canvas && visual) {
   const btn = $('#tourStart');
   if (btn) {
     btn.hidden = false;
-    const tour = () => import('./tour.js?v=15');
+    const tour = () => import('./tour.js?v=16');
     btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
     /* after the first-visit opening, the avatar says hello once (silent unless sound was turned on there) */
     document.addEventListener('intro-done', e => { if (!reduce) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
@@ -145,16 +145,62 @@ if (canvas && visual) {
   }
 }
 
-/* project card on the home page: the check, or the real demo video */
-$$('.media-switch').forEach(sw => {
-  const root = sw.closest('.proj-media'), btns = $$('[data-show]', sw);
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $$('[data-panel]', root).forEach(p => { p.hidden = p.dataset.panel !== b.dataset.show; });
-    const v = root.querySelector('[data-panel="video"] video');
-    if (v && b.dataset.show !== 'video') v.pause();
-  }));
-});
+/* small live demos inside projects: their code loads only when the project is shown */
+{
+  const demos = $$('[data-demo="pathfind"]');
+  if (demos.length) {
+    const load = el => import('./pathfind.js?v=16').then(m => m.mount(el)).catch(() => {});
+    const showing = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
+    document.addEventListener('case-open', e => { const d = e.detail && e.detail.querySelector('[data-demo="pathfind"]'); if (d) load(d); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && showing(e.target)) { io.unobserve(e.target); load(e.target); } }), { rootMargin: '200px 0px' });
+      demos.forEach(d => io.observe(d));
+    } else demos.filter(showing).forEach(load);
+  }
+}
+
+/* the casebook: pick a project in the ledger and it opens beside the list (wide screens) or under its row (phones) */
+{
+  const book = $('#casebook');
+  if (book) {
+    const rows = $$('.case-row', book), wide = matchMedia('(min-width:1000px)');
+    const panel = r => document.getElementById(r.getAttribute('aria-controls'));
+    const isOpen = r => r.getAttribute('aria-expanded') === 'true';
+    const set = (r, on) => { const x = panel(r), was = x.classList.contains('on'); r.setAttribute('aria-expanded', String(on)); x.classList.toggle('on', on); if (on && !was) document.dispatchEvent(new CustomEvent('case-open', { detail: x })); };
+    const pick = r => rows.forEach(x => set(x, x === r));          /* wide: exactly one project is open */
+    /* a project taller than the window sticks higher up, so its last line can still be reached */
+    const fit = () => { if (!wide.matches) return; const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 70;
+      $$('.case-ex', book).forEach(x => { x.style.top = Math.min(nav + 18, innerHeight - x.offsetHeight - 14) + 'px'; }); };
+    addEventListener('resize', fit, { passive: true }); addEventListener('load', fit); fit();
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); $$('.case-ex', book).forEach(x => ro.observe(x)); }   /* a picture loads, or the technical notes open */
+    let wait, hot = null, px = -1, py = -1;
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });   /* runs after the rows' own listeners */
+    rows.forEach((r, i) => {
+      r.addEventListener('click', () => { if (wide.matches) pick(r); else set(r, !isOpen(r)); });
+      /* resting the mouse on a row previews it; a row that only slides under a still pointer while the page scrolls does not */
+      r.addEventListener('pointermove', e => {
+        const moved = e.clientX !== px || e.clientY !== py;      /* the pointer itself moved; the page did not just slide under it */
+        if (!moved || e.pointerType !== 'mouse' || !wide.matches || isOpen(r) || hot === r) return;
+        hot = r; clearTimeout(wait); wait = setTimeout(() => { hot = null; pick(r); }, 120);
+      });
+      r.addEventListener('pointerleave', () => { if (hot === r) { hot = null; clearTimeout(wait); } });
+      r.addEventListener('keydown', e => {
+        const to = e.key === 'ArrowDown' ? rows[i + 1] : e.key === 'ArrowUp' ? rows[i - 1] : e.key === 'Home' ? rows[0] : e.key === 'End' ? rows[rows.length - 1] : null;
+        if (!to) return;
+        e.preventDefault(); to.focus(); if (wide.matches) pick(to);
+      });
+    });
+    wide.addEventListener('change', () => { if (wide.matches) pick(rows.find(isOpen) || rows[0]); });
+    /* a link such as #case-stock opens that project */
+    const fromHash = () => {
+      const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      const r = el && el.closest('#casebook') && (el.matches('.case-row') ? el : document.getElementById(el.getAttribute('aria-labelledby') || ''));
+      if (!r) return;
+      if (wide.matches) pick(r); else { set(r, true); r.scrollIntoView({ block: 'start' }); }
+    };
+    addEventListener('hashchange', fromHash); fromHash();
+  }
+}
 
 /* demo videos load as they come near and play only while on screen */
 {
