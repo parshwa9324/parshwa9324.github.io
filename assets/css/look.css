@@ -1,0 +1,43 @@
+/* v18 look, "Steel and gold": graphite and silver, gold only as light and on the measured numbers, warm paper in the light rooms.
+   Fonts (latin subsets from Google Fonts, fonts.gstatic.com, SIL Open Font License 1.1):
+   Mona Sans (variable, width and weight) for everything; Bodoni Moda (roman and italic) only for the big headline of a light room.
+   This file holds the fonts, the colour tokens and a few type rules. It is the one source: _tools/build-work.mjs copies it to the end of
+   home.css and site.css, so no page loads it on its own. Edit it here, then run that script. */
+@font-face{font-family:"Mona Sans";src:url(../fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+/* not preloaded: used only below the first screen */
+@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+
+:root{
+  /* dark rooms */
+  --night:#0a0a0b; --night-2:#0f0f11; --night-3:#17171a; --night-4:#222226;
+  --ink:#f1efe9; --ink-2:#b8b6b0; --ink-3:#86847f;
+  /* the one metal */
+  --gold:#d8b56e; --gold-2:#edd8a6; --gold-deep:#a9834a;
+  --gold-metal:linear-gradient(100deg,#f3e3b8 0%,#d8b56e 38%,#a9834a 72%,#e6cd96 100%);
+  /* light rooms: warm paper */
+  --paper:#f4ecdf; --paper-2:#ebe2d2; --card:#ebe2d2;
+  --dark:#100d0b; --dark-2:#3e3830; --dark-3:#5e564b;
+  --accent-d:#6f5426;
+  /* meaning inside the live check: passed, blocked */
+  --ok:#d8b56e; --bad:#e08f7c;
+  /* the dark figures inside light rooms (casebook, the phone in the live check) */
+  --fig:#131315; --screen:#131315; --bubble:#1e1e22; --mine:#2e2a22; --phone-hi:#2c2c31; --phone-bar:#1a1a1d;
+
+  --sans:"Mona Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --disp:var(--sans);
+  /* the display voice: wide light capitals for the name and the last line, medium weight for sentences */
+  --disp-w:430; --disp-stretch:100%; --disp-track:-.04em; --disp-opsz:normal;
+  --em-style:normal;
+  --name-size:min(6.4vw,calc(min(1320px,100vw - 64px) / 13.4));   /* the name always fits the page width in one line */
+  --name-w:300; --name-stretch:125%; --name-track:-.012em; --name-opsz:normal;
+  --num-w:300; --num-stretch:112%; --num-track:-.03em;
+  --head-lh:.98;
+}
+
+.contact h2{font-weight:300;font-stretch:118%;letter-spacing:-.035em;line-height:.9;text-transform:uppercase}
+.contact .mail{font-family:var(--disp);font-weight:400}
+
+/* the big headline of a light room: a high-contrast serif, roman, the second half italic and quieter */
+.paper .sec-head h2,.sand .sec-head h2{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;font-stretch:100%;font-variation-settings:"opsz" 48;letter-spacing:-.02em}
+.paper .sec-head h2 em,.sand .sec-head h2 em{font-style:italic}

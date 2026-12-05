@@ -9,4 +9,4 @@ You may view the site in a browser and link to it.
 
 Exceptions, which keep their own licences:
 - assets/vendor/lenis.min.js (Lenis, MIT licence)
-- assets/fonts (Inter, Instrument Serif and JetBrains Mono, SIL Open Font Licence)
+- assets/fonts (Inter, Instrument Serif, JetBrains Mono, Mona Sans and Bodoni Moda, SIL Open Font Licence)

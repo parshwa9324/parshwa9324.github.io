@@ -5,6 +5,9 @@ export function mount(root) {
   if (!root || root.dataset.on) return; root.dataset.on = '1';
   const cv = root.querySelector('canvas'), out = root.querySelector('[data-out]'), btns = [...root.querySelectorAll('[data-algo]')], again = root.querySelector('[data-new]');
   const ctx = cv.getContext('2d'); if (!ctx) return;
+  /* colours come from the page's stylesheet (the home page's look, or the project pages' older names) */
+  const css = getComputedStyle(root), tok = (...n) => n.map(k => css.getPropertyValue(k).trim()).find(Boolean) || 'gray';
+  const C_LIGHT = tok('--ink'), C_GOLD = tok('--gold', '--amber'), C_OK = tok('--ok', '--jade'), C_DARK = tok('--dark');
   const C = 30, R = 14, N = C * R, S = (R >> 1) * C + 1, E = (R >> 1) * C + C - 2;
   const NAME = { bfs: 'Breadth-first search', dijkstra: 'Dijkstra', astar: 'A*' };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,16 +38,16 @@ export function mount(root) {
     const w = cv.clientWidth || 600, dpr = Math.min(2, window.devicePixelRatio || 1);
     cell = w / C; cv.width = Math.round(w * dpr); cv.height = Math.round(cell * R * dpr); cv.style.height = (cell * R) + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
-  const box = (i, color, inset = 1) => { ctx.fillStyle = color; ctx.fillRect((i % C) * cell + inset, (i / C | 0) * cell + inset, cell - inset * 2, cell - inset * 2); };
+  const box = (i, color, inset = 1, a = 1) => { ctx.globalAlpha = a; ctx.fillStyle = color; ctx.fillRect((i % C) * cell + inset, (i / C | 0) * cell + inset, cell - inset * 2, cell - inset * 2); ctx.globalAlpha = 1; };
   function draw() {
     ctx.clearRect(0, 0, cv.clientWidth, cell * R);
-    for (let i = 0; i < N; i++) if (wall[i]) box(i, 'rgba(243,238,228,.2)');
+    for (let i = 0; i < N; i++) if (wall[i]) box(i, C_LIGHT, 1, .2);
     if (run) {
-      for (let k = 0; k < shown; k++) box(run.order[k], 'rgba(255,184,92,.34)');
-      for (let k = 0; k < pathShown; k++) box(run.path[k], '#7ce2c5');
+      for (let k = 0; k < shown; k++) box(run.order[k], C_GOLD, 1, .34);
+      for (let k = 0; k < pathShown; k++) box(run.path[k], C_OK);
     }
-    box(S, '#ffb85c', 0); box(E, '#7ce2c5', 0);
-    ctx.fillStyle = '#0e141e'; ctx.font = `700 ${Math.max(8, cell * .55)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    box(S, C_GOLD, 0); box(E, C_OK, 0);
+    ctx.fillStyle = C_DARK; ctx.font = `700 ${Math.max(8, cell * .55)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('A', (S % C + .5) * cell, ((S / C | 0) + .54) * cell); ctx.fillText('B', (E % C + .5) * cell, ((E / C | 0) + .54) * cell);
   }
   const say = () => { out.textContent = run.path.length ? `${NAME[algo]} looked at ${run.order.length} cells to find a path of ${run.path.length - 1} steps.` : `${NAME[algo]} looked at ${run.order.length} cells. There is no way through: remove a wall.`; };

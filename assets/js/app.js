@@ -1,6 +1,6 @@
 /* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies. The only thing kept is one local flag
    (set in intro.js) that remembers the opening was seen; it never leaves the browser. */
-import { mountPortrait } from './portrait.js?v=17';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
+import { mountPortrait } from './portrait.js?v=18';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -10,7 +10,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 /* a note for engineers who open DevTools */
 if ($('#bench')) try {
   console.log('%cParshwa Panchiwala%c\nThe 3D face is a raw WebGL2 point cloud: photo + depth map, 3-pixel central-difference normals, no 3D libraries.\nThe bench runs a simplified browser copy of lra/guard.py from the demo build. No cookies, no trackers.',
-    'background:#ffb85c;color:#090d14;font-weight:700;padding:3px 8px;border-radius:2px', 'color:#9eaab6;line-height:1.6');
+    'background:#d8b56e;color:#0a0a0b;font-weight:700;padding:3px 8px;border-radius:2px', 'color:#86847f;line-height:1.6');
 } catch (e) {}
 
 /* smooth scrolling on desktop only; phones keep their own scrolling */
@@ -79,7 +79,7 @@ if (canvas && visual) {
       window.__portrait = portrait;
     } catch (e) { portrait = null; }
     if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
-    if (introMode) import('./intro.js?v=17').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
+    if (introMode) import('./intro.js?v=18').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
       .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
   const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
@@ -127,7 +127,7 @@ if (canvas && visual) {
   const btn = $('#tourStart');
   if (btn) {
     btn.hidden = false;
-    const tour = () => import('./tour.js?v=17');
+    const tour = () => import('./tour.js?v=18');
     btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
     /* after the first-visit opening, the avatar says hello once (silent unless sound was turned on there) */
     document.addEventListener('intro-done', e => { if (!reduce) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
@@ -149,13 +149,27 @@ if (canvas && visual) {
 {
   const demos = $$('[data-demo="pathfind"]');
   if (demos.length) {
-    const load = el => import('./pathfind.js?v=17').then(m => m.mount(el)).catch(() => {});
+    const load = el => import('./pathfind.js?v=18').then(m => m.mount(el)).catch(() => {});
     const showing = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
     document.addEventListener('case-open', e => { const d = e.detail && e.detail.querySelector('[data-demo="pathfind"]'); if (d) load(d); });
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && showing(e.target)) { io.unobserve(e.target); load(e.target); } }), { rootMargin: '200px 0px' });
       demos.forEach(d => io.observe(d));
     } else demos.filter(showing).forEach(load);
+  }
+}
+
+/* drawn scenes and real recordings inside projects: their code, styles, posters and video load only when the project is shown */
+{
+  const items = $$('[data-scene], video[data-case-video]');
+  if (items.length) {
+    const go = el => import('./scenes.js?v=18').then(m => m.mount(el)).catch(() => {});
+    const showing = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
+    document.addEventListener('case-open', e => { e.detail && e.detail.querySelectorAll('[data-scene], video[data-case-video]').forEach(go); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && showing(e.target)) { io.unobserve(e.target); go(e.target); } }), { rootMargin: '200px 0px' });
+      items.forEach(d => io.observe(d));
+    } else items.filter(showing).forEach(go);
   }
 }
 

@@ -1,0 +1,128 @@
+/* The motion of the casebook scenes. Loaded by scenes.js only when a project is shown.
+   The drawing at rest (work.css) is the final frame; every animation here ends on it.
+   One run = var(--sc-dur), played var(--sc-it) times. .run starts it, .hold pauses it (out of view). */
+
+.scene.run :is(.v-cards,.v-ghost,.v-lit,.v-face,.v-bar,.v-cap,.v-ring,.v-ad,
+  .vo-you,.vo-agent,.vo-echo,.vo-echo-head,.vo-cut,.vo-stop,.vo-pipe,.vo-dot2,.sc-s1,.sc-s2,
+  .s-post,.s-dup,.s-out,.s-keep,.s-keep .card,.strike,.s-win,.s-r,.s-who,.s-tick circle,.s-tick path,
+  .c-lens,.c-top,.c-s1,.c-s2,.c-s3,.c-who,.c-tick circle,.c-tick path,.c-bar,.sc-loop,
+  .k-field,.k-scan,.k-sig,.k-msg,
+  .a-m,.a-arc,.a-needle,.a-tag,.a-why,
+  .sc-a i,.sc-clock),
+.scene.run:not(.sc-voice) .sc-end{
+  animation-duration:var(--sc-dur);animation-iteration-count:var(--sc-it);animation-fill-mode:both;animation-timing-function:ease-in-out}
+.scene.hold *{animation-play-state:paused!important}
+.scene.run .sc-clock{animation-name:sc-clock;animation-timing-function:linear}
+@keyframes sc-clock{to{opacity:1}}
+
+/* shared: the dot that runs along an arrow (starts at --d), the closing line */
+.scene.run .sc-a i{animation-name:sc-dot;animation-delay:var(--d);animation-timing-function:linear}
+@keyframes sc-dot{0%{left:5px;opacity:0}2%{opacity:1}10%{left:calc(100% - 9px);opacity:1}12%,100%{left:calc(100% - 9px);opacity:0}}
+.scene.run:not(.sc-voice) .sc-end{animation-name:sc-end}
+@keyframes sc-end{0%,84%{opacity:0}90%{opacity:1}}
+.scene :is(.v-face,.v-ad,.vo-cut,.vo-stop,.vo-dot2,.s-tick circle,.c-tick circle,.k-msg,.a-m,.a-tag,.a-why,.s-win){transform-box:fill-box;transform-origin:50% 50%}
+
+/* 1. video: photo and brief go in, the face speaks with captions, a finished ad comes out */
+.scene.run .v-cards{animation-name:sc-v-cards}
+@keyframes sc-v-cards{0%{opacity:0;transform:translateX(-12px)}10%{opacity:1;transform:none}}
+.scene.run .v-ghost{animation-name:sc-v-ghost}
+@keyframes sc-v-ghost{0%,13%{opacity:0;transform:none}15%{opacity:.85;transform:none}27%,100%{opacity:0;transform:translateX(46px)}}
+.scene.run .v-lit{animation-name:sc-v-lit}
+@keyframes sc-v-lit{0%,26%{opacity:0}32%{opacity:1}}
+.scene.run .v-face{animation-name:sc-v-face}
+@keyframes sc-v-face{0%,28%{opacity:0;transform:translateY(4px)}36%{opacity:1;transform:none}}
+.scene.run .v-bar{animation-name:sc-v-bar;animation-delay:calc(var(--i) * -.11s)}
+@keyframes sc-v-bar{0%,30%{opacity:0;transform:scaleY(.2)}33%{opacity:1;transform:scaleY(.2)}37%{transform:scaleY(1.25)}41%{transform:scaleY(.4)}45%{transform:scaleY(1)}49%{transform:scaleY(.3)}53%{transform:scaleY(1.15)}57%{transform:scaleY(.5)}61%{transform:scaleY(.95)}65%{transform:scaleY(.35)}69%{transform:none}}
+.scene.run .v-cap{animation-name:sc-v-cap;animation-delay:calc(var(--i) * .32s)}
+@keyframes sc-v-cap{0%,40%{opacity:.16}43%{opacity:1}}
+.scene.run .v-ring{animation-name:sc-v-ring}
+@keyframes sc-v-ring{0%,64%{stroke-dashoffset:101}90%{stroke-dashoffset:0}}
+.scene.run .v-ad{animation-name:sc-v-ad}
+@keyframes sc-v-ad{0%,84%{opacity:0;transform:scale(.7)}92%{opacity:1;transform:none}}
+
+/* 2. voice: 14 s, once. First half: the agent hears its own echo and cuts itself off. Second half: the echo is cancelled */
+.scene.run .vo-you{animation-name:sc-vo-you}
+@keyframes sc-vo-you{0%{stroke-dashoffset:101;opacity:1}9%{stroke-dashoffset:0}44%{stroke-dashoffset:0;opacity:1}48%{stroke-dashoffset:0;opacity:0}50%{stroke-dashoffset:101;opacity:0}51%{stroke-dashoffset:101;opacity:1}59%{stroke-dashoffset:0}}
+.scene.run .vo-agent{animation-name:sc-vo-agent}
+@keyframes sc-vo-agent{0%,11%{stroke-dashoffset:101;opacity:1}22%,25%{stroke-dashoffset:60;opacity:1}30%,46%{stroke-dashoffset:60;opacity:.22}49%{stroke-dashoffset:60;opacity:0}50%{stroke-dashoffset:101;opacity:0}62%{stroke-dashoffset:101;opacity:1}90%{stroke-dashoffset:0}}
+.scene.run :is(.vo-echo,.vo-echo-head){animation-name:sc-vo-echo;animation-timing-function:linear}
+@keyframes sc-vo-echo{0%,13%{opacity:0;stroke-dashoffset:0}16%{opacity:.95}25%{opacity:.95;stroke-dashoffset:-28}29%{opacity:0;stroke-dashoffset:-34}64%{opacity:0;stroke-dashoffset:0}67%{opacity:.8}74%{opacity:.38;stroke-dashoffset:-20}}
+.scene.run .vo-cut{animation-name:sc-vo-cut}
+@keyframes sc-vo-cut{0%,23%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:none}45%{opacity:1;transform:none}49%,100%{opacity:0;transform:none}}
+.scene.run .vo-stop{animation-name:sc-vo-stop}
+@keyframes sc-vo-stop{0%,64%{opacity:0;transform:scale(.3)}68%{opacity:1;transform:none}}
+.scene.run .vo-pipe{animation-name:sc-vo-pipe}
+@keyframes sc-vo-pipe{0%,58%{opacity:0;stroke-width:1.2}63%{opacity:1;stroke-width:3}70%{stroke-width:1.2}}
+.scene.run .vo-dot2{animation-name:sc-vo-ring}
+@keyframes sc-vo-ring{0%,11%{opacity:0;transform:scale(.6)}14%{opacity:.6;transform:none}22%{opacity:0;transform:scale(1.3)}62%{opacity:0;transform:scale(.6)}67%{opacity:.6;transform:none}75%{opacity:0;transform:scale(1.3)}80%{opacity:0;transform:scale(.6)}86%{opacity:.45;transform:none}}
+.scene.run .sc-s1{animation-name:sc-vo-s1}
+@keyframes sc-vo-s1{0%,22%{opacity:0}25%,46%{opacity:1}49%,100%{opacity:0}}
+.scene.run .sc-s2{animation-name:sc-vo-s2}
+@keyframes sc-vo-s2{0%,86%{opacity:0}90%{opacity:1}}
+
+/* 3. sales: posts pour in, duplicates and the rest drop out, a person approves */
+.scene.run .s-post{animation-name:sc-s-post;animation-delay:calc(var(--i) * .13s)}
+@keyframes sc-s-post{0%{opacity:0;transform:translateY(-18px)}9%{opacity:1;transform:none}}
+.scene.run .s-dup{animation-name:sc-s-dup}
+@keyframes sc-s-dup{0%,30%{opacity:0;transform:translateX(-8px)}36%,40%{opacity:1;transform:none}46%{opacity:.34;transform:none}}
+.scene.run .strike{animation-name:sc-s-strike}
+@keyframes sc-s-strike{0%,40%{opacity:0}44%{opacity:1}}
+.scene.run .s-out{animation-name:sc-s-out}
+@keyframes sc-s-out{0%,30%{opacity:0;transform:translateX(-8px)}36%,48%{opacity:1;transform:none}54%{opacity:.3;transform:none}}
+.scene.run .s-keep{animation-name:sc-s-in}
+@keyframes sc-s-in{0%,30%{opacity:0;transform:translateX(-8px)}36%{opacity:1;transform:none}}
+.scene.run .s-keep .card{animation-name:sc-s-keep}
+@keyframes sc-s-keep{0%,52%{stroke:var(--ink-3);fill:color-mix(in srgb,var(--ink) 6%,transparent)}58%{stroke:var(--cb-gold);fill:color-mix(in srgb,var(--cb-gold) 10%,transparent)}}
+.scene.run .s-win{animation-name:sc-s-win}
+@keyframes sc-s-win{0%,58%{opacity:0;transform:translateY(6px)}64%{opacity:1;transform:none}}
+.scene.run .s-r{animation-name:sc-s-r;animation-delay:calc(var(--i) * .25s)}
+@keyframes sc-s-r{0%,64%{opacity:0}68%{opacity:1}}
+.scene.run .s-who{animation-name:sc-s-who}
+@keyframes sc-s-who{0%,72%{opacity:0}78%{opacity:1}}
+.scene.run .s-tick circle{animation-name:sc-tick-c}
+@keyframes sc-tick-c{0%,76%{opacity:0;transform:scale(.5)}81%{opacity:1;transform:none}}
+.scene.run .s-tick path{animation-name:sc-tick-p}
+@keyframes sc-tick-p{0%,80%{stroke-dashoffset:101}88%{stroke-dashoffset:0}}
+
+/* 4. content: four stations in a loop */
+.scene.run .c-lens{animation-name:sc-c-lens}
+@keyframes sc-c-lens{0%{opacity:0;transform:translate(-34px,8px)}4%{opacity:1}18%{opacity:1;transform:none}}
+.scene.run .c-top{animation-name:sc-c-top;animation-delay:calc(var(--i) * .3s)}
+@keyframes sc-c-top{0%,12%{stroke:var(--ink-3);fill:color-mix(in srgb,var(--ink) 6%,transparent)}16%{stroke:var(--cb-gold);fill:color-mix(in srgb,var(--cb-gold) 18%,transparent)}}
+.scene.run :is(.c-s1,.c-s2,.c-s3){animation-name:sc-c-slide}
+.scene.run .c-s2{animation-delay:.18s}.scene.run .c-s1{animation-delay:.36s}
+@keyframes sc-c-slide{0%,30%{opacity:0;transform:translateX(-20px)}38%{opacity:1;transform:none}}
+.scene.run .c-who{animation-name:sc-c-who}
+@keyframes sc-c-who{0%,47%{opacity:.25}52%{opacity:1}}
+.scene.run .c-tick circle{animation-name:sc-c-tc}
+@keyframes sc-c-tc{0%,52%{opacity:0;transform:scale(.5)}57%{opacity:1;transform:none}}
+.scene.run .c-tick path{animation-name:sc-c-tp}
+@keyframes sc-c-tp{0%,56%{stroke-dashoffset:101}63%{stroke-dashoffset:0}}
+.scene.run .c-bar{animation-name:sc-c-bar;animation-delay:calc(var(--i) * .18s)}
+@keyframes sc-c-bar{0%,68%{transform:scaleY(.08)}80%{transform:none}}
+.scene.run .sc-loop{animation-name:sc-c-loop}
+@keyframes sc-c-loop{0%,84%{border-color:var(--ink-3)}89%{border-color:var(--cb-gold)}96%{border-color:var(--ink-3)}}
+
+/* 5. stock: a scan passes over 500 dots at night, a few light up, one message goes out */
+.scene.run .k-field{animation-name:sc-k-field}
+@keyframes sc-k-field{0%{opacity:.35}20%{opacity:1}}
+.scene.run .k-scan{animation-name:sc-k-scan;animation-timing-function:linear}
+@keyframes sc-k-scan{0%,6%{opacity:0;transform:none}9%{opacity:1;transform:none}55%{opacity:1;transform:translateX(232px)}58%,100%{opacity:0;transform:translateX(232px)}}
+.scene.run .k-sig{animation-name:sc-k-sig;animation-delay:calc(var(--x) * 2.9s)}
+@keyframes sc-k-sig{0%,9%{opacity:0;transform:scale(.3)}12%{opacity:1;transform:scale(1.7)}16%{opacity:1;transform:none}}
+.scene.run .k-msg{animation-name:sc-k-msg}
+@keyframes sc-k-msg{0%,68%{opacity:0;transform:translateY(8px)}75%{opacity:1;transform:none}}
+
+/* 6. AI-Kart: measurements in, the size engine weighs them, a size and its reason come out */
+.scene.run .a-m{animation-name:sc-a-m;animation-delay:calc(var(--i) * .3s)}
+@keyframes sc-a-m{0%,3%{opacity:0;transform:scaleX(.2)}9%{opacity:1;transform:none}}
+.scene.run .a-arc{animation-name:sc-a-arc}
+@keyframes sc-a-arc{0%,38%{stroke-dashoffset:101}52%{stroke-dashoffset:38}}
+.scene.run .a-needle{animation-name:sc-a-needle}
+@keyframes sc-a-needle{0%,38%{transform:rotate(-90deg)}46%{transform:rotate(55deg)}50%{transform:rotate(14deg)}54%{transform:rotate(28deg)}}
+.scene.run .a-tag{animation-name:sc-a-tag;transform-origin:50% 0}
+@keyframes sc-a-tag{0%,64%{opacity:0;transform:translateY(-10px) rotate(-6deg)}72%{opacity:1;transform:none}}
+.scene.run .a-why{animation-name:sc-a-why;animation-delay:calc(var(--i) * .25s);transform-origin:0 50%}
+@keyframes sc-a-why{0%,74%{opacity:0;transform:scaleX(0)}82%{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
