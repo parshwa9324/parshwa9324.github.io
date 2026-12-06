@@ -302,7 +302,8 @@ export function mountPortrait(canvas, opts = {}) {
   }
   function loop() {
     cancelAnimationFrame(st.raf);
-    const run = now => { if (st.visible && !st.frozen) draw((now - t0) / 1000); st.raf = requestAnimationFrame(run); };
+    /* v19: off screen the loop stops altogether (no frame callbacks at all); the observer below starts it again */
+    const run = now => { if (!st.visible) { st.raf = 0; return; } if (!st.frozen) draw((now - t0) / 1000); st.raf = requestAnimationFrame(run); };
     st.raf = requestAnimationFrame(run);
   }
 
@@ -324,7 +325,7 @@ export function mountPortrait(canvas, opts = {}) {
       st.lx = .5 + st.tx * .6; st.ly = .4 + st.ty; st.last = performance.now();
     }, { passive: true });
   }
-  new IntersectionObserver(es => { st.visible = es[0].isIntersecting; }).observe(canvas);
+  new IntersectionObserver(es => { st.visible = es[es.length - 1].isIntersecting; if (st.visible && ready && !st.raf) loop(); }).observe(canvas);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(st.raf); canvas.dispatchEvent(new CustomEvent('portrait-failed')); });
 
   const api = {
@@ -343,6 +344,7 @@ export function mountPortrait(canvas, opts = {}) {
       st.cam = v;   /* read live every frame, so the director just mutates it */
     },
     get ready() { return ready; },
+    get running() { return !!st.raf; },   /* v19: true only while the face is on screen and drawing */
     get count() { return count; }
   };
   if (o.debug) Object.assign(api, {

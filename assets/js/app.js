@@ -1,11 +1,15 @@
 /* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies. The only thing kept is one local flag
    (set in intro.js) that remembers the opening was seen; it never leaves the browser. */
-import { mountPortrait } from './portrait.js?v=18';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
+import { mountPortrait } from './portrait.js?v=19';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const film = /[?&]film/.test(location.search);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* v19: the styles of the home page below the first screen (the two drawings, the doors, the face at Contact) are added here, after the
+   first paint, so they never hold it back; without scripts a <noscript> link at the end of index.html loads the same file */
+if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=19'; document.head.appendChild(l); }
 
 /* a note for engineers who open DevTools */
 if ($('#bench')) try {
@@ -59,7 +63,7 @@ if (menuBtn && menu) {
 /* hero: the 3D point-cloud face, tuned to read like the photo (natural colour, soft rim, every pixel a point) */
 const hero = $('#hero'), canvas = $('#portrait'), visual = $('#heroVisual');
 const introMode = document.documentElement.classList.contains('intro');   /* first visit: the cold open plays, then docks this same canvas */
-let portrait = null;
+let portrait = null, faceDock = () => {};   /* v19: set below; called once the face exists */
 const ready = () => hero && hero.classList.add('ready');
 if (canvas && visual) {
   const wide = matchMedia('(min-width: 861px)').matches;
@@ -79,6 +83,7 @@ if (canvas && visual) {
       window.__portrait = portrait;
     } catch (e) { portrait = null; }
     if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
+    faceDock();
     if (introMode) import('./intro.js?v=18').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
       .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
@@ -111,14 +116,47 @@ if (canvas && visual) {
   $('#glReplay')?.addEventListener('click', () => portrait && portrait.replay());
   if (reduce) $$('#glSweep, #glReplay, .gl-sep').forEach(el => { el.hidden = true; });
 
-  /* scrolling away: the face rises off like paper lanterns */
-  if (!reduce) {
-    const onLift = () => {
-      if (!portrait || !hero) return;
-      const r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height * .8)));
-      portrait.setScatter(p);
+  /* scrolling away: the face rises off like paper lanterns.
+     v19, wide screens: the same canvas (one WebGL context) then waits, unseen and not drawing, until Contact comes near,
+     and re-forms there beside the invitation. The scroll work runs only while the first screen or Contact is near, never in between;
+     phones, reduced motion and no WebGL keep the v18 page. While the tour runs, the face stays home. */
+  if (!reduce && hero) {
+    const slot = $('#contactFace'), home = canvas.parentElement, root = document.documentElement;
+    const wideQ = matchMedia('(min-width: 1000px)');
+    const clamp = v => Math.min(1, Math.max(0, v));
+    let where = home, near = { hero: true, contact: false }, on = false, lagNow = 0;
+    const dockable = () => !!(slot && portrait && wideQ.matches && !film && !root.classList.contains('no-webgl'));
+    const place = () => {
+      if (!portrait || root.classList.contains('intro')) return;
+      const hr = hero.getBoundingClientRect();
+      const to = dockable() && hr.bottom <= 0 && near.contact && !document.body.classList.contains('tour-on') ? slot : home;
+      if (to !== where) { to === home ? home.prepend(canvas) : slot.appendChild(canvas); where = to; }
+      if (where === home) {
+        portrait.setScatter(clamp(-hr.top / (hr.height * .8)));
+        /* wide screens: the face hangs back a little as the page moves, so it dissolves in view instead of sliding away */
+        const lag = dockable() && hr.bottom > 0 ? Math.round(Math.max(0, -hr.top) * .3) : 0;
+        if (lag !== lagNow) { home.style.transform = lag ? `translate3d(0,${lag}px,0)` : ''; lagNow = lag; }
+      }
+      else {   /* gathers as Contact rises: whole once the face's top is a little above the middle of the window, or at the end of the page */
+        const r = slot.getBoundingClientRect(), end = scrollY + innerHeight >= root.scrollHeight - 2;
+        const k = end ? 1 : clamp((innerHeight - r.top) / (innerHeight * .58));
+        portrait.setScatter(1 - k * k * (3 - 2 * k));
+      }
     };
-    addEventListener('scroll', onLift, { passive: true });
+    const watch = () => { const want = near.hero || near.contact; if (want === on) return; on = want; on ? addEventListener('scroll', place, { passive: true }) : removeEventListener('scroll', place); };
+    const contact = $('#contact');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { es.forEach(e => { near[e.target === hero ? 'hero' : 'contact'] = e.isIntersecting; }); watch(); place(); }, { rootMargin: '30% 0px' });
+      io.observe(hero); if (contact) io.observe(contact);
+    } else { near.contact = true; watch(); }
+    const recheck = () => { root.classList.toggle('face-dock', dockable()); place(); };
+    faceDock = recheck; if (portrait) recheck();
+    wideQ.addEventListener('change', recheck);
+    canvas.addEventListener('portrait-failed', () => setTimeout(recheck));   /* after the page has marked itself no-webgl */
+    document.addEventListener('intro-done', place);
+    addEventListener('resize', () => { if (on) place(); }, { passive: true });
+    /* the tour wins: while it runs the face stays in the first screen */
+    new MutationObserver(() => { if (on) place(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 } else if (hero) ready();
 
@@ -142,6 +180,31 @@ if (canvas && visual) {
   else {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); } }), { threshold: .35 });
     els.forEach(el => io.observe(el));
+  }
+}
+
+/* v19, What I build: the drawing beside the four rows shows the row in view, or the one under the pointer */
+{
+  const fig = $('#buildFig'), rows = $$('#build .offer-row');
+  if (fig && rows.length) {
+    const show = i => { if (i < 0) return; fig.dataset.state = String(i + 1); rows.forEach((r, k) => r.classList.toggle('is-on', k === i)); };
+    /* only a pointer that really moves picks a row; rows sliding under a still pointer while the page scrolls do not */
+    rows.forEach((r, i) => { r.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) show(i); }); r.addEventListener('focusin', () => show(i)); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(rows.indexOf(e.target)); }), { rootMargin: '-38% 0px -56% 0px' });
+      rows.forEach(r => io.observe(r));
+    }
+    show(0);
+  }
+}
+
+/* v19, How I test: the picture plays once as it comes into view, then rests on its last frame */
+{
+  const pf = $('#proofFig');
+  if (pf && !reduce && 'IntersectionObserver' in window) {
+    pf.classList.add('armed');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pf.classList.add('play'); io.disconnect(); } }, { threshold: .5 });
+    io.observe(pf);
   }
 }
 

@@ -41,3 +41,16 @@
 /* the big headline of a light room: a high-contrast serif, roman, the second half italic and quieter */
 .paper .sec-head h2,.sand .sec-head h2{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;font-stretch:100%;font-variation-settings:"opsz" 48;letter-spacing:-.02em}
 .paper .sec-head h2 em,.sand .sec-head h2 em{font-style:italic}
+
+/* v19: the name across the foot of every page, cut by the bottom edge; hidden from screen readers; rises with the scroll where supported */
+.site-footer{overflow:hidden;padding-bottom:0;container-type:inline-size}
+.site-footer::after{content:"Parshwa Panchiwala";content:"Parshwa Panchiwala"/"";display:block;margin:clamp(22px,3.4vw,52px) 0 -.16em;text-align:center;white-space:nowrap;pointer-events:none;user-select:none;-webkit-user-select:none;
+  font:var(--name-w) calc((100cqi - 2 * var(--gutter,24px)) / 12.9)/.82 var(--disp);font-stretch:var(--name-stretch);letter-spacing:var(--name-track);text-transform:uppercase;
+  color:var(--ink);background:linear-gradient(180deg,var(--ink) 20%,color-mix(in srgb,var(--ink) 18%,transparent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .site-footer{view-timeline-name:--foot}
+    .site-footer::after{animation:footRise linear both;animation-timeline:--foot;animation-range:entry 0% entry 100%}
+  }
+}
+@keyframes footRise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
