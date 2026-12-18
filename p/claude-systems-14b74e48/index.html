@@ -62,44 +62,48 @@ button{font:inherit;color:inherit}
 .top nav a:hover{background:var(--sheet);color:var(--ink)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-top:40px}
-.hero h1{font-size:clamp(40px,4.5vw,64px);line-height:1.02;letter-spacing:-.032em;font-weight:660;max-width:12ch}
-.lede{margin-top:28px;font-size:19px;line-height:1.62;max-width:34em}
-.hint{margin-top:28px;display:flex;gap:12px;align-items:flex-start;font-family:var(--ui);font-size:15px;line-height:1.5;color:var(--muted);max-width:30em}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;padding-top:44px}
+.hero h1{font-size:clamp(42px,4.4vw,64px);line-height:1;letter-spacing:-.036em;font-weight:680;max-width:13.5ch}
+.lede{margin-top:28px;font-size:19px;line-height:1.6;max-width:31em}
+.hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-cta .btn{padding:12px 20px;font-size:15.5px}
+.hero-cta a.btn{text-decoration:none}
+.hint{margin-top:30px;display:flex;gap:12px;align-items:flex-start;font-family:var(--ui);font-size:15px;line-height:1.5;color:var(--muted);max-width:30em}
 .hint svg{flex:none;margin-top:2px}
 
-/* map */
-.map{position:relative;aspect-ratio:1.16/1;background:var(--sheet);border-radius:22px;border:1px solid var(--rule);
-  background-image:linear-gradient(var(--rule-soft) 1px,transparent 1px),linear-gradient(90deg,var(--rule-soft) 1px,transparent 1px);
-  background-size:28px 28px;background-position:-1px -1px}
+/* map: a dark drafting plate, the one bold element on the page */
+.map{position:relative;aspect-ratio:1.16/1;border-radius:24px;background-color:#184A3E;
+  background-image:radial-gradient(rgba(255,255,255,.17) 1px,transparent 1.5px);background-size:26px 26px;background-position:13px 13px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 40px 80px -48px rgba(20,48,42,.6)}
 .wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.wires line{stroke:#AEBBB6;stroke-width:1.5;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;transition:stroke .25s}
-.wires line.on{stroke:var(--spruce);stroke-width:2.25;stroke-dasharray:3 7;stroke-linecap:round;animation:flow .9s linear 4}
+.wires line{stroke:rgba(255,255,255,.34);stroke-width:1.25;stroke-dasharray:2 6;vector-effect:non-scaling-stroke;transition:stroke .25s}
+.wires line.on{stroke:var(--marker);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round;animation:flow .9s linear 4}
 @keyframes flow{to{stroke-dashoffset:-20}}
 .node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);cursor:pointer;border:0;text-align:left;font-family:var(--ui)}
-.folder{width:34%;padding:16px 18px 15px;background:var(--spruce-soft);color:var(--ink);border-radius:4px 14px 14px 14px;transition:background .2s,color .2s,box-shadow .2s}
+.folder{width:34%;padding:16px 18px 15px;background:#245D4F;color:#EAF2EE;border-radius:4px 14px 14px 14px;transition:background .2s,color .2s,box-shadow .2s}
 .folder::before{content:"";position:absolute;left:0;top:-11px;width:42%;height:12px;background:inherit;border-radius:9px 9px 0 0}
-.folder:hover{background:#CDDDD6}
-.folder[aria-selected="true"]{background:var(--spruce);color:#fff;box-shadow:0 14px 30px -18px rgba(22,70,58,.75)}
+.folder:hover{background:#2C6B5B}
+.folder[aria-selected="true"]{background:#FFFFFF;color:var(--ink);box-shadow:0 22px 40px -20px rgba(0,0,0,.6)}
+.folder:focus-visible,.core:focus-visible{outline:3px solid var(--marker);outline-offset:4px}
 .n-name{display:block;font-size:17px;font-weight:620;line-height:1.2;letter-spacing:-.012em}
-.n-meta{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;opacity:.82}
-.core{width:33%;padding:18px 20px 16px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;
-  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
-.core::after{content:"";position:absolute;right:-1px;top:-1px;width:23px;height:23px;background:linear-gradient(225deg,transparent 50%,var(--ink) 50%,var(--ink) calc(50% + 1.2px),var(--spruce-soft) calc(50% + 1.2px))}
+.n-meta{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;opacity:.8}
+.core{width:33%;padding:18px 20px 16px;background:#F7FAF8;color:var(--ink);border-radius:6px;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);transition:background .2s}
+.core::after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,transparent 50%,#C9D6D0 50%)}
 .core .n-name{font-size:19px}
 .core .n-file{display:block;margin-top:3px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .core ul{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px;font-size:13.5px;line-height:1.3;color:var(--text);display:grid;gap:5px}
 .core li{display:flex;align-items:center;gap:8px}
 .core li::before{content:"";width:14px;height:5px;border-radius:2px;background:var(--rule);flex:none}
-.core li.num::before{background:var(--marker)}
-.core:hover{background:#F7FAF8}
-.core:focus-visible{outline:3px solid var(--spruce);outline-offset:-8px}
-.core[aria-selected="true"]:focus-visible{outline-color:var(--marker)}
-.core[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.core[aria-selected="true"] .n-file,.core[aria-selected="true"] ul{color:#D5E2DD}
-.core[aria-selected="true"] ul{border-color:#3C5751}
-.core[aria-selected="true"]::after{background:linear-gradient(225deg,transparent 50%,#4A6A62 50%)}
-.map-cap{position:absolute;left:18px;bottom:14px;font-family:var(--ui);font-size:13px;color:var(--muted);background:rgba(255,255,255,.9);padding:2px 6px;border-radius:6px}
+.core li.num::before{background:#E3CB3C}
+.core:hover{background:#FFFFFF}
+.core:focus-visible{outline-offset:-6px;outline-color:var(--spruce)}
+.core[aria-selected="true"]{background:var(--marker)}
+.core[aria-selected="true"] ul{border-color:rgba(20,48,42,.25)}
+.core[aria-selected="true"] li::before{background:rgba(20,48,42,.28)}
+.core[aria-selected="true"] li.num::before{background:var(--ink)}
+.core[aria-selected="true"]::after{background:linear-gradient(225deg,transparent 50%,#D9C64C 50%)}
+.map-cap{position:absolute;left:22px;bottom:16px;font-family:var(--ui);font-size:13px;color:rgba(234,242,238,.72)}
 
 /* panel */
 .panel{margin-top:48px;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:36px 40px 30px}
@@ -131,9 +135,11 @@ a.tag:hover{text-decoration:underline}
 .p-instr .btn{margin-top:14px}
 
 /* sections */
-.sec{padding-top:150px}
+.sec{padding-top:128px}
+.sec::before{content:"";display:block;height:1px;background:var(--rule);margin-bottom:64px}
+.sec.flush::before{display:none}
 .sec-head{max-width:40em}
-.sec h2{font-size:clamp(32px,3.2vw,44px);line-height:1.08;letter-spacing:-.028em}
+.sec h2,.band h2{font-size:clamp(32px,3.2vw,44px);line-height:1.08;letter-spacing:-.028em}
 .sec-head p{margin-top:18px}
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
 .split.rev{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
@@ -231,13 +237,175 @@ table.grid{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:1
 .stage li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:2px;background:var(--muted)}
 
 /* question */
-.ask{margin-top:150px;background:var(--spruce);color:#fff}
+.ask{margin-top:136px;background:var(--spruce);color:#fff}
 .ask .wrap{padding-top:96px;padding-bottom:100px}
 .ask h2{color:#fff;font-size:clamp(36px,4.6vw,66px);line-height:1.04;letter-spacing:-.032em;max-width:15ch;font-weight:650}
 .ask p{margin-top:26px;font-size:20px;line-height:1.6;max-width:32em;color:#E4EFEA}
 .ask :focus-visible{outline-color:var(--marker)}
 footer{padding:30px 0 40px;font-family:var(--ui);font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+
+/* sample output band */
+.band{margin-top:128px;background:var(--sheet);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.band>.wrap{padding-top:104px;padding-bottom:112px}
+.band .sec-head p{margin-top:18px}
+.inputs{margin-top:44px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.inputs>div{padding:22px 26px 24px}
+.inputs>div+div{border-left:1px solid var(--rule)}
+.in-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--ui);font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.in-h b{color:var(--ink);font-weight:600}
+.facts-dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:12px;margin:0;font-family:var(--ui);font-size:14px;line-height:1.45}
+.facts-dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.facts-dl dt{color:var(--muted)}
+.facts-dl dd{margin:0;color:var(--ink)}
+.mini{width:100%;border-collapse:collapse;font-family:var(--ui);font-size:14px}
+.mini td,.mini th{padding:7px 0;border-bottom:1px solid var(--rule-soft);text-align:left;font-weight:400;vertical-align:baseline}
+.mini tr:last-child td,.mini tr:last-child th{border-bottom:0}
+.mini th{width:38px;color:var(--spruce);font-variant-numeric:tabular-nums}
+.mini td.v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mini td.m{color:var(--text)}
+.mini tr.no td,.mini tr.no th{color:var(--muted)}
+.mini small{display:block;font-size:12.5px;color:var(--muted)}
+
+.tasks{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.task{border:0;background:var(--sheet);padding:16px 20px 15px;text-align:left;cursor:pointer;font-family:var(--ui);border-right:1px solid var(--rule);transition:background .15s}
+.task:last-child{border-right:0}
+.task:hover{background:#F5F9F7}
+.task b{display:block;font-size:16.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.task span{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+.task[aria-selected="true"]{background:var(--ink)}
+.task[aria-selected="true"] b{color:#fff}
+.task[aria-selected="true"] span{color:#C8D8D2}
+.task:focus-visible{outline-offset:-4px}
+
+.typed{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.typed-where{font-family:var(--ui);font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.typed-where b{color:var(--ink);font-weight:600}
+.typed-box{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 22px;border:1.5px solid var(--ink);border-radius:16px;background:var(--sheet);max-width:640px}
+.typed-box p{flex:1;font-family:var(--ui);font-size:19px;color:var(--ink);letter-spacing:-.008em}
+.typed-box .send{flex:none;width:36px;height:36px;border-radius:10px;background:var(--spruce);display:grid;place-items:center}
+.cells-toggle{display:inline-flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font-family:var(--ui);font-size:14.5px;color:var(--text);padding:8px 4px;border-radius:8px}
+.cells-toggle .sw{width:34px;height:20px;border-radius:999px;background:var(--rule);position:relative;transition:background .15s}
+.cells-toggle .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.cells-toggle[aria-pressed="true"] .sw{background:var(--spruce)}
+.cells-toggle[aria-pressed="true"] .sw::after{transform:translateX(14px)}
+
+.out{margin-top:20px;border:1px solid var(--rule);border-radius:16px;background:var(--paper);overflow:hidden}
+.out-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--rule);font-family:var(--ui);font-size:14px;color:var(--muted)}
+.out-bar b{color:var(--ink);font-weight:600}
+.out-body{padding:36px 40px 40px}
+.out-checks{display:flex;flex-wrap:wrap;gap:10px 28px;padding:16px 20px;border-top:1px solid var(--rule);background:var(--sheet);font-family:var(--ui);font-size:14px;line-height:1.4;color:var(--text)}
+.out-checks li{display:flex;gap:8px;align-items:flex-start}
+.out-checks svg{flex:none;margin-top:1px}
+.out-checks li.open{color:#8A4B0F}
+
+.fx{background:linear-gradient(transparent 58%,var(--marker) 58%);padding:0 1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:5px;background:var(--spruce-soft);color:var(--spruce);font-family:var(--ui);font-size:.62em;font-weight:600;line-height:1.5;vertical-align:.2em;letter-spacing:.01em}
+.hide-cells .cell{display:none}
+.hide-cells .fx{background:none}
+.need{background:#FFF1DE;color:#8A4B0F;border-radius:4px;padding:1px 5px;font-family:var(--ui);font-size:.86em}
+
+/* deck outline */
+.story{max-width:760px;padding:20px 24px;border-left:3px solid var(--spruce);background:var(--sheet);border-radius:0 12px 12px 0}
+.story h3,.slides-h,.teaser h3,.web-label{font-size:15px;font-weight:620}
+.story ol{margin:10px 0 0;padding-left:20px;font-size:16.5px;line-height:1.55;color:var(--ink);display:grid;gap:4px}
+.slides-h{margin-top:34px;margin-bottom:6px}
+.slides{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;counter-reset:sl}
+.slides li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start;padding:18px 0;border-bottom:1px solid var(--rule)}
+.slides .no{grid-row:span 3;font-family:var(--ui);font-size:13px;font-weight:600;color:var(--spruce);font-variant-numeric:tabular-nums;width:30px;height:30px;border-radius:8px;border:1.5px solid var(--spruce);display:grid;place-items:center;margin-top:2px}
+.slides .ttl{font-family:var(--ui);font-size:13.5px;color:var(--muted)}
+.slides .hl{font-family:var(--ui);font-size:17.5px;font-weight:600;line-height:1.3;color:var(--ink);letter-spacing:-.012em}
+.slides .ln{font-size:15.5px;line-height:1.5;color:var(--text)}
+
+/* teaser one-pager */
+.teaser{max-width:940px;margin:0 auto;background:var(--sheet);border-radius:4px;box-shadow:0 1px 0 var(--rule),0 30px 60px -40px rgba(20,48,42,.45);padding:52px 56px 48px;border-top:6px solid var(--spruce)}
+.t-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:22px;border-bottom:1.5px solid var(--ink)}
+.t-head h4{font-size:30px;letter-spacing:-.03em}
+.t-head p{margin-top:6px;font-size:17px;color:var(--ink);max-width:30em;line-height:1.45}
+.t-meta{font-family:var(--ui);font-size:13.5px;color:var(--muted);text-align:right;line-height:1.5;white-space:nowrap}
+.t-cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px;padding-top:26px}
+.t-cols h3{margin-bottom:6px;color:var(--spruce)}
+.t-cols section+section{margin-top:20px}
+.t-cols p{font-size:16px;line-height:1.6;color:var(--ink)}
+.proof{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.proof li{padding:12px 0;border-bottom:1px solid var(--rule-soft)}
+.proof li:first-child{padding-top:4px}
+.proof .big{display:block;font-family:var(--ui);font-size:30px;font-weight:640;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.proof .big .fx{background:none}
+.proof .big .cell{font-size:12px;vertical-align:.5em}
+.proof .what{display:block;font-family:var(--ui);font-size:14px;color:var(--muted);margin-top:2px}
+.team{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.team b{font-family:var(--ui);font-weight:600;font-size:14.5px}
+.t-next{margin-top:28px;padding:16px 20px;background:var(--spruce-soft);border-radius:10px;font-family:var(--ui);font-size:15.5px;color:var(--ink)}
+.t-next .ph{background:#FBF3B5;border-radius:3px;padding:0 3px;font-family:var(--mono);font-size:13px}
+
+/* email */
+.mail{max-width:760px;margin:0 auto;background:var(--sheet);border:1px solid var(--rule);border-radius:12px}
+.mail-h{display:grid;grid-template-columns:110px minmax(0,1fr);row-gap:8px;padding:18px 24px;border-bottom:1px solid var(--rule-soft);font-family:var(--ui);font-size:14.5px}
+.mail-h dt{color:var(--muted)}
+.mail-h dd{margin:0;color:var(--ink)}
+.mail-h dd b{font-weight:600}
+.mail-h .alt{color:var(--muted)}
+.mail-b{padding:26px 28px 30px;font-size:17px;line-height:1.65;color:var(--ink);display:grid;gap:16px}
+.mail-b .ph,.web .ph{background:#FBF3B5;border-radius:3px;padding:0 3px}
+
+/* website */
+.web{max-width:900px;margin:0 auto;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.web-chrome{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--rule-soft);background:#F8FAF9}
+.web-chrome i{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.web-sec{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:28px 32px;border-bottom:1px solid var(--rule-soft)}
+.web-sec:last-child{border-bottom:0}
+.web-label{color:var(--muted);font-size:13.5px;font-weight:500;font-family:var(--ui);padding-top:4px}
+.web-hero h4{font-size:38px;line-height:1.04;letter-spacing:-.034em;max-width:14ch}
+.web-hero div>p{margin-top:12px;font-size:17px;line-height:1.55;max-width:32em;color:var(--ink)}
+.fake-btn{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--ui);font-size:15px;font-weight:560}
+.web-proof{font-family:var(--ui);font-size:17px;color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.feat h5,.steps-w h5{font-family:var(--ui);font-size:16.5px;font-weight:620;color:var(--ink);margin:0 0 6px;letter-spacing:-.01em}
+.feat p,.steps-w p{font-size:15.5px;line-height:1.5;color:var(--text)}
+.steps-w{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:st}
+.steps-w li{counter-increment:st}
+.steps-w h5::before{content:counter(st) ". ";color:var(--spruce)}
+.web-close h4{font-size:26px;letter-spacing:-.025em}
+.notes-row{max-width:900px;margin:22px auto 0;font-family:var(--ui);font-size:14.5px;line-height:1.5;color:var(--text);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}
+.notes-row li{padding-left:16px;position:relative}
+.notes-row li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--spruce)}
+.notes-row b{color:var(--ink);font-weight:600}
+
+/* starter kit */
+.kit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.kit-dl{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.kit-dl .btn{padding:13px 22px;font-size:16px}
+.kit-dl small{font-family:var(--ui);font-size:14px;color:var(--muted)}
+.setup{margin:36px 0 0;padding:0;list-style:none;counter-reset:su;border-top:1.5px solid var(--ink)}
+.setup li{counter-increment:su;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 10px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.5}
+.setup li::before{content:counter(su);font-family:var(--ui);font-weight:600;color:var(--spruce);font-variant-numeric:tabular-nums}
+.setup b{font-family:var(--ui);font-weight:600;color:var(--ink);font-size:15.5px}
+.setup .min{font-family:var(--ui);font-size:13.5px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.kit-view{display:grid;grid-template-columns:minmax(0,15fr) minmax(0,22fr)}
+.tree{border-right:1px solid var(--rule-soft);padding:12px 8px;font-family:var(--mono);font-size:13px;background:#FAFCFB}
+.tree .dir{padding:6px 10px 2px;color:var(--muted)}
+.tree button{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:6px 10px;border-radius:7px;color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.35;word-break:break-word}
+.tree button.d1{padding-left:24px}
+.tree button.d2{padding-left:38px}
+.tree .dir.d1{padding-left:24px}
+.tree button:hover{background:var(--spruce-soft)}
+.tree button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tree button:focus-visible{outline-offset:-2px}
+.kit-view .code{max-height:560px}
+.zipnote{padding:22px 24px;font-family:var(--ui);font-size:15px;line-height:1.55;color:var(--text)}
+.zipnote code{font-family:var(--mono);font-size:13px;background:var(--paper);padding:2px 6px;border-radius:4px;color:var(--ink)}
+
+/* first 30 days */
+.stages.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .who{margin-top:18px;font-family:var(--ui);font-size:14px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stage .who .eff{font-weight:500;color:var(--spruce);font-size:13.5px}
+.stages.four .stage ul{margin-top:8px;gap:8px;font-size:15.5px;line-height:1.5}
+.stage .you{margin-top:8px;font-size:15.5px;line-height:1.5;padding:10px 12px;background:var(--sheet);border-radius:8px;border:1px solid var(--rule-soft)}
+.stage .dw{margin-top:16px;font-family:var(--ui);font-size:14px;line-height:1.45;color:var(--text);padding-top:12px;border-top:1px dashed var(--rule)}
+.stage .dw b{color:var(--ink);font-weight:600}
+.after{margin-top:40px;max-width:46em;font-size:17px;padding-left:18px;border-left:3px solid var(--spruce)}
 
 @media (max-width:1100px){
   .hero{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -246,6 +414,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .split,.split.rev{grid-template-columns:minmax(0,1fr);gap:28px}
   .sticky{position:static}
   .check{grid-template-columns:minmax(0,1fr)}
+  .inputs{grid-template-columns:minmax(0,1fr)}
+  .inputs>div+div{border-left:0;border-top:1px solid var(--rule)}
+  .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .task:nth-child(2){border-right:0}
+  .task:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .slides{grid-template-columns:minmax(0,1fr)}
+  .kit{grid-template-columns:minmax(0,1fr);gap:36px}
+  .stages.four{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+  .stages.four .stage{border-top:2px solid var(--ink);padding-left:0;border-left:0;margin-right:24px}
+  .stages.four .stage::before,.stages.four .stage+.stage::before{left:0}
 }
 @media (max-width:760px){
   :root{--gut:20px}
@@ -289,6 +467,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .ask{margin-top:100px}
   .ask .wrap{padding-top:64px;padding-bottom:68px}
   .ask p{font-size:18px}
+  .band{margin-top:100px}
+  .band>.wrap{padding-top:72px;padding-bottom:80px}
+  .sec{padding-top:96px}
+  .sec::before{margin-bottom:44px}
+  .facts-dl{grid-template-columns:minmax(0,1fr)}
+  .facts-dl div{grid-template-columns:84px minmax(0,1fr)}
+  .inputs>div{padding:18px 18px 20px}
+  .tasks{margin-top:40px}
+  .task{padding:13px 14px}
+  .task b{font-size:15px}
+  .task span{font-size:12.5px}
+  .typed{grid-template-columns:minmax(0,1fr)}
+  .typed-box p{font-size:17px}
+  .out-body{padding:22px 16px 26px}
+  .teaser{padding:28px 20px 26px}
+  .t-head{flex-direction:column;gap:10px}
+  .t-head h4{font-size:26px}
+  .t-meta{text-align:left}
+  .t-cols{grid-template-columns:minmax(0,1fr);gap:24px}
+  .mail-h{grid-template-columns:76px minmax(0,1fr);padding:16px 16px}
+  .mail-b{padding:20px 18px 24px;font-size:16.5px}
+  .web-sec{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 18px}
+  .web-hero h4{font-size:30px}
+  .feat,.steps-w{grid-template-columns:minmax(0,1fr);gap:16px}
+  .notes-row{grid-template-columns:minmax(0,1fr)}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .kit-view{grid-template-columns:minmax(0,1fr)}
+  .tree{border-right:0;border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:minmax(0,1fr)}
+  .setup li{grid-template-columns:28px minmax(0,1fr)}
+  .kit-view .code{max-height:420px}
+  .setup .min{grid-column:2;padding-top:2px}
+  .stages.four{grid-template-columns:minmax(0,1fr);border-left:2px solid var(--ink)}
+  .stages.four .stage{border-top:0;margin-right:0;padding:0 0 30px 26px}
+  .stages.four .stage::before,.stages.four .stage+.stage::before{left:-8px;top:2px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -303,10 +515,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="mark">Your Claude workspace <small>First draft, December 2026</small></p>
   <nav aria-label="On this page">
     <ul>
+      <li><a href="#results">Sample output</a></li>
       <li><a href="#facts">Facts file</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#check">Numbers check</a></li>
-      <li><a href="#work">How we'd work</a></li>
+      <li><a href="#kit">Starter kit</a></li>
+      <li><a href="#work">First 30 days</a></li>
     </ul>
   </nav>
 </header>
@@ -316,10 +530,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="hero">
       <div>
         <h1 id="h1">Work you repeat should start from your saved facts, not a blank chat.</h1>
-        <p class="lede">You already know your business and you already use Claude. What's missing is a system that reuses your work: your facts saved once, one project for each kind of work, skills that repeat the same steps every time, and a check before anything goes out. This page is a first draft of that system, made for your brief. Everything on it is real, and you can copy it.</p>
+        <p class="lede">You already know your business and you already use Claude. What's missing is a system that reuses your work: facts saved once, one project per kind of work, skills that repeat the same steps, and a check before anything goes out. This page is a working first draft of it, made for your brief. You can take all of it with you.</p>
+        <div class="hero-cta">
+          <button class="btn primary" type="button" data-kit><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0-3.2-3.2M8 10l3.2-3.2M2.5 12.5v1h11v-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download the starter kit</span></button>
+          <a class="btn" href="#results">See what it produces</a>
+        </div>
         <p class="hint">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="4" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 6V3.5A1.5 1.5 0 0 1 2.5 2H7l1.5 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Each folder is one Claude Project, with its own instructions and files. The facts file in the middle goes into all four. Select one to see what's inside.</span>
+          <span>Each folder on the map is one Claude Project, with its own instructions and files. The facts file in the middle goes into all four. Select one to see what's inside.</span>
         </p>
       </div>
 
@@ -343,6 +561,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <button class="node folder" role="tab" id="t-mkt" data-k="mkt" aria-controls="ws-panel" aria-selected="false" tabindex="-1" style="--x:20%;--y:82%">
           <span class="n-name">Marketing materials</span><span class="n-meta">Project, 4 files, 2 skills</span>
         </button>
+        <p class="map-cap" aria-hidden="true">Your workspace, one project per kind of work</p>
         <button class="node folder" role="tab" id="t-web" data-k="web" aria-controls="ws-panel" aria-selected="false" tabindex="-1" style="--x:80%;--y:82%">
           <span class="n-name">Website</span><span class="n-meta">Project, 4 files, 2 skills</span>
         </button>
@@ -355,7 +574,192 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="wrap sec" id="facts" aria-labelledby="h-facts">
+
+  <section class="band" id="results" aria-labelledby="h-results">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-results">See what comes out</h2>
+        <p>The setup only matters if the work it produces is good. Pick a piece of work below. You type one short line in the right project, and the facts file, the numbers sheet and the skill do the rest. Here is a sample company, the line you'd type, and what comes back.</p>
+      </div>
+
+      <div class="inputs" role="group" aria-label="Sample inputs">
+        <div>
+          <p class="in-h"><span><b>Sample Co.</b>, from its company-facts.md</span><span class="sample">Sample data</span></p>
+          <dl class="facts-dl">
+            <div><dt>One-liner</dt><dd>Sample Co. gives HVAC and plumbing contractors one screen for booking, dispatch and invoicing.</dd></div>
+            <div><dt>How it works</dt><dd>A call becomes a job on the schedule, the technician sees it on their phone, and the invoice goes out when the job is marked done.</dd></div>
+            <div><dt>Offer</dt><dd>Monthly subscription per business, plus a one-time onboarding fee. Our own team does the setup.</dd></div>
+            <div><dt>Customers</dt><dd>Owner-run firms with 5 to 40 technicians; the owner or office manager signs. Not a fit: over 40 technicians.</dd></div>
+            <div><dt>Their words</dt><dd>"the board", "missed callbacks", "invoices go out a week late"</dd></div>
+            <div><dt>Why now</dt><dd>Experienced office staff are hard to hire, so owners need fewer manual steps.</dd></div>
+            <div><dt>Team</dt><dd>CEO ran dispatch at a 30-technician HVAC firm for 8 years. CTO built field-service scheduling software. Head of customer success leads every onboarding.</dd></div>
+            <div><dt>Raising</dt><dd>Seed round to hire two sales reps and open two new states. Amount not set yet.</dd></div>
+            <div><dt>Voice</dt><dd>Plain and practical, in the trade's own words. No hype.</dd></div>
+            <div><dt>Banned</dt><dd>"the only", "guaranteed", customer names without written permission. Confidential: monthly burn.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <p class="in-h"><span><b>Numbers sheet</b>, Summary tab</span><span class="sample">Sample data</span></p>
+          <table class="mini" aria-label="Sample numbers sheet, column B">
+            <tbody>
+              <tr><th scope="row">B2</th><td class="m">Revenue<small>FY2025</small></td><td class="v">$1,120,000</td></tr>
+              <tr><th scope="row">B3</th><td class="m">Revenue<small>FY2024</small></td><td class="v">$812,000</td></tr>
+              <tr><th scope="row">B4</th><td class="m">Active customers<small>Nov 2026</small></td><td class="v">214</td></tr>
+              <tr><th scope="row">B5</th><td class="m">Gross margin<small>FY2025</small></td><td class="v">61.4%</td></tr>
+              <tr class="no"><th scope="row">B6</th><td class="m">Monthly burn<small>Not cleared to share</small></td><td class="v">$48,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tasks" role="tablist" aria-label="Pick a piece of work">
+        <button class="task" role="tab" id="tk-deck" aria-controls="op-deck" aria-selected="true" data-t="deck"><b>Pitch deck outline</b><span>10 slides, with sources</span></button>
+        <button class="task" role="tab" id="tk-teaser" aria-controls="op-teaser" aria-selected="false" tabindex="-1" data-t="teaser"><b>One-page teaser</b><span>For investors</span></button>
+        <button class="task" role="tab" id="tk-email" aria-controls="op-email" aria-selected="false" tabindex="-1" data-t="email"><b>Marketing email</b><span>Follow-up to prospects</span></button>
+        <button class="task" role="tab" id="tk-web" aria-controls="op-web" aria-selected="false" tabindex="-1" data-t="web"><b>Website homepage copy</b><span>Full page, one call to action</span></button>
+      </div>
+
+      <div class="typed">
+        <div>
+          <p class="typed-where" id="typed-where">In the <b>Pitch decks &amp; teasers</b> project, with the plan and numbers attached, you type:</p>
+          <div class="typed-box"><p id="typed-line">Make the Q1 investor deck</p><span class="send" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 13V3m0 0L3.8 7.2M8 3l4.2 4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+        <button class="cells-toggle" type="button" id="cells" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Show sheet cells</button>
+      </div>
+
+      <div class="out" id="out">
+        <p class="out-bar"><span><b>Sample output</b>, written from the sample facts above</span><span id="out-skill">Uses the business-plan-to-pitch-deck skill</span></p>
+
+        <div class="out-panel" role="tabpanel" id="op-deck" aria-labelledby="tk-deck" tabindex="0">
+          <div class="out-body">
+            <div class="story">
+              <h3>The story in three sentences</h3>
+              <ol>
+                <li>Owner-run HVAC and plumbing firms lose callbacks and cash because the day runs across a phone, a whiteboard and a separate invoicing tool.</li>
+                <li>Sample Co. puts booking, dispatch and invoicing on one screen and sets it up with each contractor's office.</li>
+                <li>We are raising a seed round to hire two sales reps and open two new states.</li>
+              </ol>
+            </div>
+            <h3 class="slides-h">The 10 slides</h3>
+            <ol class="slides">
+              <li><span class="no">1</span><span class="ttl">Title</span><span class="hl">Sample Co.: one screen for booking, dispatch and invoicing</span><span class="ln">Seed round, Q1 2027. Logo, one-liner and date, nothing else.</span></li>
+              <li><span class="no">2</span><span class="ttl">Problem</span><span class="hl">Contractors lose jobs between the phone and the whiteboard</span><span class="ln">Missed callbacks and invoices that go out a week late, in owners' own words.</span></li>
+              <li><span class="no">3</span><span class="ttl">Solution</span><span class="hl">A call becomes a job, a dispatch and an invoice</span><span class="ln">Three screens: the booking, the technician's phone, the invoice sent when the job is done.</span></li>
+              <li><span class="no">4</span><span class="ttl">Why now</span><span class="hl">Office staff are hard to hire, so steps must disappear</span><span class="ln">An owner's day today next to the same day on Sample Co., step by step.</span></li>
+              <li><span class="no">5</span><span class="ttl">Market</span><span class="hl">Firms with 5 to 40 technicians, counted bottom-up</span><span class="ln"><span class="need">[NEEDS NUMBER: US firms with 5 to 40 technicians, with source]</span></span></li>
+              <li><span class="no">6</span><span class="ttl">Traction</span><span class="hl"><span class="fx" data-c="B2">$1.1M</span> revenue in FY2025, up <span class="fx" data-c="B2/B3−1">38%</span> on FY2024</span><span class="ln">Bar chart from <span class="fx" data-c="B3">$0.8M</span> to <span class="fx" data-c="B2">$1.1M</span>, with <span class="fx" data-c="B4">214</span> active customers as of November 2026.</span></li>
+              <li><span class="no">7</span><span class="ttl">Business model</span><span class="hl">Monthly subscription per business, plus paid onboarding</span><span class="ln"><span class="fx" data-c="B5">61%</span> gross margin in FY2025, with onboarding done by our own team.</span></li>
+              <li><span class="no">8</span><span class="ttl">Competition</span><span class="hl">Built for the size between whiteboards and enterprise suites</span><span class="ln">Doing nothing, spreadsheets, general scheduling apps and enterprise suites, compared on setup effort and fit.</span></li>
+              <li><span class="no">9</span><span class="ttl">Team</span><span class="hl">We have run dispatch, not just built software for it</span><span class="ln">CEO ran dispatch at a 30-technician HVAC firm for 8 years; CTO built field-service scheduling software.</span></li>
+              <li><span class="no">10</span><span class="ttl">The ask</span><span class="hl">A seed round for two sales reps and two new states</span><span class="ln"><span class="need">[NEEDS NUMBER: raise amount, and the milestones it reaches]</span></span></li>
+            </ol>
+          </div>
+          <ul class="out-checks" aria-label="What was checked"><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 figures matched to the sheet, growth recalculated from B2 and B3</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 headlines, all 12 words or fewer</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monthly burn (B6) left out: not cleared to share</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No banned claims</span></li><li class="open"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#8A4B0F" stroke-width="1.3"/><path d="M8 4.6v4.2" stroke="#8A4B0F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".95" fill="#8A4B0F"/></svg><span>2 open questions: market size and raise amount are not in the sheet, so they are flagged instead of guessed</span></li></ul>
+        </div>
+
+        <div class="out-panel" role="tabpanel" id="op-teaser" aria-labelledby="tk-teaser" tabindex="0" hidden>
+          <div class="out-body">
+            <article class="teaser" aria-label="Sample one-page teaser">
+              <header class="t-head">
+                <div><h4>Sample Co.</h4><p>Booking, dispatch and invoicing on one screen, for HVAC and plumbing contractors.</p></div>
+                <p class="t-meta">Investor teaser<br>Q1 2027</p>
+              </header>
+              <div class="t-cols">
+                <div>
+                  <section><h3>The opportunity</h3><p>Owner-run HVAC and plumbing firms with 5 to 40 technicians still run the day from a phone, a whiteboard and a separate invoicing tool. Every handoff between them is a chance to miss a callback or send an invoice a week late. The cost shows up twice: in jobs that never get booked, and in cash that arrives late. Experienced office staff are hard to hire, so owners need fewer manual steps per job, not one more app to manage.</p></section>
+                  <section><h3>What we do</h3><p>Sample Co. puts the whole job on one screen. A call becomes a job on the schedule, the technician sees it on their phone, and the invoice goes out when the job is marked done. Our own team sets it up with each contractor's office, so nobody learns new software in the middle of a busy week.</p></section>
+                  <section><h3>Who it's for</h3><p>The owner or office manager of a firm with 5 to 40 technicians: big enough that the whiteboard breaks down, small enough that an enterprise field-service suite is more than they need. They describe the problem in their own words: "the board", missed callbacks, invoices that go out a week late.</p></section>
+                  <section><h3>Why we win</h3><p>The alternatives are doing nothing, spreadsheets, general scheduling apps and enterprise suites built for larger firms. Sample Co. is built for the size in between, and our CEO ran dispatch long before building software for it.</p></section>
+                  <section><h3>Business model</h3><p>Contractors pay a monthly subscription per business, plus a one-time onboarding fee for the setup our team does with them. Revenue grew from <span class="fx" data-c="B3">$0.8M</span> in FY2024 to <span class="fx" data-c="B2">$1.1M</span> in FY2025, at a <span class="fx" data-c="B5">61%</span> gross margin.</p></section>
+                </div>
+                <div>
+                  <section><h3>Proof</h3>
+                    <ul class="proof">
+                      <li><span class="big"><span class="fx" data-c="B2">$1.1M</span></span><span class="what">revenue in FY2025</span></li>
+                      <li><span class="big"><span class="fx" data-c="B2/B3−1">38%</span></span><span class="what">revenue growth on FY2024</span></li>
+                      <li><span class="big"><span class="fx" data-c="B4">214</span></span><span class="what">active customers, November 2026</span></li>
+                      <li><span class="big"><span class="fx" data-c="B5">61%</span></span><span class="what">gross margin in FY2025</span></li>
+                    </ul>
+                  </section>
+                  <section><h3>Team</h3>
+                    <ul class="team">
+                      <li><b>CEO</b>: ran dispatch at a 30-technician HVAC firm for eight years.</li>
+                      <li><b>CTO</b>: built scheduling software for field-service teams.</li>
+                      <li><b>Customer success</b>: leads every onboarding.</li>
+                    </ul>
+                  </section>
+                  <section><h3>The raise</h3><p>We are raising a seed round to hire our first two sales reps and open two new states. The amount is still being set; we will share it, with the milestones it reaches, on a first call.</p></section>
+                </div>
+              </div>
+              <p class="t-next"><b>Next step:</b> if this fits your fund, book a 20-minute call with our CEO: <span class="ph">[CONTACT DETAILS]</span></p>
+            </article>
+          </div>
+          <ul class="out-checks" aria-label="What was checked"><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 figures, all cleared to share</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing from the Confidential section</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No superlatives or banned claims</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One call to action</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>377 words, inside the skill's 350 to 450</span></li><li class="open"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#8A4B0F" stroke-width="1.3"/><path d="M8 4.6v4.2" stroke="#8A4B0F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".95" fill="#8A4B0F"/></svg><span>Raise amount left out and listed as an open question</span></li></ul>
+        </div>
+
+        <div class="out-panel" role="tabpanel" id="op-email" aria-labelledby="tk-email" tabindex="0" hidden>
+          <div class="out-body">
+            <article class="mail" aria-label="Sample marketing email">
+              <dl class="mail-h">
+                <dt>Subject A</dt><dd><b>Still running the day off the whiteboard?</b></dd>
+                <dt>Subject B</dt><dd class="alt">The phones, the schedule and the invoices, in one place</dd>
+                <dt>Preview</dt><dd class="alt">Our team does the setup with your office.</dd>
+              </dl>
+              <div class="mail-b">
+                <p>Hi <span class="ph">[First name]</span>,</p>
+                <p>When we spoke in <span class="ph">[month]</span>, you said keeping the phones, the whiteboard and the invoices in step takes up most of your office's day.</p>
+                <p>It's what we hear most from owners with 5 to 40 technicians, and it's why Sample Co. exists. A call becomes a job on the schedule, the technician sees it on their phone, and the invoice goes out when the job is marked done.</p>
+                <p>As of November, <span class="fx" data-c="B4">214</span> contracting businesses use it. Our team sets it up with your office, so nobody is learning new software in the middle of a busy week.</p>
+                <p>If timing was the problem, reply with a week that suits you and we'll plan the setup around it. If it wasn't the right fit, a one-line reply telling me why would help us a lot.</p>
+                <p><span class="ph">[Your name]</span><br><span class="ph">[Role]</span>, Sample Co.</p>
+              </div>
+            </article>
+            <ul class="notes-row">
+              <li><b>Two subject lines</b>, because the Marketing project's instructions ask for two options every time.</li>
+              <li><b>The first line comes from the call notes.</b> This version uses the most common one; check it for each person.</li>
+              <li><b>Written for contractors, not investors</b>, so revenue, growth and margin stay out.</li>
+              <li><b>One ask:</b> reply with a week. Nothing else to click.</li>
+            </ul>
+          </div>
+          <ul class="out-checks" aria-label="What was checked"><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 figure, matched to B4 with its period</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voice rules: plain words, no hype</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No customer names without written permission</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every claim traced to the facts file</span></li></ul>
+        </div>
+
+        <div class="out-panel" role="tabpanel" id="op-web" aria-labelledby="tk-web" tabindex="0" hidden>
+          <div class="out-body">
+            <article class="web" aria-label="Sample homepage copy">
+              <div class="web-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="web-sec web-hero"><p class="web-label">Hero</p><div><h4>Run the whole job from one screen.</h4><p>Booking, dispatch and invoicing for HVAC and plumbing contractors with 5 to 40 technicians. Our team sets it up with your office.</p><span class="fake-btn">Book a 20-minute demo</span></div></div>
+              <div class="web-sec"><p class="web-label">Proof</p><p class="web-proof">Used by <span class="fx" data-c="B4">214</span> contracting businesses, as of November 2026.</p></div>
+              <div class="web-sec"><p class="web-label">What it does</p>
+                <div class="feat">
+                  <div><h5>Book it while they're on the phone</h5><p>The call becomes a job on the schedule before you hang up. No board to update later.</p></div>
+                  <div><h5>Dispatch without the calls</h5><p>Assign the job and it's on the technician's phone. No calls to read it out.</p></div>
+                  <div><h5>Invoice when the job is done</h5><p>Mark the job done and the invoice goes out that day, not a week later.</p></div>
+                </div>
+              </div>
+              <div class="web-sec"><p class="web-label">How it starts</p>
+                <ol class="steps-w">
+                  <li><h5>Book a demo</h5><p>20 minutes, built around how your office works today.</p></li>
+                  <li><h5>We set it up</h5><p>Our team sets up your schedule, technicians and invoices with your office.</p></li>
+                  <li><h5>Run your week on it</h5><p>Your calls, jobs and invoices, all from one screen.</p></li>
+                </ol>
+              </div>
+              <div class="web-sec web-close"><p class="web-label">Closing</p><div><h4>Ready to retire the whiteboard?</h4><span class="fake-btn">Book a 20-minute demo</span></div></div>
+            </article>
+            <ul class="notes-row">
+              <li><b>One job for the page:</b> get a demo booked. One call to action, used twice.</li>
+              <li><b>Left out on purpose:</b> revenue, growth and margin are for investors, not contractors.</li>
+              <li><b>Written in their words:</b> "the board", "a week late", from the facts file.</li>
+              <li><b>Open:</b> a customer quote would help here, but needs written permission first.</li>
+            </ul>
+          </div>
+          <ul class="out-checks" aria-label="What was checked"><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 figure, matched to B4 with its period</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Offer matches the facts file</span></li><li><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1D6E48" stroke-width="1.3"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#1D6E48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One main call to action</span></li><li class="open"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#8A4B0F" stroke-width="1.3"/><path d="M8 4.6v4.2" stroke="#8A4B0F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".95" fill="#8A4B0F"/></svg><span>Customer quote needs written permission before it can be added</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec flush" id="facts" aria-labelledby="h-facts">
     <div class="split">
       <div class="sticky">
         <h2 id="h-facts">Start here: the company facts file</h2>
@@ -453,42 +857,99 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="check-foot">In your workspace, Claude runs this inside every skill and shows the result as a short table at the end of the draft, so a wrong figure is caught by you, not by an investor or a client.</p>
   </section>
 
+  <section class="wrap sec" id="kit" aria-labelledby="h-kit">
+    <div class="kit">
+      <div>
+        <h2 id="h-kit">The starter kit: the whole system in one download</h2>
+        <p style="margin-top:18px">Everything on this page as plain files: the facts template, the instructions for all four projects, and both skills, readable and ready to upload. You can set it up yourself in about 15 minutes, or we do it together in week 1.</p>
+        <div class="kit-dl">
+          <button class="btn primary" type="button" data-kit><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0-3.2-3.2M8 10l3.2-3.2M2.5 12.5v1h11v-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download the starter kit (.zip)</span></button>
+          <small id="kit-size">10 files, plain text</small>
+        </div>
+        <ol class="setup" aria-label="Set it up in 15 minutes">
+          <li><span><b>Fill in what you know</b> in company-facts.md: the one-liner, key numbers and banned claims.</span><span class="min">5 min</span></li>
+          <li><span><b>Create four projects</b> in Claude, one for each folder in projects/.</span><span class="min">4 min</span></li>
+          <li><span><b>Paste each project's instructions</b> and add its files, starting with company-facts.md.</span><span class="min">4 min</span></li>
+          <li><span><b>Upload the two skills</b> from skills/upload/.</span><span class="min">2 min</span></li>
+          <li><span><b>Try it:</b> in Pitch decks &amp; teasers, attach your plan and numbers and type "Make the Q1 investor deck".</span><span class="min">1 min</span></li>
+        </ol>
+      </div>
+      <div class="viewer">
+        <div class="v-bar">
+          <div class="v-path"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5V3a1 1 0 0 1 1-1h3.8l1.4 1.6h6.3a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1h-11.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="v-file" id="kit-path">claude-workspace-starter-kit/README.md</span></div>
+        </div>
+        <div class="kit-view">
+          <div class="tree" role="tablist" aria-orientation="vertical" aria-label="Files in the starter kit" id="kit-tree"></div>
+          <div role="tabpanel" id="kit-panel" aria-labelledby="kf-0" tabindex="0">
+            <pre class="code" aria-label="File contents" id="kit-pre"><code id="kit-code"></code></pre>
+            <div class="zipnote" id="kit-zipnote" hidden></div>
+          </div>
+        </div>
+        <div class="v-foot">Select a file to read it here. The download is built in your browser from these same files.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap sec" id="work" aria-labelledby="h-work">
     <div class="sec-head">
-      <h2 id="h-work">How we'd work</h2>
-      <p>A short setup, then steady improvement while you use it on real work.</p>
+      <h2 id="h-work">The first 30 days</h2>
+      <p>What I do each week, what I need from you, and how we know the week worked. Your part stays small: mostly sending files you already have and reviewing drafts.</p>
     </div>
-    <ol class="stages" style="list-style:none;padding:0">
+    <ol class="stages four" style="list-style:none;padding:0">
       <li class="stage">
         <p class="when">Week 1</p>
-        <h3>Set it up</h3>
+        <h3>Set up and the first two skills</h3>
+        <p class="who">I do</p>
         <ul>
-          <li>The four Claude Projects, each with its instructions and files</li>
-          <li>Your company facts file, filled in together</li>
-          <li>The first two skills, tested on your real plan, deck and numbers</li>
-          <li>A one-page guide: which project to open for what, how to ask, and how to update the facts</li>
+          <li>Build the four projects with their instructions and files</li>
+          <li>Fill in company-facts.md with you</li>
+          <li>Install and test the deck and teaser skills on your real plan and numbers</li>
         </ul>
+        <p class="who">You do <span class="eff">about 2 hours</span></p>
+        <p class="you">One 60-minute call. Send your latest plan, numbers sheet and last deck.</p>
+        <p class="dw"><b>Done when</b> your next deck outline comes from the skill and passes the numbers check.</p>
       </li>
       <li class="stage">
-        <p class="when">Every week after</p>
-        <h3>Refine it</h3>
+        <p class="when">Week 2</p>
+        <h3>Marketing and website workflows</h3>
+        <p class="who">I do</p>
         <ul>
-          <li>You use it on real work. I look at where it slipped: the wrong tone, a missing number, a step you still do by hand.</li>
-          <li>I fix the instructions, files or skills, and add a new skill when you notice you're repeating something.</li>
-          <li>A short note on each change, so you always know how your system works.</li>
+          <li>Build voice-examples.md from your best writing</li>
+          <li>Write the campaign-kit and page-copy-from-facts skills</li>
+          <li>Draft one real email and one real page with them</li>
         </ul>
+        <p class="who">You do <span class="eff">about 90 minutes</span></p>
+        <p class="you">Pick 5 to 10 pieces you're proud of. Review the two drafts.</p>
+        <p class="dw"><b>Done when</b> an email and a page come out in your voice, with every claim traced to the facts file.</p>
       </li>
       <li class="stage">
-        <p class="when">When it saves time</p>
-        <h3>Connect your tools</h3>
+        <p class="when">Week 3</p>
+        <h3>Connect tools where it saves time</h3>
+        <p class="who">I do</p>
         <ul>
-          <li>Google Drive, so Claude reads the latest plan and numbers without re-uploading them</li>
-          <li>Your design tool for decks and marketing pieces, if it has a Claude connector</li>
-          <li>Your website builder for page updates, where a connector exists</li>
-          <li>Only where it removes a manual step. If a connection isn't worth it, I'll tell you.</li>
+          <li>Connect Google Drive, so projects work from the latest plan and numbers</li>
+          <li>Check whether your design tool and site builder have a Claude connector worth using</li>
+          <li>Skip any connection that doesn't remove a manual step</li>
         </ul>
+        <p class="who">You do <span class="eff">about 30 minutes</span></p>
+        <p class="you">Approve the connection in your account and tell me which folders matter.</p>
+        <p class="dw"><b>Done when</b> you stop re-uploading files to start a piece of work.</p>
+      </li>
+      <li class="stage">
+        <p class="when">Week 4</p>
+        <h3>Review, trim, write the guide</h3>
+        <p class="who">I do</p>
+        <ul>
+          <li>Look at which projects and skills you actually used</li>
+          <li>Cut or merge what you didn't</li>
+          <li>Write the team guide: which project for what, how to ask, how to update the facts</li>
+        </ul>
+        <p class="who">You do <span class="eff">about 1 hour</span></p>
+        <p class="you">A 45-minute review call. Tell me where it still slowed you down.</p>
+        <p class="dw"><b>Done when</b> someone on your team can use it from the guide without asking you.</p>
       </li>
     </ol>
+    <p class="after">After day 30 it becomes steady refinement: you use the system on real work, I fix what slipped, and I add a skill when you notice you're repeating something. Each change comes with a short note, so you always know how your system works.</p>
   </section>
 
   <section class="ask" aria-labelledby="h-ask">
@@ -820,12 +1281,12 @@ If a check fails, fix the teaser and run the check again.
   /* minimal zip writer (stored, no compression) */
   var CRC=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
   function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
-  function zip(files){
+  function zipBytes(files){
     var enc=new TextEncoder(),parts=[],central=[],off=0,d=new Date();
     var time=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
     var date=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
     files.forEach(function(f){
-      var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+      var name=enc.encode(f.name),data=f.bytes||enc.encode(f.text),crc=crc32(data);
       var h=new DataView(new ArrayBuffer(30));
       h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
       h.setUint16(10,time,true);h.setUint16(12,date,true);h.setUint32(14,crc,true);
@@ -843,8 +1304,11 @@ If a check fails, fix the teaser and run the check again.
     var e=new DataView(new ArrayBuffer(22));
     e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
     e.setUint32(12,csize,true);e.setUint32(16,off,true);
-    return new Blob(parts.concat(central,[new Uint8Array(e.buffer)]),{type:"application/zip"});
+    var all=parts.concat(central,[new Uint8Array(e.buffer)]),len=all.reduce(function(s,p){return s+p.length},0),out=new Uint8Array(len),pos=0;
+    all.forEach(function(p){out.set(p,pos);pos+=p.length});
+    return out;
   }
+  function zip(files){return new Blob([zipBytes(files)],{type:"application/zip"})}
   window.__zip=zip; window.__crc32=crc32;
 
   $$("[data-copy]").forEach(function(b){b.addEventListener("click",function(){doCopy(b,src(b.getAttribute("data-copy")),"The facts file template")})});
@@ -965,6 +1429,132 @@ If a check fails, fix the teaser and run the check again.
   });
   render("decks");
   $$('.wires line[data-w="decks"]').forEach(function(l){l.classList.add("on")});
+
+
+  /* ---------- sample output ---------- */
+  $$(".fx[data-c]").forEach(function(f){
+    f.insertAdjacentHTML("beforeend",'<span class="cell"><span class="sr"> (sheet cell </span>'+esc(f.getAttribute("data-c"))+'<span class="sr">)</span></span>');
+  });
+  var TASK={
+    deck:{where:'In the <b>Pitch decks &amp; teasers</b> project, with the plan and numbers attached, you type:',line:"Make the Q1 investor deck",skill:"Uses the business-plan-to-pitch-deck skill"},
+    teaser:{where:'In the same <b>Pitch decks &amp; teasers</b> project, you type:',line:"One-page teaser for investors, asking for a 20-minute call",skill:"Uses the one-page-teaser skill"},
+    email:{where:'In the <b>Marketing materials</b> project, you type:',line:"Email the contractors who had a demo but didn't sign up",skill:"Uses the Marketing project's instructions and voice examples"},
+    web:{where:'In the <b>Website</b> project, you type:',line:"Rewrite the homepage from the facts file",skill:"Uses the Website project's instructions and sitemap"}
+  };
+  var tks=$$(".task");
+  function showTask(k,focus){
+    tks.forEach(function(t){var on=t.getAttribute("data-t")===k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+    $$(".out-panel").forEach(function(pn){pn.hidden=pn.id!=="op-"+k});
+    $("#typed-where").innerHTML=TASK[k].where;$("#typed-line").textContent=TASK[k].line;$("#out-skill").textContent=TASK[k].skill;
+  }
+  tks.forEach(function(t,i){
+    t.addEventListener("click",function(){showTask(t.getAttribute("data-t"))});
+    t.addEventListener("keydown",function(e){
+      var j=null;if(e.key==="ArrowRight"||e.key==="ArrowDown")j=(i+1)%tks.length;if(e.key==="ArrowLeft"||e.key==="ArrowUp")j=(i-1+tks.length)%tks.length;
+      if(e.key==="Home")j=0;if(e.key==="End")j=tks.length-1;
+      if(j!==null){e.preventDefault();showTask(tks[j].getAttribute("data-t"),true)}
+    });
+  });
+  $("#cells").addEventListener("click",function(){
+    var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);
+    $("#out").classList.toggle("hide-cells",!on);
+    say(on?"Sheet cells shown next to each figure":"Sheet cells hidden. This is the clean copy you would send.");
+  });
+
+  /* ---------- starter kit ---------- */
+  var ROOT="claude-workspace-starter-kit/";
+  var SLUG={plan:"planning-and-financials",decks:"pitch-decks-and-teasers",mkt:"marketing-materials",web:"website"};
+  var TRY={plan:"Update the plan with the November numbers",decks:"Make the Q1 investor deck",mkt:"Email the prospects who had a demo but didn't sign up",web:"Rewrite the homepage from the facts file"};
+  function projMd(k){
+    var d=WS[k],t="";
+    t+="# Project: "+d.t+"\n\nMakes: "+d.makes+"\n\n";
+    t+="## Project instructions\n\nCopy everything between the lines into this project's instructions in Claude. Replace [Company] with your company name.\n\n---\n\n"+d.instr+"\n\n---\n\n";
+    t+="## Files to add to this project\n\n"+d.files.map(function(f){return "- "+f}).join("\n")+"\n\n";
+    t+="## Skills used here\n\n"+d.skills.map(function(x){
+      var inKit=x[1]===here;
+      return "- "+x[0]+(inKit?": in this kit, upload skills/upload/"+x[0]+".zip":(/^(campaign-kit|page-copy-from-facts)$/.test(x[0])?": built with you in week 2":": built with you later, if you need it")+(x[2]?" ("+x[2].charAt(0).toLowerCase()+x[2].slice(1)+")":""));
+    }).join("\n")+"\n\n";
+    t+="## Checked before anything goes out\n\n"+d.check.map(function(c){return "- [ ] "+c}).join("\n")+"\n\n";
+    t+="## Try it\n\nIn this project, type:\n\n> "+TRY[k]+"\n";
+    return t;
+  }
+  var README=[
+    "# Claude workspace starter kit","",
+    "A first draft of a Claude system for repeat business work: one shared facts file, four Claude Projects and two skills. Every file here is plain text, so you can open and read all of it.","",
+    "## What's inside","",
+    "```",
+    "README.md                                 This file",
+    "company-facts.md                          The source of truth every project reads",
+    "projects/<name>/project-instructions.md   One per workstream: instructions, files, skills, checks",
+    "skills/<name>/SKILL.md                    The two skills, to read",
+    "skills/upload/<name>.zip                  The same two skills, ready to upload",
+    "```","",
+    "## How to set this up in 15 minutes","",
+    "1. **Fill in company-facts.md (5 minutes for now).** Start with the one-liner, the key numbers (each with its sheet cell and date) and the banned claims. Leave the rest in brackets; we finish it together in week 1.",
+    "2. **Create the four projects (4 minutes).** In Claude, open Projects and create one project for each folder in projects/: Planning & financials, Pitch decks & teasers, Marketing materials, Website.",
+    "3. **Add instructions and files (4 minutes).** Open each project's project-instructions.md. Paste the text between the lines into the project's instructions, then add the files it lists, starting with company-facts.md.",
+    "4. **Upload the two skills (2 minutes).** Upload skills/upload/business-plan-to-pitch-deck.zip and skills/upload/one-page-teaser.zip in Claude: Plugins, then Add, then Upload plugin (or Customize, then Skills, then Upload a skill, if your account still shows Customize). On Team and Enterprise plans an owner may need to allow skills first.",
+    "5. **Try it.** In the Pitch decks & teasers project, attach your latest business plan and numbers sheet export, then type: Make the Q1 investor deck","",
+    "## Three rules that keep it working","",
+    "- When a fact changes, change company-facts.md first, then replace the copy in each project.",
+    "- Every figure comes from the numbers sheet, with its cell and date.",
+    "- If Claude writes [NEEDS NUMBER], the figure is missing from the sheet. Add it to the sheet rather than typing it into the chat.","",
+    "---","",
+    "Prepared by Parshwa Panchiwala for the Freelancer project 'Build Systems in Claude for Business Efficiency'."
+  ].join("\n")+"\n";
+  function skillZip(key){var s=SK[key];return zipBytes([{name:s.folder+"/SKILL.md",text:src(s.src)}])}
+  function kitFiles(){
+    var f=[{name:"README.md",text:README},{name:"company-facts.md",text:src("src-facts")}];
+    ["plan","decks","mkt","web"].forEach(function(k){f.push({name:"projects/"+SLUG[k]+"/project-instructions.md",text:projMd(k)})});
+    ["deck","teaser"].forEach(function(k){f.push({name:"skills/"+SK[k].folder+"/SKILL.md",text:src(SK[k].src)})});
+    ["deck","teaser"].forEach(function(k){f.push({name:"skills/upload/"+SK[k].folder+".zip",bytes:skillZip(k),zipOf:SK[k].folder})});
+    return f;
+  }
+  window.__kitFiles=kitFiles;
+  function kitBlob(){return zip(kitFiles().map(function(x){return {name:ROOT+x.name,text:x.text,bytes:x.bytes}}))}
+  $$("[data-kit]").forEach(function(b){b.addEventListener("click",function(){
+    save(kitBlob(),"claude-workspace-starter-kit.zip");flash(b,"Downloaded");
+  })});
+  (function(){
+    var files=kitFiles(),tree=$("#kit-tree"),h="",lastDir=null;
+    var kb=Math.max(1,Math.round(kitBlob().size/1024));
+    $("#kit-size").textContent=files.length+" files, "+kb+" KB, plain text";
+    files.forEach(function(f,i){
+      var parts=f.name.split("/"),dir=parts.slice(0,-1).join("/"),base=parts[parts.length-1],depth=parts.length-1;
+      if(dir&&dir!==lastDir){
+        var dp=dir.split("/");
+        for(var j=0;j<dp.length;j++){
+          var sub=dp.slice(0,j+1).join("/");
+          if(!lastDir||(lastDir+"/").indexOf(sub+"/")!==0){h+='<p class="dir'+(j?" d1":"")+'" aria-hidden="true">'+esc(dp[j])+'/</p>'}
+        }
+        lastDir=dir;
+      }
+      h+='<button role="tab" id="kf-'+i+'" class="d'+Math.min(depth,2)+'" aria-controls="kit-panel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(base)+'</button>';
+    });
+    tree.innerHTML=h;
+    var btns=$$("button",tree);
+    function show(i,focus){
+      var f=files[i];
+      btns.forEach(function(b,j){b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1;if(j===i&&focus)b.focus()});
+      $("#kit-path").textContent=ROOT+f.name;$("#kit-panel").setAttribute("aria-labelledby","kf-"+i);
+      if(f.bytes){
+        $("#kit-pre").hidden=true;var zn=$("#kit-zipnote");zn.hidden=false;
+        zn.innerHTML="<p>The upload-ready version of the <b>"+esc(f.zipOf)+"</b> skill. Inside it is one folder, <code>"+esc(f.zipOf)+"/SKILL.md</code>, which is the layout Claude expects. Upload it as it is; there's no need to unzip it.</p>";
+      } else {
+        $("#kit-zipnote").hidden=true;$("#kit-pre").hidden=false;
+        $("#kit-code").innerHTML=highlight(f.text);$("#kit-pre").scrollTop=0;
+      }
+    }
+    btns.forEach(function(b,j){
+      b.addEventListener("click",function(){show(j)});
+      b.addEventListener("keydown",function(e){
+        var k=null;if(e.key==="ArrowDown"||e.key==="ArrowRight")k=(j+1)%btns.length;if(e.key==="ArrowUp"||e.key==="ArrowLeft")k=(j-1+btns.length)%btns.length;
+        if(e.key==="Home")k=0;if(e.key==="End")k=btns.length-1;
+        if(k!==null){e.preventDefault();show(k,true)}
+      });
+    });
+    show(0);
+  })();
 
   /* ---------- numbers check ---------- */
   var FIG=[
