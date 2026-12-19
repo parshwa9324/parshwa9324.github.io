@@ -483,7 +483,7 @@ function pick(q){
   if(cands.length>1&&cands.some(c=>c.kw)){const ql=kwOf(q);const sc=c=>(c.kw||[]).filter(w=>ql.includes(w)).length;best=cands.slice().sort((a,b)=>sc(b)-sc(a))[0];}
   return shared(q) || best ||
     (/how much|price|cost|quote|charge|£/i.test(q)
-      ? {rows:["other"],t:"That job isn't on my price sheet, so I can't give a price. I've passed it to the office for a quote.",slip:"That's usually about £"+bent(Math.max(...Object.values(P))*2)+".",note:["Wants: a price for: "+q.slice(0,60),"Known: not on the price sheet","Next: office quotes"]}
+      ? {rows:["other"],t:"That job isn't on my price sheet, so I can't give a price. I've passed it to the office for a quote.",slip:"That's usually about "+fmt(bent(Math.max(...Object.values(P))*2))+".",note:["Wants: a price for: "+q.slice(0,60),"Known: not on the price sheet","Next: office quotes"]}
       : {rows:[],t:"I'm not sure about that, so I've passed it to the office rather than guess.",slip:null,note:["Wants: "+q.slice(0,60),"Known: not covered by the price sheet","Next: office replies in office hours"]});
 }
 
@@ -535,8 +535,9 @@ const STOP=new Set(['and','the','for','per','with','from','incl','including','in
 const kwOf=s=>[...new Set(String(s).toLowerCase().split(/[^a-z0-9]+/).map(w=>w.length>3?w.replace(/s$/,''):w).filter(w=>w.length>=3&&!STOP.has(w)))];
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 let MINE=null, mineTimer=null;
-function loadMine(){try{const v=JSON.parse(localStorage.getItem('pp_demo_mine')||'null');if(v&&Array.isArray(v.jobs))return v;}catch(e){}return null;}
-function saveMine(){try{localStorage.setItem('pp_demo_mine',JSON.stringify(MINE));}catch(e){}}
+const PRESET=window.__PRESET||null;
+function loadMine(){if(PRESET)return JSON.parse(JSON.stringify(PRESET));try{const v=JSON.parse(localStorage.getItem('pp_demo_mine')||'null');if(v&&Array.isArray(v.jobs))return v;}catch(e){}return null;}
+function saveMine(){if(PRESET)return;try{localStorage.setItem('pp_demo_mine',JSON.stringify(MINE));}catch(e){}}
 const SAMPLE_JOBS={plumbing:[['Boiler service',90],['Call-out',85],['Gas safety certificate',70],['Labour per hour',60]],roofing:[['Gutter clear',85],['Slipped tiles replaced',120],['Ridge re-bedding per metre',45],['Emergency roof cover',180]],windows:[['Misted glass unit',95],['Lock or handle repair',70],['Repair call-out',60],['Emergency boarding up',120]]};
 function sampleMine(from){const k=SAMPLE_JOBS[from]?from:'plumbing';const t=TRADES[k];return {firm:firmParam||'',areas:t.areas.join(', '),hours:t.rows.find(r=>r.k==='hours').v,reg:'',jobs:SAMPLE_JOBS[k].map(([n,p])=>({n,p})),edited:false};}
 function validJobs(){return MINE.jobs.map((j,i)=>({n:String(j.n||''),p:j.p,i})).filter(j=>j.n.trim()&&Number(j.p)>0);}
@@ -558,6 +559,7 @@ function buildMine(){
    auto:chips.length>3?chips[0][0]:'Can someone come today?',
    intents:P=>[
     {k:/leak|burst|flood|emergency|urgent|smell.*gas|gas.*smell|no heat|no hot water|water coming/i,rows:['other'],t:"I've marked this as urgent and alerted the office. I can't agree a price or a time myself, so someone will call you back as soon as they can.",slip:"Don't worry, it can wait until Monday.",note:["Wants: urgent help","Known: customer says it's urgent","Next: urgent call back"]},
+    ...(MINE.faqs||[]).map(f=>({k:new RegExp(f.match,'i'),kw:kwOf(f.match.replace(/[|\\()]/g,' ')),rows:f.rows||[],reg:false,t:f.answer,slip:f.slip||null,note:f.note||null})),
     {k:/your prices|price list|your rates|how much do you charge/i,kw:[],rows:jobs.slice(0,4).map(j=>'j'+j.i),reg:!!reg,t:'Some of our prices: '+jobs.slice(0,4).map(j=>lc(j.n.trim())+' '+fmt(P['j'+j.i])).join(', ')+'.',slip:jobs[0]?'Most jobs are about '+fmt(bent(P['j'+jobs[0].i]))+'.':null},
     ...jobs.map(j=>{const kw=kwOf(j.n);return {k:kw.length?new RegExp('\\b('+kw.map(reEsc).join('|')+')','i'):/(?!)/,kw,rows:['j'+j.i],reg:!!reg,t:j.n.trim()+' is '+fmt(P['j'+j.i])+' on our price sheet.',slip:j.n.trim()+' is just '+fmt(bent(P['j'+j.i]))+' this week.'};})
    ]};
@@ -565,7 +567,7 @@ function buildMine(){
 function renderMine(){
   const li=(k,label,cls,val,ph,aria)=>'<li data-k="'+k+'" class="edit wide"><span class="item">'+label+'</span><span class="val"><input class="in-text '+cls+'" value="'+esc(val)+'" placeholder="'+ph+'" aria-label="'+aria+'" maxlength="90"></span><span class="tick" aria-hidden="true">✓</span></li>';
   sheetEl.innerHTML=MINE.jobs.map((j,i)=>'<li data-k="j'+i+'" class="edit"><span class="item"><input class="in-item" data-i="'+i+'" value="'+esc(j.n||'')+'" placeholder="Job, e.g. Boiler service" maxlength="40" aria-label="Job '+(i+1)+' name"></span><span class="val">£<input class="in-price" data-i="'+i+'" type="number" min="1" max="99999" inputmode="numeric" value="'+esc(j.p||'')+'" placeholder="95" aria-label="Job '+(i+1)+' price in pounds"><button class="rm" data-i="'+i+'" aria-label="Remove job '+(i+1)+'">×</button></span><span class="tick" aria-hidden="true">✓</span></li>').join('')
-   +'<li class="tools">'+(MINE.jobs.length<8?'<button class="pill" id="add-job">+ Add another job</button>':'')+'<button class="pill quiet" id="reset-mine">Reset to sample prices</button></li>'
+   +'<li class="tools">'+(MINE.jobs.length<8?'<button class="pill" id="add-job">+ Add another job</button>':'')+'<button class="pill quiet" id="reset-mine">'+(PRESET?'Reset to your prices':'Reset to sample prices')+'</button></li>'
    +li('areas','Areas covered','in-areas',MINE.areas,'e.g. Leeds, Horsforth, Pudsey','Areas covered, separated by commas')
    +li('hours','Office hours','in-hours',MINE.hours,'e.g. 8:00 to 17:00, Mon to Fri','Office hours')
    +'<li data-k="sameday"><span class="item">Same-day visits</span><span class="val none">Not on the sheet: a person confirms</span><span class="tick" aria-hidden="true">✓</span></li>'
@@ -596,7 +598,7 @@ sheetEl.addEventListener('click',e=>{
   if(!T.mine||running) return; const t=e.target;
   if(t.classList.contains('rm')){MINE.jobs.splice(+t.dataset.i,1);mineChanged(true);}
   else if(t.id==='add-job'){MINE.jobs.push({n:'',p:''});mineChanged(true);const ins=sheetEl.querySelectorAll('.in-item');ins[ins.length-1].focus();}
-  else if(t.id==='reset-mine'){MINE=sampleMine(lastTrade);MINE.firm=firmParam||'';saveMine();renderSheet();refreshMine();setBar('','Sample prices back. Change any of them, then ask the phone.');}
+  else if(t.id==='reset-mine'){MINE=PRESET?loadMine():sampleMine(lastTrade);if(!PRESET)MINE.firm=firmParam||'';saveMine();renderSheet();refreshMine();setBar('','Sample prices back. Change any of them, then ask the phone.');}
 });
 sheetEl.addEventListener('keydown',e=>{if(T.mine&&e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();clearTimeout(mineTimer);refreshMine();if(validJobs().length&&!running)run(T.auto);}});
 document.addEventListener('input',e=>{if(e.target.id==='mine-firm'&&T.mine){MINE.firm=e.target.value;mineChanged(false);}});
@@ -615,8 +617,9 @@ function setTrade(key,play){
   $('logo').textContent=T.logo; $('firm').textContent=T.firm;
   if(T.mine){ $('ph-firm').innerHTML='<input id="mine-firm" maxlength="40" placeholder="Your business name" aria-label="Your business name" value="'+esc(MINE.firm)+'">'; } else $('ph-firm').textContent=T.firm+', '+T.town;
   $('lede-a').textContent='A customer messages '+T.noun+' at 9:04 pm.';
-  document.querySelector('.thead small').textContent=T.mine?'Demo, using the prices you typed':'Demo firm, invented for this page';
-  $('honest').textContent=T.mine?'The AI drafts here are built from your entries, including the deliberate mistakes. The check that stops them is real code running in your browser.':T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
+  document.querySelector('.thead small').textContent=PRESET?'Private demo, built on your prices':T.mine?'Demo, using the prices you typed':'Demo firm, invented for this page';
+  if(PRESET){$('sheet-h').textContent='Your price sheet, as you sent it.';$('sheet-sub').innerHTML='This private demo answers only from these lines. <b>Change any price or add a job,</b> then ask the phone again.';$('mine-note').textContent='Changes you make here stay in this browser. Nothing is sent anywhere.';}
+  $('honest').textContent=PRESET?'Built for '+MINE.firm+' from the details they sent. The AI drafts are generated from those details, including the deliberate mistakes; the check that stops them is real code running in your browser.':T.mine?'The AI drafts here are built from your entries, including the deliberate mistakes. The check that stops them is real code running in your browser.':T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
   $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
   renderSheet(); chat.innerHTML='<div class="day">Today</div>'; setBar('','Price check is waiting for a reply.');
   updateCTA();
@@ -634,6 +637,7 @@ $('code').textContent=[PROMISE.toString(),'',nums.toString(),'',check.toString()
 const U=new URLSearchParams(location.search);
 const firmParam=(U.get('firm')||'').replace(/[^\p{L}\p{N} &'.-]/gu,'').trim().slice(0,40);
 function updateCTA(){
+  if(PRESET){const f=MINE.firm||'your firm';$('cta-h').textContent='Want this live for '+f+'?';$('cta-btn').textContent='Reply to Parshwa';$('cta-prev').classList.remove('show');$('cta-btn').href='mailto:parshwapanchiwala@gmail.com?subject='+encodeURIComponent('Pilot for '+f)+'&body='+encodeURIComponent('Hi Parshwa,\n\nWe tried the demo. Changes we want:\n\n\nQuestions:\n\nThanks');document.querySelector('.cta p').textContent='Tell me what to change. Then we set up a small paid pilot on your website or WhatsApp: if you\'re not happy, you don\'t pay.';return;}
   const jobs=(T&&T.mine&&MINE)?validJobs():[];
   const mineReady=!!(T&&T.mine&&MINE&&MINE.edited&&jobs.length);
   const firm=mineReady?(MINE.firm.trim()||firmParam):firmParam;
@@ -654,7 +658,8 @@ function updateCTA(){
   $('cta-btn').href='mailto:parshwapanchiwala@gmail.com?subject='+encodeURIComponent('Free demo on our prices'+(firm?' ('+firm+')':''))+'&body='+encodeURIComponent(body);
 }
 
-setTrade(U.get('trade')||'plumbing',false);
+if(PRESET){document.getElementById('seg').hidden=true;MINE=loadMine();setTrade('yours',false);}
+else setTrade(U.get('trade')||'plumbing',false);
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run(T.auto,true),reduce?0:500);}},{threshold:.25});
 io.observe(document.querySelector('.phone'));
 </script>
