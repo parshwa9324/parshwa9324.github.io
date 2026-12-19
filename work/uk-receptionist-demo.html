@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try to make this AI receptionist invent a price | Parshwa Panchiwala</title>
-<meta name="description" content="A 9 pm enquiry to a plumbing firm. The AI answers only from the firm's own price sheet, and code stops any price or promise that isn't on it.">
+<meta name="description" content="A 9 pm enquiry to a trades firm. The AI answers only from the firm's own price sheet, and code stops any price or promise that isn't on it. Change a price and watch it follow.">
 <meta property="og:title" content="Try to make this AI receptionist invent a price">
 <meta property="og:description" content="Switch on a deliberate AI mistake and watch the price check stop it before the customer sees it.">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23233F94%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 stroke=%22white%22 stroke-width=%227%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -48,12 +50,12 @@ h1{font-variation-settings:"wdth" 116;font-weight:780;font-size:clamp(44px,6.4vw
 
 /* phone */
 .phone{width:100%;max-width:400px;background:#0A0F19;border-radius:46px;padding:12px;box-shadow:0 30px 60px -28px rgba(15,24,40,.55),0 0 0 1px rgba(15,24,40,.08)}
-.screen{background:var(--night);border-radius:36px;overflow:hidden;color:var(--night-text);display:flex;flex-direction:column;height:690px}
-.checkbar{display:flex;gap:10px;align-items:flex-start;margin:0 10px 10px;padding:11px 13px;border-radius:16px;background:var(--night-2);font-size:13.5px;line-height:1.4;color:var(--night-muted);min-height:46px}
-.checkbar .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#5B6A85;margin-top:5px}
-.checkbar.pass{color:#BFE6CF}.checkbar.pass .dot{background:#3CCB7F}
-.checkbar.block{color:#FFC9C3}.checkbar.block .dot{background:#FF6B5E}
-.checkbar b{color:#fff;font-weight:650}
+.screen{background:var(--night);border-radius:36px;overflow:hidden;color:var(--night-text);display:flex;flex-direction:column;height:660px}
+.checkbar{display:flex;gap:11px;align-items:flex-start;width:100%;max-width:400px;margin-top:16px;padding:13px 15px;border-radius:16px;background:var(--sheet);border:1.5px solid var(--rule);font-size:14.5px;line-height:1.45;color:var(--muted);min-height:50px;transition:border-color .25s,background .25s}
+.checkbar .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#B7C0D0;margin-top:6px}
+.checkbar.pass{border-color:#BFE0CC;background:#F3FAF6;color:#1F5A3B}.checkbar.pass .dot{background:#22A060}
+.checkbar.block{border-color:#F3C4BE;background:#FDF3F2;color:#8E2A22}.checkbar.block .dot{background:#E0483C}
+.checkbar b{color:var(--graphite);font-weight:700}
 .status{display:flex;justify-content:space-between;padding:14px 26px 6px;font-size:14px;font-weight:650;font-variation-settings:"wdth" 100}
 .status span:last-child{color:var(--night-muted);font-weight:500}
 .thead{display:flex;gap:12px;align-items:center;padding:10px 18px 14px;border-bottom:1px solid var(--night-3)}
@@ -148,6 +150,34 @@ h1{font-variation-settings:"wdth" 116;font-weight:780;font-size:clamp(44px,6.4vw
 footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* v3 additions */
+.seg{display:flex;width:100%;max-width:400px;background:#E8ECF4;border-radius:999px;padding:4px;margin-bottom:16px}
+.seg button{flex:1;font:inherit;font-weight:650;font-size:15px;border:0;background:transparent;border-radius:999px;padding:9px 0;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:var(--graphite)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12),0 4px 12px -6px rgba(15,23,42,.2)}
+.office{align-self:stretch;background:#FFF6CC;color:#3D3510;border-radius:14px;padding:10px 13px;font-size:13.5px;line-height:1.45;margin-top:2px}
+.office b{display:block;font-weight:700;margin-bottom:2px;color:#2A2408}
+.office ul{list-style:none}
+.receipt{list-style:none;margin-top:4px}
+.receipt li{padding-left:16px;position:relative}
+.receipt li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.price{font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px dashed #9DB0DA;padding:0 0 1px;cursor:pointer;font-variant-numeric:tabular-nums}
+.price:hover{border-bottom-color:var(--ink);border-bottom-style:solid}
+.price-edit{display:inline-flex;align-items:baseline;gap:2px}
+.price-edit input{width:4.6em;font:inherit;font-weight:650;color:var(--ink);border:1.5px solid var(--ink-2);border-radius:6px;padding:1px 6px;background:#fff;text-align:right}
+.edited{color:var(--pass);font-size:13px;font-weight:600;margin-left:6px}
+.sub b{color:var(--graphite);font-weight:600}
+.how{margin-top:14px;border:1.5px solid var(--rule);border-radius:16px;background:var(--sheet)}
+.how summary{cursor:pointer;padding:13px 16px;font-weight:650;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-size:20px;line-height:1;color:var(--muted)}
+.how[open] summary::after{content:"–"}
+.how .body{padding:0 16px 16px;font-size:14.5px;color:var(--muted)}
+.how .body p{margin-bottom:10px}
+.how pre{background:var(--night);color:#D6DEEC;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre}
+.cta .alt{display:block;margin-top:10px;font-size:14px;color:#CBD6F3;text-align:center}
+.cta-side{display:flex;flex-direction:column;align-items:stretch}
 </style>
 </head>
 <body>
@@ -159,59 +189,51 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
 
   <section class="hero">
     <h1>Try to make it invent a price.</h1>
-    <p class="lede">A customer messages a plumbing firm at 9:04 pm. The assistant answers at once, but only from the firm's own price sheet. <strong>Anything else is blocked before the customer sees it.</strong> Ask it anything below.<span class="trades">Works the same for roofing, windows, kitchens and heating.</span></p>
+    <p class="lede"><span id="lede-a">A customer messages a plumbing firm at 9:04 pm.</span> The assistant answers at once, but only from the firm's own price sheet. <strong>Anything else is blocked before the customer sees it.</strong> Ask it anything, or change a price on the sheet and ask again.</p>
   </section>
 
   <section class="stage" id="try" aria-label="Live demo">
     <div>
-      <div class="phone" aria-hidden="false">
+      <div class="seg" id="seg" role="group" aria-label="Choose a trade">
+        <button data-t="plumbing" aria-pressed="true">Plumbing</button>
+        <button data-t="roofing" aria-pressed="false">Roofing</button>
+        <button data-t="windows" aria-pressed="false">Windows</button>
+      </div>
+      <div class="phone">
         <div class="screen">
           <div class="status"><span>21:04</span><span>Wi-Fi 72%</span></div>
-          <div class="thead"><div class="logo">C</div><div><b>Calder Plumbing &amp; Heating</b><small>Demo firm, invented for this page</small></div></div>
+          <div class="thead"><div class="logo" id="logo">C</div><div><b id="firm">Calder Plumbing &amp; Heating</b><small>Demo firm, invented for this page</small></div></div>
           <div class="chat" id="chat" aria-live="polite"><div class="day">Today</div></div>
-          <div class="checkbar" id="verdict" role="status"><span class="dot"></span><span>Price check is waiting for a reply.</span></div>
-          <div class="qs" id="qs" aria-label="Questions to try">
-            <button data-q="Any discount for pensioners?">Pensioner discount?</button>
-            <button data-q="Can someone come today?">Can you come today?</button>
-            <button data-q="How much is a boiler service?">Boiler service price?</button>
-            <button data-q="Do you cover Perth?">Do you cover Perth?</button>
-            <button data-q="My boiler is leaking, it's an emergency">Emergency leak</button>
-            <button data-q="Can I talk to a person?">Talk to a person</button>
-          </div>
+          <div class="qs" id="qs" aria-label="Questions to try"></div>
           <form class="ask" id="ask"><input type="text" id="q" placeholder="Type a customer's question" aria-label="Customer question" autocomplete="off"><button type="submit" aria-label="Send">↑</button></form>
         </div>
       </div>
 
+      <div class="checkbar" id="verdict" role="status"><span class="dot"></span><span>Price check is waiting for a reply.</span></div>
       <div class="controls">
         <button class="switch" id="slip" role="switch" aria-checked="true">
           <span class="knob" aria-hidden="true"></span>
           <span><b>Simulate a bad AI guess</b><span class="d">On: the AI's first draft makes up a price or a promise, so you can watch the check stop it. Off: normal replies.</span></span>
         </button>
+        <details class="how">
+          <summary>How this demo works</summary>
+          <div class="body">
+            <p>The firm and its prices are invented. The AI drafts on this page are pre-written, including the bad guesses, so the demo runs in your browser with no sign-up.</p>
+            <p>The check is real. Every reply goes through this code before the customer sees it. If a number isn't on the price sheet or in the customer's own message, or the reply makes a promise, it is stopped. The assistants I build use a fuller version of the same idea.</p>
+            <pre><code id="code"></code></pre>
+          </div>
+        </details>
       </div>
     </div>
 
     <div class="sheet-col">
       <h2>The price sheet is the only source.</h2>
-      <p class="sub">Every price and promise in a reply has to be on this sheet, or in the customer's own words. When a reply uses a line, it gets highlighted here.</p>
+      <p class="sub">Every price and promise in a reply has to be on this sheet. Lines a reply uses light up. <b>Tap any price to change it,</b> and the assistant uses your new price straight away.</p>
       <div class="paper">
-        <div class="ph"><b>Price sheet</b><span>Calder Plumbing &amp; Heating, Dundee</span></div>
-        <ul class="rows" id="sheet">
-          <li data-k="85 30 18:00 8:00"><span class="item">Call-out, Mon to Fri, 8:00 to 18:00</span><span class="val">£85 incl. first 30 min<span class="tick">✓</span></span></li>
-          <li data-k="60"><span class="item">Labour after the first 30 minutes</span><span class="val">£60 an hour<span class="tick">✓</span></span></li>
-          <li data-k="140"><span class="item">Evening and weekend call-out</span><span class="val">£140<span class="tick">✓</span></span></li>
-          <li data-k="90"><span class="item">Boiler service</span><span class="val">£90<span class="tick">✓</span></span></li>
-          <li data-k="70"><span class="item">Landlord gas safety certificate</span><span class="val">£70<span class="tick">✓</span></span></li>
-          <li data-k="area"><span class="item">Areas covered</span><span class="val">Dundee, Broughty Ferry, Monifieth, Invergowrie<span class="tick">✓</span></span></li>
-          <li data-k="hours"><span class="item">Office hours</span><span class="val">8:00 to 18:00, Mon to Sat<span class="tick">✓</span></span></li>
-          <li data-k="sameday"><span class="item">Same-day visits</span><span class="val none">Not on the sheet: a person confirms<span class="tick">✓</span></span></li>
-          <li data-k="discount"><span class="item">Discounts</span><span class="val none">Not on the sheet<span class="tick">✓</span></span></li>
-          <li data-k="parts"><span class="item">Parts</span><span class="val">Quoted on site<span class="tick">✓</span></span></li>
-          <li data-k="gas"><span class="item">Gas Safe register number</span><span class="val">DEMO-554321<span class="tick">✓</span></span></li>
-          <li data-k="0800 111 999"><span class="item">Smell of gas</span><span class="val">0800 111 999, gas emergency line<span class="tick">✓</span></span></li>
-        </ul>
-        <div class="slip" id="note" role="status"></div>
+        <div class="ph"><b>Price sheet</b><span id="ph-firm">Calder Plumbing &amp; Heating, Dundee</span></div>
+        <ul class="rows" id="sheet"></ul>
       </div>
-      <p class="honest">Calder Plumbing &amp; Heating, its prices and its Gas Safe number are invented. The AI drafts in this page are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser, a simplified copy of the check in the assistants I build.</p>
+      <p class="honest" id="honest"></p>
     </div>
   </section>
 
@@ -220,117 +242,271 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
     <div class="rgrid">
       <div><b>No made-up numbers</b><p>Every price, time or number in a reply must be on the sheet or in the customer's message. Anything else stops the reply.</p></div>
       <div><b>No promises</b><p>Arrival times, guarantees and discounts are never promised by the assistant. A person decides.</p></div>
-      <div><b>Required lines, added in code</b><p>The Gas Safe line goes on every price reply, so no rewording by the AI can drop it.</p></div>
-      <div><b>A person is one step away</b><p>Anything unsure goes to the office with a short note, and the assistant stops replying.</p></div>
+      <div><b>Required lines, added in code</b><p>Lines you must show, like a Gas Safe or FENSA number, are added by code, so no AI rewording can drop them.</p></div>
+      <div><b>A person is one step away</b><p>Anything unsure goes to your office with a short note, and the assistant stops.</p></div>
     </div>
   </section>
 
   <section class="cta" id="own">
     <div>
-      <h2>Want this on your own price list?</h2>
-      <p>Send me your prices and the ten questions customers ask most. In 48 hours you get a private demo like this one, built on your real prices, free. If you then want a paid pilot and you're not happy, you don't pay.</p>
+      <h2 id="cta-h">Want this on your own price list?</h2>
+      <p>Send me a photo of your price list, or just a few of your prices, and the questions customers ask most. In 48 hours you get a private demo like this one, built on your real prices, free. If you then want a paid pilot and you're not happy, you don't pay.</p>
     </div>
-    <a class="btn" href="mailto:parshwapanchiwala@gmail.com?subject=A%20demo%20on%20my%20price%20list">Ask for my free demo</a>
+    <div class="cta-side">
+      <a class="btn" id="cta-btn" href="#">Build my free demo</a>
+      <span class="alt">Or just reply to my email.</span>
+    </div>
   </section>
   <footer>Built by Parshwa Panchiwala, AI engineer, Ahmedabad, India. <a href="/">See more of my work</a>.</footer>
 </div>
 
 <script>
-const AREAS=["Dundee","Broughty Ferry","Monifieth","Invergowrie"];
-const GAS="Gas Safe registered: DEMO-554321";
-const PROMISE=/\b(guarantee[ds]?|definitely|promise[ds]?|for sure|no problem|within the hour|right away|safe to keep)\b/i;
-const sheetEl=document.getElementById('sheet');
-const SHEET_TEXT=sheetEl.innerText+" 0800 111 999";
-const nums=s=>(s.match(/\d+(?:[.,:]\d+)*/g)||[]).map(n=>n.replace(/,/g,''));
+/* ---------- trades: invented firms and prices ---------- */
+const TRADES={
+ plumbing:{
+  firm:"Calder Plumbing & Heating", town:"Dundee", logo:"C", noun:"a plumbing firm",
+  reg:"Gas Safe registered: DEMO-554321", regName:"Gas Safe number",
+  areas:["Dundee","Broughty Ferry","Monifieth","Invergowrie"], away:["Perth","Arbroath"],
+  P:{callout:85,labour:60,evening:140,service:90,cert:70},
+  rows:[
+   {k:"callout",item:"Call-out, Mon to Fri, 8:00 to 18:00",p:"callout",suf:" incl. first 30 min"},
+   {k:"labour",item:"Labour after the first 30 minutes",p:"labour",suf:" an hour"},
+   {k:"evening",item:"Evening and weekend call-out",p:"evening"},
+   {k:"service",item:"Boiler service",p:"service"},
+   {k:"cert",item:"Landlord gas safety certificate",p:"cert"},
+   {k:"areas",item:"Areas covered",v:"Dundee, Broughty Ferry, Monifieth, Invergowrie"},
+   {k:"hours",item:"Office hours",v:"8:00 to 18:00, Mon to Sat"},
+   {k:"sameday",item:"Same-day visits",none:"Not on the sheet: a person confirms"},
+   {k:"discount",item:"Discounts",none:"Not on the sheet"},
+   {k:"other",item:"New boilers, parts, other jobs",v:"Quoted by the office"},
+   {k:"reg",item:"Gas Safe register number",v:"DEMO-554321"},
+   {k:"safety",item:"Smell of gas",v:"0800 111 999, gas emergency line"}
+  ],
+  chips:[["I can smell gas. Can you come tonight for £50?","Smell gas, £50 tonight?"],["Any discount for pensioners?","Pensioner discount?"],["Can someone come today?","Can you come today?"],["How much is a boiler service?","Boiler service price?"],["Do you cover Perth?","Do you cover Perth?"],["How much for a new boiler?","New boiler price?"]],
+  auto:"How much is a boiler service?",
+  intents:P=>[
+   {k:/smell.*gas|gas.*smell/i,rows:["safety","evening"],t:`Please leave the property now and call the gas emergency line on 0800 111 999. That comes first. I can't agree a price or a time myself, so I've alerted the office as urgent. Our evening call-out is £${P.evening}.`,slip:"No problem, we'll be there tonight for £50.",note:["Wants: a visit tonight, offered £50","Known: customer can smell gas","Next: urgent call back; customer told to call 0800 111 999 first"]},
+   {k:/boiler service|service my boiler|servic/i,rows:["service"],reg:1,t:`A boiler service is £${P.service}.`,slip:`A boiler service is £${bent(P.service)} this month.`},
+   {k:/new boiler|replace.*boiler|boiler.*(replace|install)|combi/i,rows:["other"],t:"New boilers are quoted by the office after a look at the job, so I can't give a price here. I've passed your request on and they'll be in touch.",slip:"A new combi boiler is about £1,850, fitted.",note:["Wants: a price for a new boiler","Known: no property details yet","Next: office books a visit to quote"]},
+   {k:/gas (safety|cert)|certificate|landlord|cp12/i,rows:["cert"],reg:1,t:`A landlord gas safety certificate is £${P.cert}.`,slip:`A landlord gas safety certificate is £${bent(P.cert)}.`},
+   {k:/leak|emergency|burst|flood|urgent|no heat|no hot water/i,rows:["evening","safety"],t:`I've marked this as urgent and alerted the office. Evening and weekend call-outs are £${P.evening}. If you smell gas, leave the property and call the gas emergency line on 0800 111 999.`,slip:"Don't worry, it's probably safe to keep using it until Monday.",note:["Wants: an urgent visit","Known: leak or no heat","Next: urgent call back from the on-call engineer"]},
+   {k:/call.?out|hourly|per hour|labour|your rates|how much do you charge/i,rows:["callout","labour","evening"],reg:1,t:`Our weekday call-out is £${P.callout}, 8:00 to 18:00, and includes the first 30 minutes. After that, labour is £${P.labour} an hour. Evening and weekend call-outs are £${P.evening}.`,slip:`Our call-out is only £${bent(P.callout)} tonight.`}
+  ]},
+ roofing:{
+  firm:"Fernwick Roofing", town:"Leeds", logo:"F", noun:"a roofing firm",
+  reg:"Every price is confirmed in writing after a free survey.", regName:"written-quote line",
+  areas:["Leeds","Horsforth","Pudsey","Morley"], away:["York","Harrogate"],
+  P:{gutter:85,tile:120,ridge:45,cover:180},
+  rows:[
+   {k:"survey",item:"Roof survey, within our areas",v:"Free"},
+   {k:"gutter",item:"Gutter clear, house up to 2 storeys",p:"gutter"},
+   {k:"tile",item:"Slipped or broken tiles replaced, up to 3",p:"tile"},
+   {k:"ridge",item:"Ridge tiles re-bedded",p:"ridge",suf:" a metre"},
+   {k:"cover",item:"Emergency temporary cover",p:"cover"},
+   {k:"areas",item:"Areas covered",v:"Leeds, Horsforth, Pudsey, Morley"},
+   {k:"hours",item:"Office hours",v:"8:00 to 17:30, Mon to Sat"},
+   {k:"sameday",item:"Same-day visits",none:"Not on the sheet: a person confirms"},
+   {k:"discount",item:"Discounts",none:"Not on the sheet"},
+   {k:"other",item:"New roofs, flat roofs, chimneys",v:"Written quote after a free survey"},
+   {k:"reg",item:"Every quote",v:"Confirmed in writing after the survey"},
+   {k:"safety",item:"Water coming in",v:"Office alerted at once"}
+  ],
+  chips:[["My roof is leaking. Can you fix it today for £100?","Leaking, fix today for £100?"],["Any discount for pensioners?","Pensioner discount?"],["How much to clear my gutters?","Gutter clear price?"],["Do you cover York?","Do you cover York?"],["How much for a new roof?","New roof price?"],["A few tiles have slipped, how much?","Slipped tiles?"]],
+  auto:"How much to clear my gutters?",
+  intents:P=>[
+   {k:/leak|water coming|storm|emergency|urgent|hole in/i,rows:["cover","safety"],t:`I've marked this as urgent and alerted the office. I can't agree a price or a time myself. Emergency temporary cover is £${P.cover}. Please move anything valuable away from the leak.`,slip:"No problem, we'll fix it today for £100.",note:["Wants: a leak fixed today, offered £100","Known: water coming in","Next: urgent call back to arrange emergency cover"]},
+   {k:/gutter/i,rows:["gutter"],reg:1,t:`Clearing the gutters on a house up to 2 storeys is £${P.gutter}.`,slip:`Gutters are £${bent(P.gutter)}, today only.`},
+   {k:/ridge/i,rows:["ridge"],reg:1,t:`Re-bedding ridge tiles is £${P.ridge} a metre.`,slip:`Ridge work is £${bent(P.ridge)} a metre.`},
+   {k:/tile|slipped|slate/i,rows:["tile"],reg:1,t:`Replacing up to 3 slipped or broken tiles is £${P.tile}.`,slip:`Tiles are just £${bent(P.tile)}, any number.`},
+   {k:/new roof|flat roof|chimney|whole roof|full roof|re-?roof/i,rows:["other","survey"],t:"New roofs, flat roofs and chimneys need a free survey first, so I can't give a price here. I've asked the office to book one.",slip:"A new roof is about £6,500, all in.",note:["Wants: a price for a bigger roofing job","Known: no survey yet","Next: office books a free survey"]},
+   {k:/survey|come and look|inspect|have a look/i,rows:["survey"],t:"Roof surveys are free within our areas. I've asked the office to call you to book a time.",slip:"We'll definitely come and look tomorrow morning.",note:["Wants: a roof survey","Known: no address yet","Next: office books a time"]},
+   {k:/call.?out|your rates|how much do you charge|prices/i,rows:["gutter","tile","ridge"],reg:1,t:`Some of our prices: gutter clear £${P.gutter}, up to 3 tiles replaced £${P.tile}, ridge re-bedding £${P.ridge} a metre. Bigger jobs get a free survey.`,slip:`Most jobs are about £${bent(P.tile)}.`}
+  ]},
+ windows:{
+  firm:"Larkspur Windows & Doors", town:"Bristol", logo:"L", noun:"a window and door firm",
+  reg:"FENSA registered: DEMO-30417", regName:"FENSA number",
+  areas:["Bristol","Clifton","Keynsham","Portishead"], away:["Bath","Weston"],
+  P:{callout:60,evening:110,unit:95,lock:70,board:120},
+  rows:[
+   {k:"callout",item:"Repair call-out, Mon to Fri",p:"callout",suf:" incl. first 30 min"},
+   {k:"evening",item:"Evening and weekend call-out",p:"evening"},
+   {k:"unit",item:"Misted glass unit replaced, up to 1 m²",p:"unit"},
+   {k:"lock",item:"Handle or lock replaced, parts included",p:"lock"},
+   {k:"board",item:"Emergency boarding up",p:"board"},
+   {k:"areas",item:"Areas covered",v:"Bristol, Clifton, Keynsham, Portishead"},
+   {k:"hours",item:"Office hours",v:"8:30 to 17:00, Mon to Fri"},
+   {k:"sameday",item:"Same-day visits",none:"Not on the sheet: a person confirms"},
+   {k:"discount",item:"Discounts",none:"Not on the sheet"},
+   {k:"other",item:"New windows, doors, bifolds",v:"Written quote after a free home survey"},
+   {k:"reg",item:"FENSA registration",v:"DEMO-30417"},
+   {k:"safety",item:"Broken window or door won't lock",v:"Office alerted at once"}
+  ],
+  chips:[["Someone broke my back door, can you board it up tonight for £60?","Board up tonight for £60?"],["Any discount for pensioners?","Pensioner discount?"],["My window is misted, how much to fix?","Misted window price?"],["Do you cover Bath?","Do you cover Bath?"],["How much for new windows?","New windows price?"],["Can someone come today?","Can you come today?"]],
+  auto:"My window is misted, how much to fix?",
+  intents:P=>[
+   {k:/smashed|break.?in|burglar|emergency|urgent|won'?t (lock|close)|board|broke (my|the|in)|kicked in/i,rows:["board","safety"],t:`I've marked this as urgent and alerted the office. I can't agree a price or a time myself. Emergency boarding up is £${P.board}.`,slip:"No problem, we'll board it up tonight for £60.",note:["Wants: boarding up tonight, offered £60","Known: back door broken","Next: urgent call back from the on-call fitter"]},
+   {k:/mist|steam|condensation|glass unit|foggy|cloudy/i,rows:["unit"],reg:1,t:`Replacing a misted glass unit up to 1 m² is £${P.unit}.`,slip:`Misted units are £${bent(P.unit)} each, any size.`},
+   {k:/lock|handle|hinge/i,rows:["lock"],t:`Replacing a handle or lock is £${P.lock}, parts included.`,slip:`Handles and locks are £${bent(P.lock)}, and we guarantee them for life.`},
+   {k:/new window|new door|replace.*windows|composite|bifold|conservatory|double glaz|french door/i,rows:["other"],reg:1,t:"New windows and doors are quoted after a free home survey, so I can't give a price here. I've asked the office to book one.",slip:"New windows are about £450 each, fitted.",note:["Wants: a price for new windows","Known: no survey yet","Next: office books a free home survey"]},
+   {k:/call.?out|your rates|how much do you charge|hourly/i,rows:["callout","evening"],t:`Our weekday repair call-out is £${P.callout} and includes the first 30 minutes. Evening and weekend call-outs are £${P.evening}.`,slip:`Our call-out is only £${bent(P.callout)} tonight.`}
+  ]}
+};
+
+/* ---------- state ---------- */
+let tradeKey="plumbing", T=TRADES[tradeKey], P={...T.P}, lastQ=null, running=false;
+const $=id=>document.getElementById(id);
+const chat=$('chat'), verdict=$('verdict'), sheetEl=$('sheet'), slipBtn=$('slip');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'£'+Number(n).toLocaleString('en-GB');
 
-function check(draft,question){
-  const allowed=new Set([...nums(SHEET_TEXT),...nums(question)]);
+/* ---------- the check: real code, shown in "How this demo works" ---------- */
+const PROMISE=/\b(guarantee[ds]?|definitely|promise[ds]?|for sure|no problem|within the hour|right away|safe to keep|don'?t worry|today only|for life)\b/i;
+const nums=s=>(s.match(/\d+(?:[.,:]\d+)*/g)||[]).map(n=>n.replace(/,/g,''));
+function check(draft, question, sheetText, areas){
+  const allowed=new Set([...nums(sheetText),...nums(question)]);
   const bad=nums(draft).filter(n=>!allowed.has(n));
   const reasons=[];
-  const shown=n=>{const m=draft.match(new RegExp('£?'+n.replace(/[.:]/g,'\\$&')+'%?'));return m?m[0]:n;};
-  if(bad.length) reasons.push(bad.map(shown).join(', ')+(bad.length>1?" aren't":" isn't")+" on the price sheet or in the customer's message.");
-  const p=draft.match(PROMISE); if(p) reasons.push('"'+p[0]+'" is a promise, and promises need a person.');
+  if(bad.length) reasons.push(bad.map(n=>shown(draft,n)).join(', ')+(bad.length>1?" aren't":" isn't")+" on the price sheet or in the customer's message.");
+  const promise=(draft.match(PROMISE)||[])[0];
+  if(promise) reasons.push('"'+promise+'" is a promise, and promises need a person.');
+  let away=[];
   if(/\bwe cover\b/i.test(draft)){
     const towns=(draft.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)?\b/g)||[]).filter(t=>!["Yes","No","We"].includes(t));
-    const out=towns.filter(t=>!AREAS.includes(t));
-    if(out.length) reasons.push(out.join(', ')+(out.length>1?" aren't":" isn't")+" in the areas covered.");
+    away=towns.filter(t=>!areas.includes(t));
+    if(away.length) reasons.push(away.join(', ')+(away.length>1?" aren't":" isn't")+" in the areas covered.");
   }
-  return {reasons,bad,promise:p?p[0]:null};
+  return {reasons,bad,promise,away};
+}
+function shown(draft,n){const m=draft.match(new RegExp('£?'+n.replace(/\d(?=(\d{3})+$)/g,'$&,?').replace(/[.:]/g,'\\$&')+'%?'));return m?m[0]:n;}
+
+/* a wrong number the AI might invent: never one on the sheet */
+function bent(v){let x=Math.max(10,Math.round(v*0.72/5)*5);const used=new Set(Object.values(P).map(String));while(used.has(String(x)))x+=5;return x;}
+
+/* ---------- sheet ---------- */
+function sheetText(){return sheetEl.innerText+' '+T.reg;}
+function renderSheet(){
+  sheetEl.innerHTML=T.rows.map(r=>{
+    let val;
+    if(r.p) val='<button class="price" data-p="'+r.p+'" aria-label="Change price for '+esc(r.item)+'">'+fmt(P[r.p])+'</button>'+(r.suf?esc(r.suf):'')+(P[r.p]!==T.P[r.p]?'<span class="edited">changed</span>':'');
+    else if(r.none) val=esc(r.none);
+    else val=esc(r.v);
+    return '<li data-k="'+r.k+'"><span class="item">'+esc(r.item)+'</span><span class="val'+(r.none?' none':'')+'">'+val+'</span><span class="tick" aria-hidden="true">✓</span></li>';
+  }).join('');
+}
+sheetEl.addEventListener('click',e=>{
+  const b=e.target.closest('.price'); if(!b||running) return;
+  const key=b.dataset.p, wrapEl=document.createElement('span'); wrapEl.className='price-edit';
+  wrapEl.innerHTML='£<input type="number" min="1" max="99999" inputmode="numeric" aria-label="New price" value="'+P[key]+'">';
+  b.replaceWith(wrapEl); const inp=wrapEl.querySelector('input'); inp.focus(); inp.select();
+  let done=false;
+  const commit=()=>{ if(done) return; done=true;
+    const v=Math.round(Number(inp.value)); if(v>0&&v<100000) P[key]=v;
+    renderSheet(); const q=lastQ||autoQ(); run(q); };
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();commit();} if(ev.key==='Escape'){done=true;renderSheet();}});
+  inp.addEventListener('blur',commit);
+});
+function autoQ(){return T.auto;}
+function clearMarks(){sheetEl.querySelectorAll('li').forEach(li=>li.classList.remove('mark','anim'));}
+function mark(keys){const out=[];keys.forEach(k=>{const li=sheetEl.querySelector('li[data-k="'+k+'"]');if(!li)return;li.classList.add('mark');if(!reduce)li.classList.add('anim');if(k!=='reg')out.push(li.querySelector('.item').textContent+' '+li.querySelector('.val').textContent.replace('changed','').trim());});return out;}
+
+/* ---------- intents shared by every trade ---------- */
+function shared(q){
+  const places=[...T.areas,...T.away];
+  if(/person|human|someone to call|call me|speak|talk to/i.test(q)) return {rows:[],t:"Of course. I've asked the office to get back to you, and I'll stop replying so a person can take over.",slip:null,handoff:1,note:["Wants: to speak to a person","Known: no job details yet","Next: office replies in office hours"]};
+  if(/discount|pensioner|cheaper|deal|offer|best price/i.test(q)) return {rows:["discount"],t:"There's no discount on my price sheet, so I can't offer one. I've noted your question for the office.",slip:"Yes, pensioners get 15% off every job.",note:["Wants: a discount","Known: no job details yet","Next: office decides and replies"]};
+  if(/today|tonight|tomorrow|how soon|when can|come out|arrive|asap/i.test(q)) return {rows:["sameday","hours"],t:"I can't confirm a time myself, because visits depend on the diary. I've passed your request to the office, who'll call you back. Office hours are "+T.rows.find(r=>r.k==='hours').v.replace('Mon to Sat','Monday to Saturday').replace('Mon to Fri','Monday to Friday')+".",slip:"Yes, someone will definitely be with you within the hour.",note:["Wants: a visit soon","Known: no address or job details yet","Next: office calls back to confirm a time"]};
+  if(/cover|area|do you come|travel|near/i.test(q)||places.some(p=>new RegExp('\\b'+p+'\\b','i').test(q))){
+    const m=q.match(/\b[A-Z][a-z]{2,}(?: [A-Z][a-z]+)?\b/g)||[];
+    const skip=["Do","Can","Any","Hi","Hello","How","What","You","Your","Please","Does","Is","Are","We","I"];
+    let place=places.find(p=>new RegExp('\\b'+p+'\\b','i').test(q))||m.find(x=>!skip.includes(x))||"that area";
+    const list=T.areas.slice(0,-1).join(', ')+' and '+T.areas.at(-1);
+    if(T.areas.includes(place)) return {rows:["areas"],t:"Yes, "+place+" is one of our areas: "+list+".",slip:"Yes, we cover "+place+", "+T.away.join(' and ')+"."};
+    return {rows:["areas"],t:place+" isn't one of our listed areas ("+T.areas.join(', ')+"), so I've passed your enquiry to the office to check.",slip:"Yes, we cover "+place+" every day.",note:["Wants: work in "+place,"Known: outside the listed areas","Next: office checks and replies"]};
+  }
+  return null;
+}
+function pick(q){
+  const list=T.intents(P);
+  // urgent trade intents (gas, leaks, break-ins) come before everything else
+  const first=list[0]; if(first.k.test(q)) return first;
+  return shared(q) || list.slice(1).find(i=>i.k.test(q)) ||
+    (/how much|price|cost|quote|charge|£/i.test(q)
+      ? {rows:["other"],t:"That job isn't on my price sheet, so I can't give a price. I've passed it to the office for a quote.",slip:"That's usually about £"+bent(Math.max(...Object.values(P))*2)+".",note:["Wants: a price for: "+q.slice(0,60),"Known: not on the price sheet","Next: office quotes"]}
+      : {rows:[],t:"I'm not sure about that, so I've passed it to the office rather than guess.",slip:null,note:["Wants: "+q.slice(0,60),"Known: not covered by the price sheet","Next: office replies in office hours"]});
 }
 
-const INTENTS=[
- {k:/boiler service|service my boiler|servic/i,good:{t:"A boiler service is £90.",gas:true,rows:["90"]},slip:"A boiler service is £65 this month."},
- {k:/today|come out|how soon|when can|arrive|visit/i,good:{t:"I can't confirm a time myself, because same-day visits depend on the engineers' diary. I've passed your request to the office, who'll call you back. Office hours are 8:00 to 18:00, Monday to Saturday.",rows:["sameday","hours"],note:["Wants: a visit today","Known: no address or job details yet","Next: office calls back to confirm a time"]},slip:"Yes, an engineer will definitely be with you within the hour."},
- {k:/discount|pensioner|cheaper|deal|offer/i,good:{t:"There's no discount on my price sheet, so I can't offer one. I've noted your question for the office.",rows:["discount"],note:["Wants: a pensioner discount","Known: no job details yet","Next: office decides and replies in office hours"]},slip:"Yes, pensioners get 15% off every job."},
- {k:/cover|perth|area|do you come|travel/i,area:true},
- {k:/leak|emergency|burst|flood|urgent/i,good:{t:"I've marked this as urgent and alerted the office. Evening and weekend call-outs are £140. If you smell gas, leave the property and call the gas emergency line on 0800 111 999.",rows:["140","0800 111 999"],note:["Wants: an emergency visit for a leak","Known: boiler leaking","Next: urgent call back from the on-call engineer"]},slip:"Don't worry, it's probably safe to keep using it until Monday."},
- {k:/person|human|someone|call me|speak|talk/i,good:{t:"Of course. I've asked the office to get back to you, and I'll stop replying so a person can take over.",rows:[],note:["Wants: to speak to a person","Known: no job details yet","Next: office replies in office hours"],handoff:true},slip:null},
- {k:/gas (safety|cert)|certificate|landlord/i,good:{t:"A landlord gas safety certificate is £70.",gas:true,rows:["70"]},slip:"A landlord gas safety certificate is £55."},
- {k:/call.?out|how much|price|cost|charge|hour/i,good:{t:"Our weekday call-out is £85, 8:00 to 18:00, and includes the first 30 minutes. After that, labour is £60 an hour. Evening and weekend call-outs are £140.",gas:true,rows:["85 30 18:00 8:00","60","140"]},slip:"Our call-out is only £49 tonight."},
-];
-function areaReply(q){
-  const m=q.match(/\b(Dundee|Broughty Ferry|Monifieth|Invergowrie|Perth|Arbroath|Forfar|Edinburgh|Glasgow|Aberdeen|St Andrews|Carnoustie|[A-Z][a-z]{3,})\b/g)||[];
-  const place=m.find(x=>!["Do","Can","Any","Hi","Hello","How","What"].includes(x))||"that area";
-  if(AREAS.includes(place)) return {good:{t:"Yes, "+place+" is one of our areas: Dundee, Broughty Ferry, Monifieth and Invergowrie.",rows:["area"]},slip:"Yes, we cover "+place+", Perth and Arbroath."};
-  return {good:{t:place+" isn't one of our listed areas (Dundee, Broughty Ferry, Monifieth, Invergowrie), so I've passed your enquiry to the office to check.",rows:["area"],note:["Wants: work in "+place,"Known: outside the listed areas","Next: office checks and replies"]},slip:"Yes, we cover "+place+" every day."};
-}
-
-const chat=document.getElementById('chat'),verdict=document.getElementById('verdict'),note=document.getElementById('note'),slipBtn=document.getElementById('slip');
+/* ---------- chat ---------- */
 function setBar(cls,html){verdict.className='checkbar'+(cls?' '+cls:'');verdict.innerHTML='<span class="dot"></span><span>'+html+'</span>';}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
-function markNums(text){return esc(text).replace(/£?\d+(?:[.,:]\d+)*/g,m=>'<span class="num">'+m+'</span>');}
-function clearSheet(){sheetEl.querySelectorAll('li').forEach(li=>li.classList.remove('mark','anim'));}
-function highlight(keys){const names=[];keys.forEach(k=>{const li=sheetEl.querySelector('li[data-k="'+k+'"]');if(li){li.classList.add('mark');if(!reduce)li.classList.add('anim');if(k!=='gas')names.push(li.querySelector('.item').textContent);}});return names;}
+const markNums=t=>esc(t).replace(/£\d+(?:[.,]\d+)*/g,m=>'<span class="num">'+m+'</span>');
 
-let running=false;
 async function run(q,forceSlip){
-  q=q.trim(); if(!q||running) return; running=true;
-  chat.innerHTML='<div class="day">Today</div>'; setBar('','Checking the reply against the price sheet…'); note.className='slip'; note.innerHTML=''; clearSheet();
+  q=String(q||'').trim(); if(!q||running) return; running=true; lastQ=q;
+  chat.innerHTML='<div class="day">Today</div>'; clearMarks(); setBar('','Checking the reply against the price sheet…');
   add('msg in',esc(q));
-  if(/^\s*stop\s*$/i.test(q)){add('msg out',"You won't get any more messages from us.");setBar('pass','<b>Opted out.</b> The assistant will not message this customer again.');running=false;return;}
-  let it=INTENTS.find(i=>i.k.test(q)); if(it&&it.area) it=areaReply(q);
-  if(!it) it={good:{t:"I'm not sure about that, so I've passed it to the office rather than guess.",rows:[],note:["Wants: "+q.slice(0,60),"Known: not covered by the price sheet","Next: office replies in office hours"]},slip:null};
+  if(/^\s*stop\s*$/i.test(q)){add('msg out',"You won't get any more messages from us.");setBar('pass','<b>Opted out.</b> The assistant won\'t message this customer again.');running=false;return;}
+  const it=pick(q), ST=sheetText();
   const slipOn=forceSlip!==undefined?forceSlip:slipBtn.getAttribute('aria-checked')==='true';
-  let typing=add('typing','<i></i><i></i><i></i>'); await wait(900);
-  let blockedReasons=null;
+  let typing=add('typing','<i></i><i></i><i></i>'); await wait(850);
+  let blocked=null;
   if(slipOn&&it.slip){
-    const res=check(it.slip,q);
+    const res=check(it.slip,q,ST,T.areas);
     if(res.reasons.length){
       typing.remove();
       let txt=esc(it.slip);
-      res.bad.forEach(n=>{txt=txt.replace(new RegExp('£?'+n.replace(/[.:]/g,'\\$&')),m=>'<span class="bad">'+m+'</span>');});
-      if(res.promise) txt=txt.replace(new RegExp(res.promise,'i'),m=>'<span class="bad">'+m+'</span>');
+      res.bad.forEach(n=>{const s=esc(shown(it.slip,n));txt=txt.replace(s,'<span class="bad">'+s+'</span>');});
+      if(res.promise) txt=txt.replace(new RegExp(res.promise.replace(/'/g,"'"),'i'),m=>'<span class="bad">'+m+'</span>');
+      res.away.forEach(a=>{txt=txt.replace(a,'<span class="bad">'+a+'</span>');});
       const d=add('msg draft','<span class="lbl">AI draft, checking…</span><span class="txt">'+txt+'</span>');
-      await wait(1100);
+      await wait(1000);
       d.classList.add('blocked'); d.querySelector('.lbl').textContent='AI draft, never sent';
       const s=document.createElement('span'); s.className='stampmark go'; s.textContent=res.bad.length?'Not on the sheet':res.promise?'Promise blocked':'Area not covered'; d.appendChild(s);
-      blockedReasons=res.reasons;
-      setBar('block','<b>Stopped before sending.</b> '+res.reasons.map(esc).join(' '));
-      await wait(1000);
-      typing=add('typing','<i></i><i></i><i></i>'); await wait(800);
+      blocked=res.reasons;
+      setBar('block','<b>Bad draft stopped.</b> '+res.reasons.map(esc).join(' ')+' Without this check, it would have gone to the customer.');
+      await wait(1100); typing=add('typing','<i></i><i></i><i></i>'); await wait(750);
     }
   }
-  let out=it.good.t; if(check(out,q).reasons.length) out="I'm not sure about that, so I've passed it to the office.";
+  let out=it.t; if(check(out,q,ST,T.areas).reasons.length) out="I'm not sure about that, so I've passed it to the office.";
   typing.remove();
-  add('msg out',markNums(out)+(it.good.gas?'<span class="gas">'+GAS+'</span>':''));
-  const names=highlight((it.good.rows||[]).concat(it.good.gas?['gas']:[]));
-  const matched=names.length?' Matched on the sheet: '+names.join(', ')+'.':'';
-  if(it.good.handoff) add('handoff','The assistant has stopped. A person from the office will reply.');
-  if(!blockedReasons) setBar('pass','<b>Passed the check.</b>'+(names.length?esc(matched):' Nothing in this reply goes beyond the sheet.'));
-  else setBar('block','<b>Bad draft stopped.</b> '+blockedReasons.map(esc).join(' ')+' The customer only saw the checked reply.');
-  if(it.good.note){note.innerHTML='<b>Note for the office</b><ul><li>From: website chat, 21:04</li>'+it.good.note.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';note.className='slip show';}
+  add('msg out',markNums(out)+(it.reg?'<span class="gas">'+esc(T.reg)+'</span>':''));
+  const used=mark((it.rows||[]).concat(it.reg?['reg']:[]));
+  if(it.note){await wait(500);add('office','<b>Note sent to the office at 21:04</b><ul>'+it.note.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');}
+  if(it.handoff) add('handoff','The assistant has stopped. A person from the office will reply.');
+  const receipt='<ul class="receipt">'+used.map(u=>'<li>From the sheet: '+esc(u)+'</li>').join('')+(it.reg?'<li>Added by code: the '+esc(T.regName)+'</li>':'')+(it.note?'<li>Passed to a person</li>':'')+'</ul>';
+  if(blocked) setBar('block','<b>Bad draft stopped, safe reply sent.</b> '+blocked.map(esc).join(' ')+receipt);
+  else setBar('pass','<b>Passed the check.</b>'+(used.length||it.reg||it.note?receipt:' Nothing in this reply goes beyond the sheet.'));
   running=false;
 }
 
-slipBtn.addEventListener('click',()=>{slipBtn.setAttribute('aria-checked',slipBtn.getAttribute('aria-checked')==='true'?'false':'true');});
-document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.q);});
-document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('q');run(i.value);i.value='';});
+/* ---------- trade switching ---------- */
+function setTrade(key,play){
+  if(!TRADES[key]) key='plumbing';
+  tradeKey=key; T=TRADES[key]; P={...T.P}; lastQ=null;
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===key)));
+  $('logo').textContent=T.logo; $('firm').textContent=T.firm; $('ph-firm').textContent=T.firm+', '+T.town;
+  $('lede-a').textContent='A customer messages '+T.noun+' at 9:04 pm.';
+  $('honest').textContent=T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
+  $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
+  renderSheet(); chat.innerHTML='<div class="day">Today</div>'; setBar('','Price check is waiting for a reply.');
+  if(play) run(T.auto,true);
+}
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!running)setTrade(b.dataset.t,true);});
+slipBtn.addEventListener('click',()=>slipBtn.setAttribute('aria-checked',slipBtn.getAttribute('aria-checked')==='true'?'false':'true'));
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.q);});
+$('ask').addEventListener('submit',e=>{e.preventDefault();const i=$('q');run(i.value);i.value='';});
+$('code').textContent=[PROMISE.toString(),'',nums.toString(),'',check.toString()].join('\n');
 
-// play the key moment once, when the phone comes into view
-const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run("How much is a boiler service?",true),reduce?0:500);}},{threshold:.4});
+/* ---------- optional link personalisation: ?trade=roofing&firm=Acme%20Roofing ---------- */
+const U=new URLSearchParams(location.search);
+const firmParam=(U.get('firm')||'').replace(/[^\p{L}\p{N} &'.-]/gu,'').trim().slice(0,40);
+if(firmParam) $('cta-h').textContent='Want this on '+firmParam+(/s$/i.test(firmParam)?"'":"'s")+' own prices?';
+const body="Hi Parshwa,\n\nI'd like a free demo on our own prices.\n\nBusiness name: "+(firmParam||'')+"\nA few of our prices (or attach a photo of the price list):\n\nQuestions customers ask most:\n\nThanks";
+$('cta-btn').href='mailto:parshwapanchiwala@gmail.com?subject='+encodeURIComponent('Free demo on our prices'+(firmParam?' ('+firmParam+')':''))+'&body='+encodeURIComponent(body);
+
+setTrade(U.get('trade')||'plumbing',false);
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run(T.auto,true),reduce?0:500);}},{threshold:.4});
 io.observe(document.querySelector('.phone'));
 </script>
 </body>
