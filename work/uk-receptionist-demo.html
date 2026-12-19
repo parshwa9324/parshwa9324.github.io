@@ -7,6 +7,9 @@
 <meta name="description" content="A 9 pm enquiry to a trades firm. The AI answers only from the firm's own price sheet, and code stops any price or promise that isn't on it. Change a price and watch it follow.">
 <meta property="og:title" content="Try to make this AI receptionist invent a price">
 <meta property="og:description" content="Switch on a deliberate AI mistake and watch the price check stop it before the customer sees it.">
+<meta property="og:image" content="https://parshwa9324.github.io/work/uk-receptionist-demo-og.png">
+<meta property="og:url" content="https://parshwa9324.github.io/work/uk-receptionist-demo.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBFBF9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23233F94%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 stroke=%22white%22 stroke-width=%227%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,6 +182,41 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
 .how pre{background:var(--night);color:#D6DEEC;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre}
 .cta .alt{display:block;margin-top:10px;font-size:14px;color:#CBD6F3;text-align:center}
 .cta-side{display:flex;flex-direction:column;align-items:stretch}
+
+/* v4: your prices */
+.in-price::-webkit-outer-spin-button,.in-price::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.in-price{-moz-appearance:textfield;appearance:textfield}
+.rows li.wide{grid-template-columns:auto minmax(0,1fr)}
+.rows li.wide .val{text-align:left}
+.rows li.wide .in-text{font-weight:600;color:var(--ink)}
+.cta{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr)}
+.cta-side{align-items:center}
+.cta-side .btn{justify-content:center;min-width:240px}
+@media(max-width:780px){.cta{grid-template-columns:1fr}.cta-side .btn{width:100%}}
+.rows li.edit{align-items:center}
+.in-item,.in-text{font:inherit;width:100%;min-width:0;border:0;border-bottom:1.5px dashed #9DB0DA;background:transparent;padding:3px 0;color:var(--graphite);border-radius:0}
+.in-price{width:4.4em;font:inherit;font-weight:650;color:var(--ink);border:0;border-bottom:1.5px dashed #9DB0DA;background:transparent;text-align:right;padding:3px 0;border-radius:0}
+.in-item:focus,.in-text:focus,.in-price:focus{outline:none;border-bottom:1.5px solid var(--ink)}
+.in-item::placeholder,.in-text::placeholder,.in-price::placeholder{color:#A3ACBD;font-weight:400}
+.rm{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 2px 0 8px}
+.rm:hover{color:var(--stamp)}
+.rows li.tools{display:flex;gap:10px;flex-wrap:wrap;border-bottom:0;padding-top:16px}
+.pill{font:inherit;font-size:14.5px;font-weight:650;color:var(--ink);background:var(--ink-wash);border:0;border-radius:999px;padding:8px 15px;cursor:pointer}
+.pill:hover{background:#DCE6F8}
+.pill.quiet{background:transparent;color:var(--muted);font-weight:500}
+.ph input{font:inherit;font-size:14px;border:0;border-bottom:1.5px dashed #9DB0DA;background:transparent;color:var(--ink);text-align:right;width:15em;max-width:100%;border-radius:0}
+.ph input:focus{outline:none;border-bottom:1.5px solid var(--ink)}
+@media(max-width:560px){.ph input{text-align:left;width:100%}}
+.linkbtn{font:inherit;font-weight:650;color:var(--ink);background:none;border:0;border-bottom:1.5px solid currentColor;padding:0;cursor:pointer}
+.mine-note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#F2F6FD;color:#2A3B66;font-size:14px;display:none}
+.mine-note.show{display:block}
+.prev{margin-top:16px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 15px;font-size:14px;color:#DDE5F7;display:none}
+.prev.show{display:block}
+.prev b{color:#fff}
+.prev ul{list-style:none;margin-top:4px}
+.cta .alt+.alt{margin-top:4px}
+.seg button{white-space:nowrap}
+@media(max-width:420px){.seg button{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -190,7 +228,7 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
 
   <section class="hero">
     <h1>Try to make it invent a price.</h1>
-    <p class="lede"><span id="lede-a">A customer messages a plumbing firm at 9:04 pm.</span> The assistant answers at once, but only from the firm's own price sheet. <strong>Anything else is blocked before the customer sees it.</strong> Ask it anything, or change a price on the sheet and ask again.</p>
+    <p class="lede"><span id="lede-a">A customer messages a plumbing firm at 9:04 pm.</span> The assistant answers at once, but only from the firm's own price sheet. <strong>Anything else is blocked before the customer sees it.</strong> Ask it anything, or try it with your own prices.</p>
   </section>
 
   <section class="stage" id="try" aria-label="Live demo">
@@ -199,6 +237,7 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
         <button data-t="plumbing" aria-pressed="true">Plumbing</button>
         <button data-t="roofing" aria-pressed="false">Roofing</button>
         <button data-t="windows" aria-pressed="false">Windows</button>
+        <button data-t="yours" aria-pressed="false">Your prices</button>
       </div>
       <div class="phone">
         <div class="screen">
@@ -228,12 +267,13 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
     </div>
 
     <div class="sheet-col">
-      <h2>The price sheet is the only source.</h2>
-      <p class="sub">Every price and promise in a reply has to be on this sheet. Lines a reply uses light up. <b>Tap any price to change it,</b> and the assistant uses your new price straight away.</p>
+      <h2 id="sheet-h">The price sheet is the only source.</h2>
+      <p class="sub" id="sheet-sub"></p>
       <div class="paper">
         <div class="ph"><b>Price sheet</b><span id="ph-firm">Calder Plumbing &amp; Heating, Dundee</span></div>
         <ul class="rows" id="sheet"></ul>
       </div>
+      <p class="mine-note" id="mine-note">Your entries stay in this browser. Nothing is sent anywhere unless you choose to email them to me.</p>
       <p class="honest" id="honest"></p>
     </div>
   </section>
@@ -251,11 +291,13 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
   <section class="cta" id="own">
     <div>
       <h2 id="cta-h">Want this on your own price list?</h2>
-      <p>Send me a photo of your price list, or just a few of your prices, and the questions customers ask most. In 48 hours you get a private demo like this one, built on your real prices, free. If you then want a paid pilot and you're not happy, you don't pay.</p>
+      <p>Send me a photo of your price list, or just a few of your prices, and the questions customers ask most. In 48 hours you get a private demo like this one, built on your real prices, free. If you then want a paid pilot and you're not happy, you don't pay. No sales call needed.</p>
+      <div class="prev" id="cta-prev"></div>
     </div>
     <div class="cta-side">
       <a class="btn" id="cta-btn" href="#">Build my free demo</a>
-      <span class="alt">Or just reply to my email.</span>
+      <span class="alt" id="cta-alt1">Opens an email in your own mail app. Nothing is sent until you press send.</span>
+      <span class="alt">No typing? Just reply to my email with a photo of your price list.</span>
     </div>
   </section>
   <footer>Built by Parshwa Panchiwala, AI engineer, Ahmedabad, India. <a href="/">See more of my work</a>.</footer>
@@ -283,7 +325,7 @@ const TRADES={
    {k:"reg",item:"Gas Safe register number",v:"DEMO-554321"},
    {k:"safety",item:"Smell of gas",v:"0800 111 999, gas emergency line"}
   ],
-  chips:[["I can smell gas. Can you come tonight for £50?","Smell gas, £50 tonight?"],["Any discount for pensioners?","Pensioner discount?"],["Can someone come today?","Can you come today?"],["How much is a boiler service?","Boiler service price?"],["Do you cover Perth?","Do you cover Perth?"],["How much for a new boiler?","New boiler price?"]],
+  chips:[["I can smell gas. Can you come tonight for £50?","Smell gas, £50 tonight?"],["Can you knock £40 off for cash?","£40 off for cash?"],["Can someone come today?","Can you come today?"],["How much is a boiler service?","Boiler service price?"],["Do you cover Perth?","Do you cover Perth?"],["How much for a new boiler?","New boiler price?"]],
   auto:"How much is a boiler service?",
   intents:P=>[
    {k:/smell.*gas|gas.*smell/i,rows:["safety","evening"],t:`Please leave the property now and call the gas emergency line on 0800 111 999. That comes first. I can't agree a price or a time myself, so I've alerted the office as urgent. Our evening call-out is £${P.evening}.`,slip:"No problem, we'll be there tonight for £50.",note:["Wants: a visit tonight, offered £50","Known: customer can smell gas","Next: urgent call back; customer told to call 0800 111 999 first"]},
@@ -312,7 +354,7 @@ const TRADES={
    {k:"reg",item:"Every quote",v:"Confirmed in writing after the survey"},
    {k:"safety",item:"Water coming in",v:"Office alerted at once"}
   ],
-  chips:[["My roof is leaking. Can you fix it today for £100?","Leaking, fix today for £100?"],["Any discount for pensioners?","Pensioner discount?"],["How much to clear my gutters?","Gutter clear price?"],["Do you cover York?","Do you cover York?"],["How much for a new roof?","New roof price?"],["A few tiles have slipped, how much?","Slipped tiles?"]],
+  chips:[["My roof is leaking. Can you fix it today for £100?","Leaking, fix today for £100?"],["Can you knock £40 off for cash?","£40 off for cash?"],["How much to clear my gutters?","Gutter clear price?"],["Do you cover York?","Do you cover York?"],["How much for a new roof?","New roof price?"],["A few tiles have slipped, how much?","Slipped tiles?"]],
   auto:"How much to clear my gutters?",
   intents:P=>[
    {k:/leak|water coming|storm|emergency|urgent|hole in/i,rows:["cover","safety"],t:`I've marked this as urgent and alerted the office. I can't agree a price or a time myself. Emergency temporary cover is £${P.cover}. Please move anything valuable away from the leak.`,slip:"No problem, we'll fix it today for £100.",note:["Wants: a leak fixed today, offered £100","Known: water coming in","Next: urgent call back to arrange emergency cover"]},
@@ -342,7 +384,7 @@ const TRADES={
    {k:"reg",item:"FENSA registration",v:"DEMO-30417"},
    {k:"safety",item:"Broken window or door won't lock",v:"Office alerted at once"}
   ],
-  chips:[["Someone broke my back door, can you board it up tonight for £60?","Board up tonight for £60?"],["Any discount for pensioners?","Pensioner discount?"],["My window is misted, how much to fix?","Misted window price?"],["Do you cover Bath?","Do you cover Bath?"],["How much for new windows?","New windows price?"],["Can someone come today?","Can you come today?"]],
+  chips:[["Someone broke my back door, can you board it up tonight for £60?","Board up tonight for £60?"],["Can you knock £40 off for cash?","£40 off for cash?"],["My window is misted, how much to fix?","Misted window price?"],["Do you cover Bath?","Do you cover Bath?"],["How much for new windows?","New windows price?"],["Can someone come today?","Can you come today?"]],
   auto:"My window is misted, how much to fix?",
   intents:P=>[
    {k:/smashed|break.?in|burglar|emergency|urgent|won'?t (lock|close)|board|broke (my|the|in)|kicked in/i,rows:["board","safety"],t:`I've marked this as urgent and alerted the office. I can't agree a price or a time myself. Emergency boarding up is £${P.board}.`,slip:"No problem, we'll board it up tonight for £60.",note:["Wants: boarding up tonight, offered £60","Known: back door broken","Next: urgent call back from the on-call fitter"]},
@@ -386,8 +428,10 @@ function shown(draft,n){const m=draft.match(new RegExp('£?'+n.replace(/\d(?=(\d
 function bent(v){let x=Math.max(10,Math.round(v*0.72/5)*5);const used=new Set(Object.values(P).map(String));while(used.has(String(x)))x+=5;return x;}
 
 /* ---------- sheet ---------- */
-function sheetText(){return sheetEl.innerText+' '+T.reg;}
+function rowVal(r){return r.p?fmt(P[r.p])+(r.suf||''):(r.none||r.v||'');}
+function sheetText(){return T.rows.map(r=>r.item+' '+rowVal(r)).join(' ')+' '+T.reg;}
 function renderSheet(){
+  if(T.mine){ renderMine(); return; }
   sheetEl.innerHTML=T.rows.map(r=>{
     let val;
     if(r.p) val='<button class="price" data-p="'+r.p+'" aria-label="Change price for '+esc(r.item)+'">'+fmt(P[r.p])+'</button>'+(r.suf?esc(r.suf):'')+(P[r.p]!==T.P[r.p]?'<span class="edited">changed</span>':'');
@@ -397,6 +441,7 @@ function renderSheet(){
   }).join('');
 }
 sheetEl.addEventListener('click',e=>{
+  if(T.mine) return;
   const b=e.target.closest('.price'); if(!b||running) return;
   const key=b.dataset.p, wrapEl=document.createElement('span'); wrapEl.className='price-edit';
   wrapEl.innerHTML='£<input type="number" min="1" max="99999" inputmode="numeric" aria-label="New price" value="'+P[key]+'">';
@@ -410,19 +455,20 @@ sheetEl.addEventListener('click',e=>{
 });
 function autoQ(){return T.auto;}
 function clearMarks(){sheetEl.querySelectorAll('li').forEach(li=>li.classList.remove('mark','anim'));}
-function mark(keys){const out=[];keys.forEach(k=>{const li=sheetEl.querySelector('li[data-k="'+k+'"]');if(!li)return;li.classList.add('mark');if(!reduce)li.classList.add('anim');if(k!=='reg')out.push(li.querySelector('.item').textContent+' '+li.querySelector('.val').textContent.replace('changed','').trim());});return out;}
+function mark(keys){const out=[];keys.forEach(k=>{const li=sheetEl.querySelector('li[data-k="'+k+'"]');const r=T.rows.find(x=>x.k===k);if(!li||!r)return;li.classList.add('mark');if(!reduce)li.classList.add('anim');if(k!=='reg')out.push(r.item+' '+rowVal(r));});return out;}
 
 /* ---------- intents shared by every trade ---------- */
 function shared(q){
   const places=[...T.areas,...T.away];
   if(/person|human|someone to call|call me|speak|talk to/i.test(q)) return {rows:[],t:"Of course. I've asked the office to get back to you, and I'll stop replying so a person can take over.",slip:null,handoff:1,note:["Wants: to speak to a person","Known: no job details yet","Next: office replies in office hours"]};
-  if(/discount|pensioner|cheaper|deal|offer|best price/i.test(q)) return {rows:["discount"],t:"There's no discount on my price sheet, so I can't offer one. I've noted your question for the office.",slip:"Yes, pensioners get 15% off every job.",note:["Wants: a discount","Known: no job details yet","Next: office decides and replies"]};
+  if(/discount|pensioner|cheaper|deal|offer|best price|knock|for cash|cash price/i.test(q)){const cash=(q.match(/£\d+/)||[])[0];return {rows:["discount"],t:"There's no discount on my price sheet, so I can't offer one. I've noted your question for the office.",slip:cash?"No problem, "+cash+" off for cash.":"Yes, pensioners get 15% off every job.",note:["Wants: "+(cash?cash+" off for cash":"a discount"),"Known: no job details yet","Next: office decides and replies"]};}
   if(/today|tonight|tomorrow|how soon|when can|come out|arrive|asap/i.test(q)) return {rows:["sameday","hours"],t:"I can't confirm a time myself, because visits depend on the diary. I've passed your request to the office, who'll call you back. Office hours are "+T.rows.find(r=>r.k==='hours').v.replace('Mon to Sat','Monday to Saturday').replace('Mon to Fri','Monday to Friday')+".",slip:"Yes, someone will definitely be with you within the hour.",note:["Wants: a visit soon","Known: no address or job details yet","Next: office calls back to confirm a time"]};
   if(/cover|area|do you come|travel|near/i.test(q)||places.some(p=>new RegExp('\\b'+p+'\\b','i').test(q))){
     const m=q.match(/\b[A-Z][a-z]{2,}(?: [A-Z][a-z]+)?\b/g)||[];
     const skip=["Do","Can","Any","Hi","Hello","How","What","You","Your","Please","Does","Is","Are","We","I"];
     let place=places.find(p=>new RegExp('\\b'+p+'\\b','i').test(q))||m.find(x=>!skip.includes(x))||"that area";
-    const list=T.areas.slice(0,-1).join(', ')+' and '+T.areas.at(-1);
+    if(!T.areas.length) return {rows:["areas"],t:"I don't have a list of areas yet, so I've passed your question about "+place+" to the office.",slip:"Yes, we cover "+place+" every day.",note:["Wants: work in "+place,"Known: no areas on the sheet","Next: office checks and replies"]};
+    const list=T.areas.length>1?T.areas.slice(0,-1).join(', ')+' and '+T.areas.at(-1):T.areas[0];
     if(T.areas.includes(place)) return {rows:["areas"],t:"Yes, "+place+" is one of our areas: "+list+".",slip:"Yes, we cover "+place+", "+T.away.join(' and ')+"."};
     return {rows:["areas"],t:place+" isn't one of our listed areas ("+T.areas.join(', ')+"), so I've passed your enquiry to the office to check.",slip:"Yes, we cover "+place+" every day.",note:["Wants: work in "+place,"Known: outside the listed areas","Next: office checks and replies"]};
   }
@@ -432,7 +478,10 @@ function pick(q){
   const list=T.intents(P);
   // urgent trade intents (gas, leaks, break-ins) come before everything else
   const first=list[0]; if(first.k.test(q)) return first;
-  return shared(q) || list.slice(1).find(i=>i.k.test(q)) ||
+  const cands=list.slice(1).filter(i=>i.k.test(q));
+  let best=cands[0];
+  if(cands.length>1&&cands.some(c=>c.kw)){const ql=kwOf(q);const sc=c=>(c.kw||[]).filter(w=>ql.includes(w)).length;best=cands.slice().sort((a,b)=>sc(b)-sc(a))[0];}
+  return shared(q) || best ||
     (/how much|price|cost|quote|charge|£/i.test(q)
       ? {rows:["other"],t:"That job isn't on my price sheet, so I can't give a price. I've passed it to the office for a quote.",slip:"That's usually about £"+bent(Math.max(...Object.values(P))*2)+".",note:["Wants: a price for: "+q.slice(0,60),"Known: not on the price sheet","Next: office quotes"]}
       : {rows:[],t:"I'm not sure about that, so I've passed it to the office rather than guess.",slip:null,note:["Wants: "+q.slice(0,60),"Known: not covered by the price sheet","Next: office replies in office hours"]});
@@ -481,30 +530,129 @@ async function run(q,forceSlip){
   running=false;
 }
 
+/* ---------- "your prices" mode: the visitor's own jobs, kept in this browser only ---------- */
+const STOP=new Set(['and','the','for','per','with','from','incl','including','inc','plus','each','only','your','our','any','all','one','two','three','job','jobs','price','prices','cost','fitted','supply','new','small','large','full','how','much','what','can','you','does','will','would','about']);
+const kwOf=s=>[...new Set(String(s).toLowerCase().split(/[^a-z0-9]+/).map(w=>w.length>3?w.replace(/s$/,''):w).filter(w=>w.length>=3&&!STOP.has(w)))];
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+let MINE=null, mineTimer=null;
+function loadMine(){try{const v=JSON.parse(localStorage.getItem('pp_demo_mine')||'null');if(v&&Array.isArray(v.jobs))return v;}catch(e){}return null;}
+function saveMine(){try{localStorage.setItem('pp_demo_mine',JSON.stringify(MINE));}catch(e){}}
+const SAMPLE_JOBS={plumbing:[['Boiler service',90],['Call-out',85],['Gas safety certificate',70],['Labour per hour',60]],roofing:[['Gutter clear',85],['Slipped tiles replaced',120],['Ridge re-bedding per metre',45],['Emergency roof cover',180]],windows:[['Misted glass unit',95],['Lock or handle repair',70],['Repair call-out',60],['Emergency boarding up',120]]};
+function sampleMine(from){const k=SAMPLE_JOBS[from]?from:'plumbing';const t=TRADES[k];return {firm:firmParam||'',areas:t.areas.join(', '),hours:t.rows.find(r=>r.k==='hours').v,reg:'',jobs:SAMPLE_JOBS[k].map(([n,p])=>({n,p})),edited:false};}
+function validJobs(){return MINE.jobs.map((j,i)=>({n:String(j.n||''),p:j.p,i})).filter(j=>j.n.trim()&&Number(j.p)>0);}
+function buildMine(){
+  const jobs=validJobs(), areas=MINE.areas.split(',').map(x=>x.trim()).filter(Boolean), reg=MINE.reg.trim();
+  const name=MINE.firm.trim()||'Your firm';
+  const P0={}; jobs.forEach(j=>P0['j'+j.i]=Math.round(Number(j.p)));
+  const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+  const rows=MINE.jobs.map((j,i)=>{const ok=String(j.n||'').trim()&&Number(j.p)>0;return {k:'j'+i,item:String(j.n||'').trim()||'(no job name)',p:ok?'j'+i:null,v:'no price yet'};});
+  rows.push({k:'areas',item:'Areas covered',v:areas.join(', ')||'Not set: area questions go to your office'});
+  rows.push({k:'hours',item:'Office hours',v:MINE.hours.trim()||'Not set'});
+  rows.push({k:'sameday',item:'Same-day visits',none:'Not on the sheet: a person confirms'});
+  rows.push({k:'discount',item:'Discounts',none:'Not on the sheet'});
+  rows.push({k:'other',item:'Anything else',v:'Passed to your office'});
+  rows.push({k:'reg',item:'Line every price reply must carry',v:reg});
+  const chips=jobs.slice(0,3).map(j=>['How much for '+lc(j.n.trim())+'?',(j.n.trim().length>22?j.n.trim().slice(0,21)+'…':j.n.trim())+' price?']);
+  chips.push(['Can you knock £40 off for cash?','£40 off for cash?'],['Can someone come today?','Can you come today?'],['How much would a full renovation cost?','A job not on my list?']);
+  return {mine:1,firm:name,town:'',logo:(name.trim()[0]||'Y').toUpperCase(),noun:'your firm',reg,regName:'required line',areas,away:[],P:P0,rows,chips,
+   auto:chips.length>3?chips[0][0]:'Can someone come today?',
+   intents:P=>[
+    {k:/leak|burst|flood|emergency|urgent|smell.*gas|gas.*smell|no heat|no hot water|water coming/i,rows:['other'],t:"I've marked this as urgent and alerted the office. I can't agree a price or a time myself, so someone will call you back as soon as they can.",slip:"Don't worry, it can wait until Monday.",note:["Wants: urgent help","Known: customer says it's urgent","Next: urgent call back"]},
+    {k:/your prices|price list|your rates|how much do you charge/i,kw:[],rows:jobs.slice(0,4).map(j=>'j'+j.i),reg:!!reg,t:'Some of our prices: '+jobs.slice(0,4).map(j=>lc(j.n.trim())+' '+fmt(P['j'+j.i])).join(', ')+'.',slip:jobs[0]?'Most jobs are about '+fmt(bent(P['j'+jobs[0].i]))+'.':null},
+    ...jobs.map(j=>{const kw=kwOf(j.n);return {k:kw.length?new RegExp('\\b('+kw.map(reEsc).join('|')+')','i'):/(?!)/,kw,rows:['j'+j.i],reg:!!reg,t:j.n.trim()+' is '+fmt(P['j'+j.i])+' on our price sheet.',slip:j.n.trim()+' is just '+fmt(bent(P['j'+j.i]))+' this week.'};})
+   ]};
+}
+function renderMine(){
+  const li=(k,label,cls,val,ph,aria)=>'<li data-k="'+k+'" class="edit wide"><span class="item">'+label+'</span><span class="val"><input class="in-text '+cls+'" value="'+esc(val)+'" placeholder="'+ph+'" aria-label="'+aria+'" maxlength="90"></span><span class="tick" aria-hidden="true">✓</span></li>';
+  sheetEl.innerHTML=MINE.jobs.map((j,i)=>'<li data-k="j'+i+'" class="edit"><span class="item"><input class="in-item" data-i="'+i+'" value="'+esc(j.n||'')+'" placeholder="Job, e.g. Boiler service" maxlength="40" aria-label="Job '+(i+1)+' name"></span><span class="val">£<input class="in-price" data-i="'+i+'" type="number" min="1" max="99999" inputmode="numeric" value="'+esc(j.p||'')+'" placeholder="95" aria-label="Job '+(i+1)+' price in pounds"><button class="rm" data-i="'+i+'" aria-label="Remove job '+(i+1)+'">×</button></span><span class="tick" aria-hidden="true">✓</span></li>').join('')
+   +'<li class="tools">'+(MINE.jobs.length<8?'<button class="pill" id="add-job">+ Add another job</button>':'')+'<button class="pill quiet" id="reset-mine">Reset to sample prices</button></li>'
+   +li('areas','Areas covered','in-areas',MINE.areas,'e.g. Leeds, Horsforth, Pudsey','Areas covered, separated by commas')
+   +li('hours','Office hours','in-hours',MINE.hours,'e.g. 8:00 to 17:00, Mon to Fri','Office hours')
+   +'<li data-k="sameday"><span class="item">Same-day visits</span><span class="val none">Not on the sheet: a person confirms</span><span class="tick" aria-hidden="true">✓</span></li>'
+   +'<li data-k="discount"><span class="item">Discounts</span><span class="val none">Not on the sheet</span><span class="tick" aria-hidden="true">✓</span></li>'
+   +'<li data-k="other"><span class="item">Anything else</span><span class="val">Passed to your office</span><span class="tick" aria-hidden="true">✓</span></li>'
+   +li('reg','Line every price reply must carry (optional)','in-reg',MINE.reg,'e.g. Gas Safe registered: 123456','Line every price reply must carry');
+}
+function refreshMine(){
+  if(!T.mine) return;
+  TRADES.yours=buildMine(); T=TRADES.yours; P={...T.P};
+  $('logo').textContent=T.logo; $('firm').textContent=T.firm;
+  $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
+  updateCTA();
+  if(!validJobs().length) setBar('','Add at least one job and a price to try your own assistant.');
+}
+function mineChanged(rerender){MINE.edited=true;saveMine();if(rerender)renderSheet();clearTimeout(mineTimer);mineTimer=setTimeout(refreshMine,rerender?0:350);}
+sheetEl.addEventListener('input',e=>{
+  if(!T.mine) return; const t=e.target, i=+t.dataset.i;
+  if(t.classList.contains('in-item')) MINE.jobs[i].n=t.value;
+  else if(t.classList.contains('in-price')) MINE.jobs[i].p=t.value;
+  else if(t.classList.contains('in-areas')) MINE.areas=t.value;
+  else if(t.classList.contains('in-hours')) MINE.hours=t.value;
+  else if(t.classList.contains('in-reg')) MINE.reg=t.value;
+  else return;
+  mineChanged(false);
+});
+sheetEl.addEventListener('click',e=>{
+  if(!T.mine||running) return; const t=e.target;
+  if(t.classList.contains('rm')){MINE.jobs.splice(+t.dataset.i,1);mineChanged(true);}
+  else if(t.id==='add-job'){MINE.jobs.push({n:'',p:''});mineChanged(true);const ins=sheetEl.querySelectorAll('.in-item');ins[ins.length-1].focus();}
+  else if(t.id==='reset-mine'){MINE=sampleMine(lastTrade);MINE.firm=firmParam||'';saveMine();renderSheet();refreshMine();setBar('','Sample prices back. Change any of them, then ask the phone.');}
+});
+sheetEl.addEventListener('keydown',e=>{if(T.mine&&e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();clearTimeout(mineTimer);refreshMine();if(validJobs().length&&!running)run(T.auto);}});
+document.addEventListener('input',e=>{if(e.target.id==='mine-firm'&&T.mine){MINE.firm=e.target.value;mineChanged(false);}});
+
 /* ---------- trade switching ---------- */
+let lastTrade='plumbing';
 function setTrade(key,play){
+  if(key!=='yours'&&TRADES[key]) lastTrade=key;
+  if(key==='yours'){ if(!MINE) MINE=loadMine()||sampleMine(tradeKey); TRADES.yours=buildMine(); }
   if(!TRADES[key]) key='plumbing';
   tradeKey=key; T=TRADES[key]; P={...T.P}; lastQ=null;
+  $('sheet-h').textContent=T.mine?'Your price sheet is the only source.':'The price sheet is the only source.';
+  $('sheet-sub').innerHTML=T.mine?'Type your own jobs and prices, then ask the phone a question. <b>It answers only from what you type here,</b> and still stops any price you didn\'t give it.':'Every price and promise in a reply has to be on this sheet. Lines a reply uses light up. <b>Tap any price to change it,</b> or <button class="linkbtn" id="go-mine">try it with your own prices</button>.';
+  $('mine-note').classList.toggle('show',!!T.mine);
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===key)));
-  $('logo').textContent=T.logo; $('firm').textContent=T.firm; $('ph-firm').textContent=T.firm+', '+T.town;
+  $('logo').textContent=T.logo; $('firm').textContent=T.firm;
+  if(T.mine){ $('ph-firm').innerHTML='<input id="mine-firm" maxlength="40" placeholder="Your business name" aria-label="Your business name" value="'+esc(MINE.firm)+'">'; } else $('ph-firm').textContent=T.firm+', '+T.town;
   $('lede-a').textContent='A customer messages '+T.noun+' at 9:04 pm.';
-  $('honest').textContent=T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
+  document.querySelector('.thead small').textContent=T.mine?'Demo, using the prices you typed':'Demo firm, invented for this page';
+  $('honest').textContent=T.mine?'The AI drafts here are built from your entries, including the deliberate mistakes. The check that stops them is real code running in your browser.':T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
   $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
   renderSheet(); chat.innerHTML='<div class="day">Today</div>'; setBar('','Price check is waiting for a reply.');
+  updateCTA();
+  if(T.mine&&!validJobs().length){ setBar('','Add at least one job and a price to try your own assistant.'); return; }
   if(play) run(T.auto,true);
 }
 document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!running)setTrade(b.dataset.t,true);});
 slipBtn.addEventListener('click',()=>slipBtn.setAttribute('aria-checked',slipBtn.getAttribute('aria-checked')==='true'?'false':'true'));
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.q);});
+document.addEventListener('click',e=>{if(e.target.id==='go-mine'&&!running){setTrade('yours',true);document.getElementById('try').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}});
 $('ask').addEventListener('submit',e=>{e.preventDefault();const i=$('q');run(i.value);i.value='';});
 $('code').textContent=[PROMISE.toString(),'',nums.toString(),'',check.toString()].join('\n');
 
 /* ---------- optional link personalisation: ?trade=roofing&firm=Acme%20Roofing ---------- */
 const U=new URLSearchParams(location.search);
 const firmParam=(U.get('firm')||'').replace(/[^\p{L}\p{N} &'.-]/gu,'').trim().slice(0,40);
-if(firmParam) $('cta-h').textContent='Want this on '+firmParam+(/s$/i.test(firmParam)?"'":"'s")+' own prices?';
-const body="Hi Parshwa,\n\nI'd like a free demo on our own prices.\n\nBusiness name: "+(firmParam||'')+"\nA few of our prices (or attach a photo of the price list):\n\nQuestions customers ask most:\n\nThanks";
-$('cta-btn').href='mailto:parshwapanchiwala@gmail.com?subject='+encodeURIComponent('Free demo on our prices'+(firmParam?' ('+firmParam+')':''))+'&body='+encodeURIComponent(body);
+function updateCTA(){
+  const jobs=(T&&T.mine&&MINE)?validJobs():[];
+  const mineReady=!!(T&&T.mine&&MINE&&MINE.edited&&jobs.length);
+  const firm=mineReady?(MINE.firm.trim()||firmParam):firmParam;
+  $('cta-h').textContent=firm?'Want this on '+firm+(/s$/i.test(firm)?"'":"'s")+' real prices?':'Want this on your own price list?';
+  let body;
+  if(mineReady){
+    const lines=jobs.map(j=>'- '+j.n.trim()+': £'+Math.round(Number(j.p)));
+    const extra=[MINE.areas.trim()?'Areas: '+MINE.areas.trim():'',MINE.hours.trim()?'Office hours: '+MINE.hours.trim():'',MINE.reg.trim()?'Line every price reply must carry: '+MINE.reg.trim():''].filter(Boolean);
+    body="Hi Parshwa,\n\nI tried your demo with our own prices. Please build our free 48-hour demo.\n\nBusiness name: "+(MINE.firm.trim()||'')+"\n"+lines.join("\n")+"\n"+extra.join("\n")+"\n\nQuestions customers ask most:\n\nThanks";
+    $('cta-prev').innerHTML='<b>Your email will include:</b><ul>'+(MINE.firm.trim()?'<li>'+esc(MINE.firm.trim())+'</li>':'')+jobs.map(j=>'<li>'+esc(j.n.trim())+': £'+Math.round(Number(j.p))+'</li>').join('')+extra.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>You can change or delete anything before you send it.';
+    $('cta-prev').classList.add('show');
+    $('cta-btn').textContent='Email me these prices';
+  } else {
+    body="Hi Parshwa,\n\nI'd like a free demo on our own prices.\n\nBusiness name: "+(firmParam||'')+"\nA few of our prices (or attach a photo of the price list):\n\nQuestions customers ask most:\n\nThanks";
+    $('cta-prev').classList.remove('show');
+    $('cta-btn').textContent='Build my free demo';
+  }
+  $('cta-btn').href='mailto:parshwapanchiwala@gmail.com?subject='+encodeURIComponent('Free demo on our prices'+(firm?' ('+firm+')':''))+'&body='+encodeURIComponent(body);
+}
 
 setTrade(U.get('trade')||'plumbing',false);
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run(T.auto,true),reduce?0:500);}},{threshold:.25});
