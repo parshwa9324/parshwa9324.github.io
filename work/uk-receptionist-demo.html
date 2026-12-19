@@ -41,6 +41,7 @@ h1{font-variation-settings:"wdth" 116;font-weight:780;font-size:clamp(44px,6.4vw
 .lede{font-size:18px;color:var(--muted);max-width:44ch}
 .lede strong{color:var(--graphite);font-weight:600}
 .lede .trades{display:block;margin-top:12px;font-size:15px;color:var(--ink)}
+@media(min-width:881px) and (max-height:860px){.hero{padding:18px 0 28px}h1{font-size:clamp(40px,5.2vw,72px)}}
 @media(max-width:880px){.hero{grid-template-columns:1fr;gap:20px;padding-top:20px}}
 
 /* stage */
@@ -506,7 +507,7 @@ const body="Hi Parshwa,\n\nI'd like a free demo on our own prices.\n\nBusiness n
 $('cta-btn').href='mailto:parshwapanchiwala@gmail.com?subject='+encodeURIComponent('Free demo on our prices'+(firmParam?' ('+firmParam+')':''))+'&body='+encodeURIComponent(body);
 
 setTrade(U.get('trade')||'plumbing',false);
-const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run(T.auto,true),reduce?0:500);}},{threshold:.4});
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run(T.auto,true),reduce?0:500);}},{threshold:.25});
 io.observe(document.querySelector('.phone'));
 </script>
 </body>
