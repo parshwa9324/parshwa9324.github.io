@@ -240,6 +240,19 @@ html{overflow-x:clip}
 .wire path.halo{stroke:#FBFBF9;stroke-width:5;opacity:.9}
 .wire circle{stroke:#fff;stroke-width:2}
 
+/* v5.2: wait-time bars */
+.wait{width:100%;max-width:400px;margin-top:12px;padding:14px 15px 12px;border-radius:16px;background:var(--sheet);border:1.5px solid var(--rule)}
+.w-h{font-size:14.5px;font-weight:650;color:var(--graphite);margin-bottom:8px}
+.w-row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;color:var(--muted);padding:3px 0}
+.w-row b{color:var(--graphite);font-weight:650;white-space:nowrap}
+.w-bar{display:block;height:10px;border-radius:999px;background:#EDF0F6;position:relative;overflow:hidden}
+.w-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.w-bar.office::after{background:linear-gradient(90deg,#F0A39C,var(--stamp))}
+.w-bar.ai::after{background:var(--pass);right:auto;width:6px}
+.wait.show .w-bar.office::after{transform:scaleX(1)}
+.wait.show .w-bar.ai::after{transform:scaleX(1);transition-duration:.25s}
+@media(prefers-reduced-motion:reduce){.w-bar::after{transition:none}}
+
 /* v4: your prices */
 .in-price::-webkit-outer-spin-button,.in-price::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .in-price{-moz-appearance:textfield;appearance:textfield}
@@ -311,6 +324,11 @@ html{overflow-x:clip}
       </div>
 
       <div class="checkbar" id="verdict" role="status"><span class="dot"></span><span>Price check is waiting for a reply.</span></div>
+      <div class="wait" id="wait" hidden>
+        <p class="w-h" id="w-h">How long this customer would wait</p>
+        <div class="w-row"><span>Your office</span><i class="w-bar office"></i><b id="w-office"></b></div>
+        <div class="w-row"><span>Assistant</span><i class="w-bar ai"></i><b>about 2 seconds</b></div>
+      </div>
       <div class="controls">
         <button class="switch" id="slip" role="switch" aria-checked="true">
           <span class="knob" aria-hidden="true"></span>
@@ -578,6 +596,15 @@ function drawWireStatic(){drawWire();wire.querySelectorAll('path,circle').forEac
 chat.addEventListener('scroll',()=>{if(wire.innerHTML)drawWireStatic();});
 window.addEventListener('resize',reWire);
 let wScroll=null; window.addEventListener('scroll',()=>{if(!chat.querySelector('.msg.out'))return;cancelAnimationFrame(wScroll);wScroll=requestAnimationFrame(drawWireStatic);},{passive:true});
+/* how long the customer would wait for the office, from the office hours on the sheet (scene time 21:04) */
+function updateWait(){
+  const el=$('wait'); const hr=T.rows.find(x=>x.k==='hours'); const m=hr&&String(hr.v).match(/(\d{1,2})[:.](\d{2})/);
+  if(!m){el.hidden=true;return;}
+  const open=(+m[1])*60+(+m[2]); const mins=(24*60-(21*60+4))+open; const h=Math.floor(mins/60), mm=mins%60;
+  $('w-office').textContent=h+' h '+mm+' min';
+  $('w-h').textContent='At 21:04, a customer would wait '+h+' h '+mm+' min for the office to open at '+m[1]+':'+m[2]+'.';
+  if(el.hidden){el.hidden=false;el.classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));}
+}
 function setBar(cls,html){verdict.className='checkbar'+(cls?' '+cls:'');verdict.innerHTML='<span class="dot"></span><span>'+html+'</span>';}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
 const markNums=t=>esc(t).replace(/£\d+(?:[.,]\d+)*/g,m=>'<span class="num">'+m+'</span>');
@@ -613,6 +640,7 @@ async function run(q,forceSlip){
   add('msg out',markNums(out)+(it.reg?'<span class="gas">'+esc(T.reg)+'</span>':''));
   const used=mark((it.rows||[]).concat(it.reg?['reg']:[]));
   requestAnimationFrame(()=>drawWire());
+  updateWait();
   if(it.note){await wait(500);add('office','<b>Note sent to the office at 21:04</b><ul>'+it.note.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');}
   if(it.handoff) add('handoff','The assistant has stopped. A person from the office will reply.');
   if(it.note) drawWireStatic();
@@ -713,6 +741,7 @@ function setTrade(key,play){
   if(PRESET){$('sheet-h').textContent='Your price sheet, as you sent it.';$('sheet-sub').innerHTML='This private demo answers only from these lines. <b>Change any price or add a job,</b> then ask the phone again.';$('mine-note').textContent='Changes you make here stay in this browser. Nothing is sent anywhere.';}
   $('honest').textContent=PRESET?'Built for '+MINE.firm+' from the details they sent. The AI drafts are generated from those details, including the deliberate mistakes; the check that stops them is real code running in your browser.':T.mine?'The AI drafts here are built from your entries, including the deliberate mistakes. The check that stops them is real code running in your browser.':T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
   $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
+  $('wait').hidden=true;
   renderSheet(); clearWire(); chat.innerHTML='<div class="day">Today</div>'; setBar('','Price check is waiting for a reply.');
   updateCTA();
   if(T.mine&&!validJobs().length){ setBar('','Add at least one job and a price to try your own assistant.'); return; }
