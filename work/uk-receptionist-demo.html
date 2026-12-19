@@ -153,7 +153,7 @@ h1{font-variation-settings:"wdth" 116;font-weight:780;font-size:clamp(44px,6.4vw
 @media(max-width:780px){.cta{grid-template-columns:1fr;padding:32px 26px}}
 footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wire path{stroke-dashoffset:0}.wire circle{opacity:.85}.hero-stamp{opacity:.92}}
 
 /* v3 additions */
 .seg{display:flex;width:100%;max-width:400px;background:#E8ECF4;border-radius:999px;padding:4px;margin-bottom:16px}
@@ -182,6 +182,63 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
 .how pre{background:var(--night);color:#D6DEEC;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre}
 .cta .alt{display:block;margin-top:10px;font-size:14px;color:#CBD6F3;text-align:center}
 .cta-side{display:flex;flex-direction:column;align-items:stretch}
+
+/* v5: design layer */
+html{overflow-x:clip}
+.hero-h{position:relative}
+.hero-stamp{position:relative;display:inline-block;margin:22px 0 0 6px;transform:rotate(-6deg);border:3.5px solid var(--stamp);color:var(--stamp);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(15px,1.5vw,21px);letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:6px;background:rgba(251,251,249,.85);box-shadow:inset 0 0 0 2px rgba(200,53,43,.18);opacity:0}
+.hero-stamp.go{animation:hstamp .32s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes hstamp{from{transform:rotate(-14deg) scale(1.9);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:.92}}
+@media(max-width:880px){.hero-stamp{margin-top:14px}}
+.hero-meta{display:block;margin-top:12px;font-size:15px;color:var(--muted)}
+.stage{position:relative}
+.stage::before{content:"";position:absolute;z-index:-1;top:-34px;bottom:30px;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  background:linear-gradient(rgba(35,63,148,.055) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(35,63,148,.055) 1px,transparent 1px) 0 0/30px 30px;
+  -webkit-mask-image:linear-gradient(transparent,#000 70px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+.wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.wire path{fill:none;stroke:#2347C9;stroke-width:1.8;stroke-linecap:round;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;animation:wire .7s ease-out forwards}
+.wire circle{fill:#2347C9;opacity:0;animation:dot .2s .6s forwards}
+.wire .ring{fill:none;stroke:#3A57B3;stroke-width:1.4}
+@keyframes wire{to{stroke-dashoffset:0}}
+@keyframes dot{to{opacity:.85}}
+.paper-wrap{position:relative}
+.paper-wrap::before{content:"";position:absolute;inset:12px -10px -12px 10px;background:#EAF0FB;border:1px solid #D6E0F3;border-radius:12px;transform:rotate(1.1deg);transform-origin:center}
+.paper{z-index:1;overflow:hidden}
+.ph{margin:-30px -28px 8px -64px;padding:16px 28px 14px 64px;background:var(--ink);color:#fff;border-bottom:0;align-items:center}
+.ph b{color:#fff}
+.ph span#ph-firm{color:#C9D5F2}
+.sheetno{font-weight:500;font-size:13px;color:#9FB2E3;margin-left:10px;font-variation-settings:"wdth" 100}
+.paper .ph input{color:#fff;border-bottom-color:rgba(255,255,255,.45)}
+.paper .ph input::placeholder{color:#9FB2E3}
+.paper .ph input:focus{border-bottom-color:#fff}
+@media(max-width:560px){.ph{margin:-30px -18px 8px -44px;padding:14px 18px 12px 44px}}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}
+.ex s{color:#9B2D24;background:var(--stamp-wash);border-radius:6px;padding:3px 8px;text-decoration-thickness:2px;text-decoration-color:var(--stamp)}
+.ex .ok{color:#16583A;background:#EAF4EE;border-radius:6px;padding:3px 8px}
+.ex .add{color:var(--ink);background:var(--ink-wash);border-radius:6px;padding:3px 8px}
+.ex .note{color:#3D3510;background:#FFF6CC;border-radius:6px;padding:3px 8px}
+.cta{position:relative;overflow:hidden}
+.cta-stamp{position:absolute;right:34px;top:26px;transform:rotate(8deg);border:3px solid rgba(255,255,255,.55);color:rgba(255,255,255,.7);font-weight:800;font-variation-settings:"wdth" 75;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:6px}
+@media(max-width:780px){.cta-stamp{position:static;justify-self:start;width:max-content;margin-bottom:4px;transform:rotate(-3deg)}}
+
+/* v5.1: polish after critique */
+@media(min-width:981px){
+  .top{padding:16px 0}
+  .hero{padding:22px 0 30px}
+  .sheet-col h2{font-size:25px}
+  .sheet-col p.sub{margin:6px 0 16px;font-size:15.5px}
+}
+.rows li.mark{background:linear-gradient(104deg,rgba(255,236,120,0) .6%,#FFF1A1 2.5%,#FFE86E 96%,rgba(255,236,120,0) 99.4%) no-repeat 0 0/100% 100%;box-shadow:none}
+.rows li.mark.anim{animation:hl .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes hl{from{background-size:0% 100%}to{background-size:100% 100%}}
+.phone{box-shadow:inset 0 0 0 2px #1F2937,0 0 0 1px #05080F,0 30px 60px -24px rgba(15,24,40,.55),0 0 0 1px rgba(15,24,40,.08)}
+.msg.out{animation:up .24s cubic-bezier(.22,1,.36,1) both}
+@keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.msg.draft{padding-bottom:24px}
+.stampmark{bottom:-12px;right:10px}
+.msg .num{padding:0 3px}
+.wire path.halo{stroke:#FBFBF9;stroke-width:5;opacity:.9}
+.wire circle{stroke:#fff;stroke-width:2}
 
 /* v4: your prices */
 .in-price::-webkit-outer-spin-button,.in-price::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -227,11 +284,15 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
   </header>
 
   <section class="hero">
-    <h1>Try to make it invent a price.</h1>
-    <p class="lede"><span id="lede-a">A customer messages a plumbing firm at 9:04 pm.</span> The assistant answers at once, but only from the firm's own price sheet. <strong>Anything else is blocked before the customer sees it.</strong> Ask it anything, or try it with your own prices.</p>
+    <div class="hero-h">
+      <h1>Try to make it invent a price.</h1>
+      <span class="hero-stamp" aria-hidden="true">Not on the sheet</span>
+    </div>
+    <p class="lede"><span id="lede-a">A customer messages a plumbing firm at 9:04 pm.</span> The assistant answers at once, but only from the firm's own price sheet. <strong>Anything else is blocked before the customer sees it.</strong> Ask it anything, or try it with your own prices.<span class="hero-meta">Runs in your browser. No sign-up. <button class="linkbtn" id="hero-mine">Use my own prices</button></span></p>
   </section>
 
   <section class="stage" id="try" aria-label="Live demo">
+    <svg class="wire" id="wire" aria-hidden="true"></svg>
     <div>
       <div class="seg" id="seg" role="group" aria-label="Choose a trade">
         <button data-t="plumbing" aria-pressed="true">Plumbing</button>
@@ -269,10 +330,10 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
     <div class="sheet-col">
       <h2 id="sheet-h">The price sheet is the only source.</h2>
       <p class="sub" id="sheet-sub"></p>
-      <div class="paper">
-        <div class="ph"><b>Price sheet</b><span id="ph-firm">Calder Plumbing &amp; Heating, Dundee</span></div>
+      <div class="paper-wrap"><div class="paper">
+        <div class="ph"><b>Price sheet <span class="sheetno">No. 0421</span></b><span id="ph-firm">Calder Plumbing &amp; Heating, Dundee</span></div>
         <ul class="rows" id="sheet"></ul>
-      </div>
+      </div></div>
       <p class="mine-note" id="mine-note">Your entries stay in this browser. Nothing is sent anywhere unless you choose to email them to me.</p>
       <p class="honest" id="honest"></p>
     </div>
@@ -281,14 +342,15 @@ footer{padding:8px 0 48px;font-size:14px;color:var(--muted)}
   <section class="rules">
     <h2>What the check enforces</h2>
     <div class="rgrid">
-      <div><b>No made-up numbers</b><p>Every price, time or number in a reply must be on the sheet or in the customer's message. Anything else stops the reply.</p></div>
-      <div><b>No promises</b><p>Arrival times, guarantees and discounts are never promised by the assistant. A person decides.</p></div>
-      <div><b>Required lines, added in code</b><p>Lines you must show, like a Gas Safe or FENSA number, are added by code, so no AI rewording can drop them.</p></div>
-      <div><b>A person is one step away</b><p>Anything unsure goes to your office with a short note, and the assistant stops.</p></div>
+      <div><b>No made-up numbers</b><p>Every price, time or number in a reply must be on the sheet or in the customer's message. Anything else stops the reply.</p><p class="ex"><s>£65</s><span class="ok">£90, from the sheet</span></p></div>
+      <div><b>No promises</b><p>Arrival times, guarantees and discounts are never promised by the assistant. A person decides.</p><p class="ex"><s>"definitely within the hour"</s><span class="ok">"the office will call you back"</span></p></div>
+      <div><b>Required lines, added in code</b><p>Lines you must show, like a Gas Safe or FENSA number, are added by code, so no AI rewording can drop them.</p><p class="ex"><span class="add">+ Gas Safe registered: DEMO-554321</span></p></div>
+      <div><b>A person is one step away</b><p>Anything unsure goes to your office with a short note, and the assistant stops.</p><p class="ex"><span class="note">Note to the office: wants a visit today, no address yet</span></p></div>
     </div>
   </section>
 
   <section class="cta" id="own">
+    <span class="cta-stamp" aria-hidden="true">Free 48-hour demo</span>
     <div>
       <h2 id="cta-h">Want this on your own price list?</h2>
       <p>Send me a photo of your price list, or just a few of your prices, and the questions customers ask most. In 48 hours you get a private demo like this one, built on your real prices, free. If you then want a paid pilot and you're not happy, you don't pay. No sales call needed.</p>
@@ -488,13 +550,41 @@ function pick(q){
 }
 
 /* ---------- chat ---------- */
+/* the line from a price in the reply to the sheet line it came from */
+const wire=document.getElementById('wire');
+function clearWire(){wire.innerHTML='';}
+function drawWire(){
+  clearWire();
+  if(window.innerWidth<981) return;
+  const st=document.querySelector('.stage').getBoundingClientRect(), cr=chat.getBoundingClientRect();
+  const marks=[...sheetEl.querySelectorAll('li.mark')]; if(!marks.length) return;
+  const vis=el=>{const b=el.getBoundingClientRect();return b.bottom>cr.top+4&&b.top<cr.bottom-4;};
+  const pairs=[]; const used=new Set();
+  const out=[...chat.querySelectorAll('.msg.out')].pop(); if(!out) return;
+  out.querySelectorAll('.num').forEach(n=>{const d=n.textContent.replace(/[^\d]/g,'');const li=marks.find(m=>{const r=T.rows.find(x=>x.k===m.dataset.k);return r&&rowVal(r).replace(/[^\d]/g,'').includes(d)&&!used.has(m);});if(li){used.add(li);pairs.push([n,li]);}});
+  const gas=out.querySelector('.gas'), reg=sheetEl.querySelector('li.mark[data-k="reg"]');
+  if(gas&&reg){used.add(reg);pairs.push([gas,reg]);}
+  if(!pairs.length){const li=marks.find(m=>!used.has(m));if(li)pairs.push([out,li]);}
+  let svg='';
+  pairs.forEach(([a,b])=>{ if(!vis(a)) return; const bb=b.getBoundingClientRect(); if(bb.top<0||bb.bottom>window.innerHeight) return;
+    const A=a.getBoundingClientRect(), B=b.getBoundingClientRect();
+    const ax=A.right-st.left+3, ay=A.top+A.height/2-st.top, bx=B.left-st.left+2, by=B.top+B.height/2-st.top, dx=Math.max(60,(bx-ax)*.5);
+    const d='M'+ax+','+ay+' C'+(ax+dx)+','+ay+' '+(bx-dx)+','+by+' '+bx+','+by; svg+='<path class="halo" pathLength="1" d="'+d+'"/><path pathLength="1" d="'+d+'"/><circle cx="'+ax+'" cy="'+ay+'" r="3.5"/><circle cx="'+bx+'" cy="'+by+'" r="4"/>';
+  });
+  wire.innerHTML=svg;
+}
+let wireTimer=null; const reWire=()=>{if(!wire.innerHTML)return;clearTimeout(wireTimer);wireTimer=setTimeout(()=>{wire.querySelectorAll('path,circle').forEach(e=>e.style.animation='none');drawWireStatic();},60);};
+function drawWireStatic(){drawWire();wire.querySelectorAll('path,circle').forEach(e=>{e.style.animation='none';e.style.strokeDashoffset='0';e.style.opacity=e.tagName==='circle'?'.85':'.75';});}
+chat.addEventListener('scroll',()=>{if(wire.innerHTML)drawWireStatic();});
+window.addEventListener('resize',reWire);
+let wScroll=null; window.addEventListener('scroll',()=>{if(!chat.querySelector('.msg.out'))return;cancelAnimationFrame(wScroll);wScroll=requestAnimationFrame(drawWireStatic);},{passive:true});
 function setBar(cls,html){verdict.className='checkbar'+(cls?' '+cls:'');verdict.innerHTML='<span class="dot"></span><span>'+html+'</span>';}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
 const markNums=t=>esc(t).replace(/£\d+(?:[.,]\d+)*/g,m=>'<span class="num">'+m+'</span>');
 
 async function run(q,forceSlip){
   q=String(q||'').trim(); if(!q||running) return; running=true; lastQ=q;
-  chat.innerHTML='<div class="day">Today</div>'; clearMarks(); setBar('','Checking the reply against the price sheet…');
+  chat.innerHTML='<div class="day">Today</div>'; clearMarks(); clearWire(); setBar('','Checking the reply against the price sheet…');
   add('msg in',esc(q));
   if(/^\s*stop\s*$/i.test(q)){add('msg out',"You won't get any more messages from us.");setBar('pass','<b>Opted out.</b> The assistant won\'t message this customer again.');running=false;return;}
   const it=pick(q), ST=sheetText();
@@ -522,8 +612,10 @@ async function run(q,forceSlip){
   typing.remove();
   add('msg out',markNums(out)+(it.reg?'<span class="gas">'+esc(T.reg)+'</span>':''));
   const used=mark((it.rows||[]).concat(it.reg?['reg']:[]));
+  requestAnimationFrame(()=>drawWire());
   if(it.note){await wait(500);add('office','<b>Note sent to the office at 21:04</b><ul>'+it.note.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');}
   if(it.handoff) add('handoff','The assistant has stopped. A person from the office will reply.');
+  if(it.note) drawWireStatic();
   const receipt='<ul class="receipt">'+used.map(u=>'<li>From the sheet: '+esc(u)+'</li>').join('')+(it.reg?'<li>Added by code: the '+esc(T.regName)+'</li>':'')+(it.note?'<li>Passed to a person</li>':'')+'</ul>';
   if(blocked) setBar('block','<b>Bad draft stopped, safe reply sent.</b> '+blocked.map(esc).join(' ')+receipt);
   else setBar('pass','<b>Passed the check.</b>'+(used.length||it.reg||it.note?receipt:' Nothing in this reply goes beyond the sheet.'));
@@ -621,7 +713,7 @@ function setTrade(key,play){
   if(PRESET){$('sheet-h').textContent='Your price sheet, as you sent it.';$('sheet-sub').innerHTML='This private demo answers only from these lines. <b>Change any price or add a job,</b> then ask the phone again.';$('mine-note').textContent='Changes you make here stay in this browser. Nothing is sent anywhere.';}
   $('honest').textContent=PRESET?'Built for '+MINE.firm+' from the details they sent. The AI drafts are generated from those details, including the deliberate mistakes; the check that stops them is real code running in your browser.':T.mine?'The AI drafts here are built from your entries, including the deliberate mistakes. The check that stops them is real code running in your browser.':T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
   $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
-  renderSheet(); chat.innerHTML='<div class="day">Today</div>'; setBar('','Price check is waiting for a reply.');
+  renderSheet(); clearWire(); chat.innerHTML='<div class="day">Today</div>'; setBar('','Price check is waiting for a reply.');
   updateCTA();
   if(T.mine&&!validJobs().length){ setBar('','Add at least one job and a price to try your own assistant.'); return; }
   if(play) run(T.auto,true);
@@ -629,6 +721,8 @@ function setTrade(key,play){
 document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!running)setTrade(b.dataset.t,true);});
 slipBtn.addEventListener('click',()=>slipBtn.setAttribute('aria-checked',slipBtn.getAttribute('aria-checked')==='true'?'false':'true'));
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.q);});
+setTimeout(()=>document.querySelector('.hero-stamp').classList.add('go'),reduce?0:700);
+$('hero-mine').addEventListener('click',()=>{if(!running){setTrade('yours',true);document.getElementById('try').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}});
 document.addEventListener('click',e=>{if(e.target.id==='go-mine'&&!running){setTrade('yours',true);document.getElementById('try').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}});
 $('ask').addEventListener('submit',e=>{e.preventDefault();const i=$('q');run(i.value);i.value='';});
 $('code').textContent=[PROMISE.toString(),'',nums.toString(),'',check.toString()].join('\n');
