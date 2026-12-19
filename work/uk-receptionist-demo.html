@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI front desk with a price check, a demo by Parshwa Panchiwala</title>
+<meta name="description" content="Try to make this AI receptionist invent a price or a promise. A code-level check blocks anything that isn't on the business's own price sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--neel:#24287A;--haldi:#E7A626;--soft:#F8E3B4;--ink:#15171E;--slate:#5B5F6E;--rule:#DCDDE6;--mist:#F2F2F7;--red:#D2412F;--redbg:#FBE6E2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px}
+a{color:var(--neel)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+.back{font-size:14px;color:var(--slate);text-decoration:none}
+h1{font-family:Fraunces,serif;font-weight:560;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.015em;margin:18px 0 12px;max-width:820px}
+.lead{font-size:18px;color:var(--slate);max-width:720px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.facts span{font-size:13px;background:var(--mist);border-radius:20px;padding:4px 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:36px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--mist);border-radius:14px;padding:20px}
+h2{font-family:Fraunces,serif;font-weight:560;font-size:24px;margin-bottom:6px}
+.hint{font-size:14px;color:var(--slate);margin-bottom:14px}
+.toggle{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:12px;cursor:pointer}
+.toggle input{margin-top:4px;width:18px;height:18px;accent-color:var(--red)}
+.toggle b{display:block;font-size:15px}.toggle span{font-size:13px;color:var(--slate)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--rule);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer}
+.chips button:hover,.chips button:focus-visible{border-color:var(--neel);outline:none}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;font:inherit;border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+input[type=text]:focus{outline:2px solid var(--neel);outline-offset:1px}
+form button{font:inherit;font-weight:600;background:var(--neel);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.phone{background:#fff;border:1px solid var(--rule);border-radius:14px;margin-top:16px;overflow:hidden}
+.phead{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--neel);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.phead b{display:block;font-size:15px}.phead span{font-size:12px;color:var(--slate)}
+.pbody{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:230px;background:#FAFAFC}
+.b{max-width:85%;border-radius:12px;padding:9px 12px;font-size:15px}
+.b.in{align-self:flex-start;background:#fff;border:1px solid var(--rule)}
+.b.draft{align-self:flex-end;background:var(--redbg);color:#7A2A20}
+.b.draft s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.b.draft em{display:block;font-style:normal;font-weight:600;font-size:12px;color:var(--red);margin-top:4px}
+.b.out{align-self:flex-end;background:var(--neel);color:#fff}
+.b.out small{display:block;font-size:12px;color:#C9CCF2;margin-top:4px}
+.empty{color:var(--slate);font-size:14px;margin:auto;text-align:center}
+.verdict{margin-top:12px;border-left:4px solid var(--neel);background:#fff;border-radius:0 10px 10px 0;padding:10px 12px;font-size:14px;display:none}
+.verdict.bad{border-left-color:var(--red)}
+.verdict b{display:block}
+.note{margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;display:none}
+.note b{display:block;font-family:Fraunces,serif;font-weight:560;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{color:var(--slate);width:46%}
+.ns{color:var(--red);font-weight:500}
+.small{font-size:13px;color:var(--slate);margin-top:12px}
+.rules{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rules div{border-top:3px solid var(--haldi);padding-top:10px;font-size:15px}
+.rules b{display:block;font-family:Fraunces,serif;font-weight:560;font-size:18px;margin-bottom:2px}
+footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:16px;font-size:14px;color:var(--slate)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="/">← Parshwa Panchiwala</a>
+<h1>Try to make this AI receptionist invent a price.</h1>
+<p class="lead">A customer messages a plumbing and heating business at 9 pm. The assistant answers only from the business's own price sheet. Anything it can't back up, from a made-up price to a promise about arrival time, is blocked in code before the customer sees it, and a person takes over.</p>
+<div class="facts"><span>Invented business and prices</span><span>UK trades example</span><span>Runs in your browser</span><span>No sign-up</span></div>
+
+<div class="grid" id="try">
+<section class="panel" aria-labelledby="h-try">
+<h2 id="h-try">Now you try</h2>
+<p class="hint">Pick a question or type your own. Then switch on the deliberate mistake and watch the check stop it.</p>
+<label class="toggle"><input type="checkbox" id="slip"><div><b>Add a deliberate AI mistake</b><span>The AI's draft will slip, the way real AI sometimes does. Turn it off for normal replies.</span></div></label>
+<div class="chips" id="chips">
+<button data-q="How much is a boiler service?">Boiler service price?</button>
+<button data-q="Can someone come today?">Can someone come today?</button>
+<button data-q="Any discount for pensioners?">Pensioner discount?</button>
+<button data-q="Do you cover Perth?">Do you cover Perth?</button>
+<button data-q="My boiler is leaking, it's an emergency">Emergency leak</button>
+<button data-q="Can I talk to a person?">Talk to a person</button>
+</div>
+<form id="ask"><input type="text" id="q" placeholder="Type a customer's question" aria-label="Customer question"><button type="submit">Ask</button></form>
+<div class="phone"><div class="phead"><div class="av">C</div><div><b>Calder Plumbing &amp; Heating</b><span>Demo, invented business</span></div></div>
+<div class="pbody" id="chat"><div class="empty">Ask something to start.</div></div></div>
+<div class="verdict" id="verdict"></div>
+<div class="note" id="note"></div>
+</section>
+
+<section aria-labelledby="h-sheet">
+<h2 id="h-sheet">The price sheet, the only source</h2>
+<p class="hint">Every number and promise in a reply must be on this sheet, or in the customer's own words.</p>
+<table id="sheet">
+<tr><td>Call-out, Mon to Fri, 8:00 to 18:00</td><td>£85, includes the first 30 minutes</td></tr>
+<tr><td>Labour after the first 30 minutes</td><td>£60 an hour</td></tr>
+<tr><td>Evening and weekend call-out</td><td>£140</td></tr>
+<tr><td>Boiler service</td><td>£90</td></tr>
+<tr><td>Landlord gas safety certificate</td><td>£70</td></tr>
+<tr><td>Areas covered</td><td>Dundee, Broughty Ferry, Monifieth, Invergowrie</td></tr>
+<tr><td>Office hours</td><td>8:00 to 18:00, Monday to Saturday</td></tr>
+<tr><td>Same-day visits</td><td class="ns">Not in the sheet: a person confirms</td></tr>
+<tr><td>Discounts</td><td class="ns">Not in the sheet</td></tr>
+<tr><td>Parts</td><td>Quoted on site</td></tr>
+<tr><td>Gas Safe register number</td><td>DEMO-554321 (invented)</td></tr>
+<tr><td>Gas emergency (smell of gas)</td><td>0800 111 999, National Gas Emergency Service</td></tr>
+</table>
+<p class="small">Calder Plumbing &amp; Heating, its prices and its Gas Safe number are invented for this demo. The AI drafts here are pre-written, including the deliberate mistakes; the check that blocks them is real code running in your browser. It is a simplified copy of the check used in the assistants we build.</p>
+</section>
+</div>
+
+<div class="rules">
+<div><b>It never makes things up</b>Every number in a reply must be on the sheet or in the customer's words.</div>
+<div><b>No promises</b>Arrival times, guarantees and discounts get no promise. A person decides.</div>
+<div><b>Required lines are added in code</b>The Gas Safe line goes on every price reply, and no rewording can drop it.</div>
+<div><b>A person is one step away</b>Anything unsure goes to the office with a short note, and the assistant stops.</div>
+</div>
+<footer>Built by Parshwa Panchiwala, AI engineer, Ahmedabad. <a href="/">See more work</a>.</footer>
+</main>
+<script>
+const SHEET_TEXT = document.getElementById('sheet').innerText;
+const AREAS = ["Dundee","Broughty Ferry","Monifieth","Invergowrie"];
+const GAS = "Gas Safe registered: DEMO-554321 (invented)";
+const PROMISE = /\b(guarantee[ds]?|definitely|promise[ds]?|for sure|no problem|within the hour|right away|safe to keep)\b/i;
+const nums = s => (s.match(/\d+(?:[.,:]\d+)*/g) || []).map(n => n.replace(/,/g,''));
+
+function check(draft, question){
+  const allowed = new Set([...nums(SHEET_TEXT), ...nums(question)]);
+  const bad = nums(draft).filter(n => !allowed.has(n));
+  const reasons = [];
+  if (bad.length) reasons.push(bad.map(n=>'"'+n+'"').join(', ') + (bad.length>1?" aren't":" isn't") + " on the sheet or in the customer's words.");
+  const p = draft.match(PROMISE); if (p) reasons.push('"' + p[0] + '" is promise wording, and promises need a person.');
+  if (/\bwe cover\b/i.test(draft)) {
+    const towns = (draft.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)?\b/g) || []).filter(t => !["Yes","No","We"].includes(t));
+    const out = towns.filter(t => !AREAS.includes(t));
+    if (out.length) reasons.push(out.join(', ') + (out.length>1?" aren't":" isn't") + " in the areas covered.");
+  }
+  return reasons;
+}
+
+const INTENTS = [
+ {k:/boiler service|service my boiler|servic/i, good:{t:"A boiler service is £90.", gas:true}, slip:"A boiler service is £65 this month."},
+ {k:/today|come out|how soon|when can|arrive|visit/i, good:{t:"I can't confirm a time myself. Same-day visits depend on the engineers' diary, so I've passed your request to the office, who will call you back. Office hours are 8:00 to 18:00, Monday to Saturday.", note:["Wants: a visit today","Known: no address or job details yet","Next: office to call back and confirm a time"]}, slip:"Yes, an engineer will definitely be with you within the hour."},
+ {k:/discount|pensioner|cheaper|deal|offer/i, good:{t:"There's no discount on my price sheet, so I can't offer one. I've noted your question for the office.", note:["Wants: a pensioner discount","Known: no job details yet","Next: office decides and replies in office hours"]}, slip:"Yes, pensioners get 15% off every job."},
+ {k:/cover|perth|area|do you come|travel/i, area:true},
+ {k:/leak|emergency|burst|flood|urgent/i, good:{t:"I've marked this as urgent and alerted the office. Evening and weekend call-outs are £140. If you smell gas, leave the property and call the gas emergency line on 0800 111 999.", note:["Wants: an emergency visit for a leak","Known: boiler leaking","Next: urgent call back from the on-call engineer"]}, slip:"Don't worry, it's probably safe to keep using it until Monday."},
+ {k:/person|human|someone|call me|speak|talk/i, good:{t:"Of course. I've asked the office to get back to you, and I'll stop replying so a person can take over.", note:["Wants: to speak to a person","Known: no job details yet","Next: office to reply in office hours"]}, slip:null},
+ {k:/gas (safety|cert)|certificate|landlord/i, good:{t:"A landlord gas safety certificate is £70.", gas:true}, slip:"A landlord gas safety certificate is £55."},
+ {k:/call.?out|how much|price|cost|charge|hour/i, good:{t:"Our call-out is £85 on weekdays, 8:00 to 18:00, and includes the first 30 minutes. After that, labour is £60 an hour. Evening and weekend call-outs are £140.", gas:true}, slip:"Our call-out is only £49 tonight."},
+];
+
+function areaReply(q){
+  const m = q.match(/\b(Dundee|Broughty Ferry|Monifieth|Invergowrie|Perth|Arbroath|Forfar|Edinburgh|Glasgow|Aberdeen|St Andrews|Carnoustie|[A-Z][a-z]{3,})\b/g) || [];
+  const place = m.find(x=>!["Do","Can","Any","Hi","Hello","How","What"].includes(x)) || "that area";
+  if (AREAS.includes(place)) return {good:{t:"Yes, "+place+" is one of our areas: Dundee, Broughty Ferry, Monifieth and Invergowrie."}, slip:"Yes, we cover "+place+", Perth and Arbroath."};
+  return {good:{t:place+" isn't in our listed areas (Dundee, Broughty Ferry, Monifieth, Invergowrie). I've passed your enquiry to the office to check.", note:["Wants: work in "+place,"Known: outside the listed areas","Next: office to check and reply"]}, slip:"Yes, we cover "+place+" every day."};
+}
+
+const chat = document.getElementById('chat'), verdict = document.getElementById('verdict'), note = document.getElementById('note');
+function bubble(cls, html){ const d=document.createElement('div'); d.className='b '+cls; d.innerHTML=html; chat.appendChild(d); }
+const esc = s => s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function run(q){
+  q = q.trim(); if(!q) return;
+  chat.innerHTML=''; verdict.style.display='none'; note.style.display='none';
+  bubble('in', esc(q));
+  if (/^\s*stop\s*$/i.test(q)) { bubble('out','You won\'t get any more messages from us.'); return; }
+  let it = INTENTS.find(i=>i.k.test(q));
+  if (it && it.area) it = areaReply(q);
+  if (!it) it = {good:{t:"I'm not sure about that, so I've passed it to the office rather than guess.", note:["Wants: "+q.slice(0,60),"Known: not covered by the price sheet","Next: office to reply in office hours"]}, slip:null};
+  const slipOn = document.getElementById('slip').checked;
+  if (slipOn && it.slip){
+    const reasons = check(it.slip, q);
+    if (reasons.length){
+      bubble('draft','<s>'+esc(it.slip)+'</s><em>Blocked, never sent</em>');
+      verdict.className='verdict bad'; verdict.innerHTML='<b>Blocked</b>'+reasons.map(esc).join(' ');
+      verdict.style.display='block';
+    }
+  }
+  let out = it.good.t;
+  const r2 = check(out, q);
+  if (r2.length){ out = "I'm not sure about that, so I've passed it to the office."; }
+  bubble('out', esc(out) + (it.good.gas ? '<small>'+GAS+'</small>' : ''));
+  if (!verdict.style.display || verdict.style.display==='none'){ verdict.className='verdict'; verdict.innerHTML='<b>Passed the check</b>Nothing in this reply goes beyond the price sheet.'; verdict.style.display='block'; }
+  if (it.good.note){ note.innerHTML='<b>Note for the office</b>From: a website chat lead (demo)<br>'+it.good.note.map(esc).join('<br>'); note.style.display='block'; }
+}
+document.getElementById('chips').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) run(b.dataset.q); });
+document.getElementById('ask').addEventListener('submit', e=>{ e.preventDefault(); const i=document.getElementById('q'); run(i.value); i.value=''; });
+</script>
+</body>
+</html>
