@@ -134,7 +134,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
 .cmp td.f{color:var(--ink2);font-size:13px;width:128px;padding-left:12px}
 .cmp td.st{width:84px;white-space:nowrap}
 .cmp td.na{color:#C3C9D2;font-size:13px;padding-left:12px}
-.cell{display:block;width:100%;min-width:80px;border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.cell{display:block;width:100%;min-width:72px;border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
 .cell:hover{border-color:var(--line)}
 .cell:focus{border-color:var(--brand);background:#fff;outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
 .cell.id{font-family:var(--mono);font-size:12.5px;min-width:118px}
@@ -298,6 +298,10 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
  .step:first-child:before{left:7px}
  .dot{top:2px}
  .papers{grid-template-columns:1fr}
+ .steps.collapsed .step:not(.now):not(.held):not(.ready){display:none}
+ .steps.collapsed .step{padding-bottom:0}
+ .steps.collapsed .step:before{display:none}
+ .stepmore{display:inline-flex}
  .mtabs{display:flex;position:sticky;top:51px;z-index:20;background:var(--canvas);padding:8px 0;gap:6px;overflow-x:auto}
  .mtabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:500;min-height:36px}
  .mtabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -326,6 +330,24 @@ body.clean .credit{display:none}
  .fine{padding:0}
 }
 .printhead{display:none}
+.stepmore{display:none;margin-top:10px}
+.btn.demo{border-style:dashed;color:var(--ink2);background:#FAFBFC}
+.issue .why{display:none}
+.issue.sel .why{display:block}
+.ctl{display:grid;gap:10px;margin-bottom:12px;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);background:#FAFBFC}
+.ctl label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2)}
+.ctl select{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;font-size:13px;max-width:210px}
+.ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand)}
+.state{font-size:12.5px;font-weight:600;border-radius:6px;padding:6px 10px;margin-bottom:10px}
+.state.prov{background:var(--amb-soft);color:var(--amb)}
+.state.block{background:var(--red-soft);color:var(--red)}
+.state.calc{background:var(--grn-soft);color:var(--grn)}
+.pack{margin-top:12px;border:1px solid var(--grn-line);background:var(--grn-soft);border-radius:var(--r-sm);padding:12px 14px}
+.pack b{font-size:15px}
+.pack p{margin:4px 0 10px;font-size:13.5px;color:var(--ink2)}
+.pack pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:220px;overflow:auto;margin:0 0 10px}
+select.cell{appearance:auto;padding:5px 4px}
+@media (min-width:1241px){#side{position:sticky;top:66px;max-height:calc(100vh - 80px);overflow:auto}}
 </style>
 </head>
 <body>
@@ -337,7 +359,7 @@ body.clean .credit{display:none}
   <div class="bar-act">
    <button class="btn hide-s" id="brandbtn" type="button" aria-expanded="false" aria-controls="pop">Show as your company</button>
    <button class="btn hide-s" id="printbtn" type="button">Pre-arrival report</button>
-   <a class="btn primary" href="#pilot">Try it on real shipments</a>
+   <a class="btn primary credit" href="#pilot">Try it on real shipments</a>
   </div>
  </div>
  <div class="card pop" id="pop" hidden role="dialog" aria-labelledby="pop-h">
@@ -374,11 +396,12 @@ body.clean .credit{display:none}
    <div class="head-row"><h2 id="sh-title"></h2><span class="route" id="sh-route"></span></div>
    <div class="meta" id="sh-meta"></div>
    <div class="keys" id="keys"></div>
-   <ol class="steps" id="steps" aria-label="Hand-offs"></ol>
+   <ol class="steps collapsed" id="steps" aria-label="Hand-offs"></ol>
+   <button class="btn small stepmore" id="stepmore" type="button" aria-controls="steps" aria-expanded="false">Show all hand-offs</button>
   </section>
 
   <div class="mtabs" id="mtabs" role="group" aria-label="View">
-   <button type="button" data-m="issues" aria-pressed="true">What to fix</button>
+   <button type="button" data-m="issues" aria-pressed="true">Results</button>
    <button type="button" data-m="docs" aria-pressed="false">Documents</button>
   </div>
 
@@ -410,6 +433,7 @@ body.clean .credit{display:none}
     </div>
 
     <div class="pane" role="tabpanel" id="p-duty" aria-labelledby="t-duty" hidden>
+     <div id="dctl"></div>
      <table class="duty" id="duty"></table>
      <div id="stake"></div>
      <p class="src" id="dsrc"></p>
@@ -421,6 +445,7 @@ body.clean .credit{display:none}
     </div>
 
     <div class="pane" role="tabpanel" id="p-log" aria-labelledby="t-log" hidden data-print="no">
+     <p class="rule" style="margin:0 0 8px">Sample activity. In a live setup, documents arrive from the forwarder's inbox or an upload, and every change is recorded here.</p>
      <ul class="log" id="log"></ul>
     </div>
    </section>
@@ -428,7 +453,7 @@ body.clean .credit{display:none}
  </main>
 </div>
 
-<section class="pilot" id="pilot" aria-labelledby="pilot-h">
+<section class="pilot credit" id="pilot" aria-labelledby="pilot-h">
  <div class="card pilot-in">
   <div>
    <h3 id="pilot-h">See it on a forwarder's real paperwork</h3>
@@ -445,8 +470,8 @@ body.clean .credit{display:none}
 </section>
 
 <footer class="fine">
- <p>All companies, people, shipments, freight costs and document numbers on this page are invented. Commodity codes, duty rates and the UK–India and EU–UK preference rates were taken from HMRC's UK Trade Tariff on 21 Dec 2026 and are re-checked live when the page can reach it. Exchange rates are HMRC's monthly rates for December 2026. Estimates on this page are for planning only and are not customs advice.</p>
- <p class="credit">Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></p>
+ <p>All companies, people, shipments, freight costs and document numbers on this page are invented, and the activity is simulated. Commodity codes, duty rates and the UK–India and EU–UK preference rates come from HMRC's UK Trade Tariff (snapshot 21 Dec 2026, re-checked live when the page can reach it). Exchange rates are HMRC's monthly rates. A preferential rate applies only if the goods meet the agreement's origin rules and the evidence is valid; the broker decides. Estimates on this page are for planning only and are not customs advice.</p>
+ <p>Version 3.1 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
 </footer>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -455,74 +480,87 @@ body.clean .credit{display:none}
 "use strict";
 (function(){
 /* ======================= reference data ======================= */
-// HMRC UK Trade Tariff snapshot, 21 Dec 2026 (api/v2/commodities). tc = third-country duty %, pref = preferential rate % by origin
+// HMRC UK Trade Tariff snapshot, 21 Dec 2026 (api/v2/commodities). tc = third-country duty %, pref = preferential rate % by origin group
 const TARIFF={
  "6302310000":{d:"Other bed linen, of cotton",tc:12,pref:{IN:0,EU:0}},
  "7323930090":{d:"Household articles of stainless steel, other",tc:0,pref:{IN:0,EU:0}},
  "8413910090":{d:"Parts of pumps for liquids, other",tc:0,pref:{IN:0,EU:0}},
  "8484200090":{d:"Mechanical seals, other",tc:0,pref:{IN:0,EU:0}}
 };
-const RATES={USD:1.3158,EUR:1.2003,GBP:1}; // HMRC monthly rates, December 2026: currency units per £1
-const RATE_MONTH="December 2026";
-const ORIGIN_KEY={India:"IN",Netherlands:"EU",Germany:"EU",France:"EU",Belgium:"EU",Spain:"EU",Italy:"EU"};
-const DEAL={IN:"UK–India trade agreement (in force 15 Jul 2026)",EU:"EU–UK Trade and Cooperation Agreement"};
+const RATES={USD:1.3158,EUR:1.2003,GBP:1}; // HMRC monthly rates, December 2026: units per £1
+const ORIGIN_KEY={India:"IN",Netherlands:"EU",Germany:"EU",France:"EU",Belgium:"EU",Spain:"EU",Italy:"EU",Poland:"EU",Ireland:"EU"};
+const DEAL={IN:"UK–India trade agreement",EU:"EU–UK Trade and Cooperation Agreement"};
+const DEAL_SHORT={IN:"UK–India",EU:"EU–UK"};
+const PROOF={"":"No evidence yet",decl:"Origin declaration from the exporter",cert:"Certificate of origin",know:"Importer's knowledge"};
 const INCOTERMS=["EXW","FCA","CPT","CIP","DAP","DPU","DDP","FAS","FOB","CFR","CIF"];
 const LINK={
  eori:"https://www.gov.uk/eori",
  codes:"https://www.gov.uk/guidance/finding-commodity-codes-for-imports-or-exports",
  value:"https://www.gov.uk/guidance/delivery-costs-to-include-in-the-customs-value",
- origin:"https://www.gov.uk/guidance/get-proof-of-origin-for-your-goods",
+ vatvalue:"https://www.gov.uk/guidance/how-to-value-goods-for-import-vat",
  india:"https://www.business.gov.uk/export-from-uk/markets/india/trade-agreement/tariffs-and-customs-for-imports-from-and-exports-to-india/",
  eu:"https://www.gov.uk/guidance/claiming-preferential-rates-of-duty-between-the-uk-and-eu",
  pva:"https://www.gov.uk/guidance/check-when-you-can-account-for-import-vat-on-your-vat-return",
  tariff:"https://www.trade-tariff.service.gov.uk/commodities/"
 };
 const DAY0=new Date(Date.UTC(2026,11,21));
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 
 /* ======================= shipments (invented) ======================= */
 const BASE=[
  {id:"BD-2430",title:"Pump spare parts",from:"Rotterdam, Netherlands",to:"Grangemouth, UK",mode:"Short sea · groupage in a shared 20ft container",eta:"2026-12-29",blIssuer:"Your team",blName:"House bill of lading",blBy:"issued by your team",fcl:false,
   steps:[["Supplier","Documents received Fri 18 Dec 2026","done"],["Your team","Booked on feeder, sails Sun 27 Dec","now"],["Carrier","Rotterdam to Grangemouth, arrives Tue 29 Dec","wait"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Wed 30 Dec, Falkirk","wait"]],
-  inv:{no:"VH-2026-1184",seller:"Van Hoek Pompen B.V.",consignee:"Forth Pump Services Ltd",eori:"GB918273645520",origin:"",incoterm:"",currency:"EUR",total:"7,410.00",proof:"",
+  imp:{name:"Forth Pump Services Ltd",eori:"GB918273645520",pva:true},
+  inv:{no:"VH-2026-1184",seller:"Van Hoek Pompen B.V.",consignee:"Forth Pump Services Ltd",origin:"",incoterm:"",currency:"EUR",total:"7,410.00",proof:"",
    lines:[{d:"Impeller, bronze",code:"8413910090",qty:"60",price:"86.50"},{d:"Mechanical seal kit",code:"8484200090",qty:"120",price:"18.50"}]},
-  pl:{ref:"VH-2026-1148",packages:"16",gross:"1,180",net:"1,060",codes:["8413910090","8484200090"]},
+  pl:{ref:"VH-2026-1148",packages:"16",gross:"1,180",net:"1,060",codes:["8413910090","8484200090"],lnet:["",""]},
   bl:{no:"FRT-HBL-26-0415",consignee:"Forth Pump Services Ltd",container:"TGHU8802144",seal:"RT-551902",packages:"18",gross:"1,180",port:"Grangemouth"},
-  freight:{cur:"EUR",amount:"",ins:""},
-  reply:{who:"Supplier",fields:{"inv.origin":"Netherlands","inv.incoterm":"FCA Rotterdam","pl.ref":"VH-2026-1184"},note:"Van Hoek sent a corrected invoice and packing list: origin Netherlands, Incoterm FCA Rotterdam, packing list reference fixed. They confirmed 16 packages."},
-  reply2:{who:"Your team",fields:{"bl.packages":"16","freight.amount":"640","freight.ins":"20"},note:"You amended your house bill of lading to 16 packages and entered the freight and insurance cost from the booking (EUR 640 + EUR 20)."}},
+  cost:{fr:"640",frCur:"EUR",ins:"20",insCur:"EUR"},
+  replies:[
+   {who:"Supplier",fields:{"inv.origin":"Netherlands","inv.incoterm":"FCA Rotterdam","pl.ref":"VH-2026-1184","pl.lnet0":"680","pl.lnet1":"380"},note:"Van Hoek sent a corrected invoice and packing list: made in the Netherlands, FCA Rotterdam, the right invoice reference and net weight per item. They confirmed 16 packages."},
+   {who:"Your team",fields:{"bl.packages":"16"},note:"You checked the cargo receipt (16 packages) and amended your house bill of lading."}]},
  {id:"BD-2417",title:"Cotton bed linen",from:"Nhava Sheva, India",to:"Felixstowe, UK",mode:"Sea · full 20ft container",eta:"2027-01-06",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
   steps:[["Supplier","Documents received Tue 1 Dec 2026","done"],["Your team","Booked, sailed Fri 4 Dec","done"],["Carrier","At sea, arrives Felixstowe Wed 6 Jan 2027","now"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Mon 11 Jan, Dundee","wait"]],
-  inv:{no:"KT/EX/2026/1142",seller:"Kaveri Textiles Pvt Ltd",consignee:"Tay Linen Co. Ltd",eori:"",origin:"India",incoterm:"FOB Nhava Sheva",currency:"USD",total:"73,290.00",proof:"",
+  imp:{name:"Tay Linen Co. Ltd",eori:"",pva:true},
+  inv:{no:"KT/EX/2026/1142",seller:"Kaveri Textiles Pvt Ltd",consignee:"Tay Linen Co. Ltd",origin:"India",incoterm:"FOB Nhava Sheva",currency:"USD",total:"73,290.00",proof:"",
    lines:[{d:"Duvet covers, double, cotton",code:"63023100",qty:"4,800",price:"9.20"},{d:"Pillowcases, pair, cotton",code:"6302310090",qty:"9,600",price:"3.10"}]},
-  pl:{ref:"KT/EX/2026/1142",packages:"480",gross:"8,540",net:"7,980",codes:["6302310000","6302310000"]},
+  pl:{ref:"KT/EX/2026/1142",packages:"480",gross:"8,540",net:"7,980",codes:["6302310000","6302310000"],lnet:["5,040","2,940"]},
   bl:{no:"MAEU241893012",consignee:"Tay Linen Company Ltd",container:"MSKU7741905",seal:"ML-4471209",packages:"480",gross:"8,450",port:"Felixstowe"},
-  freight:{cur:"USD",amount:"",ins:""},
-  reply:{who:"Supplier",fields:{"inv.total":"73,920.00","inv.code0":"6302310000","inv.code1":"6302310000","inv.proof":"Origin declaration on invoice"},note:"Kaveri sent a corrected invoice and packing list (total USD 73,920.00, codes 6302310000) and added an origin declaration for the UK–India agreement. They confirmed 8,540 kg gross."},
-  reply2:{who:"Carrier",fields:{"bl.gross":"8,540","bl.consignee":"Tay Linen Co. Ltd"},note:"The carrier amended the bill of lading: 8,540 kg gross, consignee Tay Linen Co. Ltd."},
-  reply3:{who:"Your team",fields:{"inv.eori":"GB561209837004","freight.amount":"2,650","freight.ins":"222"},note:"Tay Linen sent their EORI number, and you entered the freight and insurance cost from your booking (USD 2,650 + USD 222)."}},
+  cost:{fr:"2,650",frCur:"USD",ins:"222",insCur:"USD"},
+  replies:[
+   {who:"Supplier",fields:{"inv.total":"73,920.00","inv.proof":"decl"},note:"Kaveri sent a corrected invoice (USD 73,920.00), an origin declaration for the UK–India agreement, and product details: woven, unprinted, 100% cotton."},
+   {who:"Customs broker",fields:{"inv.code0":"6302310000","inv.code1":"6302310000"},note:"The broker confirmed 6302310000 for both lines from the product details. The supplier's reissued invoice shows it."},
+   {who:"Your team",fields:{"bl.gross":"8,540"},note:"You checked the VGM declared at loading (8,540 kg). The carrier amended the bill of lading to match."},
+   {who:"Importer",fields:{"imp.eori":"GB561209837004"},note:"Tay Linen sent their EORI number and asked you to claim the UK–India rate if the broker agrees."}]},
  {id:"BD-2422",title:"Stainless kitchenware",from:"Mundra, India",to:"Southampton, UK",mode:"Sea · full 40ft container",eta:"2027-01-14",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
   steps:[["Supplier","Documents received Mon 7 Dec 2026","done"],["Your team","Booked, sailed Thu 10 Dec","done"],["Carrier","At sea, arrives Southampton Thu 14 Jan 2027","now"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Mon 18 Jan, Glasgow","wait"]],
-  inv:{no:"SS/26/0877",seller:"Shree Steelcraft LLP",consignee:"Clyde Kitchen Supplies Ltd",eori:"GB283746510294",origin:"India",incoterm:"CIF Southampton",currency:"USD",total:"25,000.00",proof:"",
+  imp:{name:"Clyde Kitchen Supplies Ltd",eori:"GB283746510294",pva:true},
+  inv:{no:"SS/26/0877",seller:"Shree Steelcraft LLP",consignee:"Clyde Kitchen Supplies Ltd",origin:"India",incoterm:"CIF Southampton",currency:"USD",total:"25,000.00",proof:"",
    lines:[{d:"Saucepan set, 5 piece, stainless steel",code:"7323930090",qty:"800",price:"21.75"},{d:"Mixing bowls, set of 3, stainless steel",code:"7323930090",qty:"1,600",price:"4.75"}]},
-  pl:{ref:"SS/26/0877",packages:"240",gross:"6,820",net:"6,310",codes:["7323930090","7323930090"]},
+  pl:{ref:"SS/26/0877",packages:"240",gross:"6,820",net:"6,310",codes:["7323930090","7323930090"],lnet:["4,410","1,900"]},
   bl:{no:"HLCU2412018401",consignee:"Clyde Kitchen Supplies Ltd",container:"HLXU5523011",seal:"HL-0098311",packages:"240",gross:"6,820",port:"Southampton"},
-  freight:{cur:"USD",amount:"0",ins:"0"}}
+  cost:{fr:"",frCur:"USD",ins:"",insCur:"USD"},replies:[]}
 ];
 
 /* ======================= state ======================= */
 let DATA=JSON.parse(JSON.stringify(BASE));
 let cur=0, view="cmp", tab="fix", msgKind="Supplier", selIssue=-1, lastRes=[];
-const LIVE={tariff:{},rates:null,ok:false,tried:false};
+const LIVE={tariff:{},rates:null,ok:false,at:"",pending:{}};
 const delayRate={"BD-2430":"","BD-2417":"60","BD-2422":"100"};
-const LOG=[];
+const LOG=[], CHAT={};
 const t0=Date.now();
 const $=s=>document.querySelector(s);
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n};
+// accepts 73,920.00 and 7.410,00
+function num(v){let t=String(v==null?"":v).trim().replace(/[^0-9.,\-]/g,"");if(!t)return null;
+ if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)||/^-?\d+,\d{1,2}$/.test(t))t=t.replace(/\./g,"").replace(",",".");else t=t.replace(/,/g,"");
+ const n=parseFloat(t);return isNaN(n)?null:n}
 const gbp=n=>"£"+Math.round(n).toLocaleString("en-GB");
-const money=(n,c)=>(c==="GBP"?"£":c==="USD"?"$":c==="EUR"?"€":c+" ")+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sym=c=>c==="GBP"?"£":c==="USD"?"$":c==="EUR"?"€":c+" ";
+const money=(n,c)=>sym(c)+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
 const kg=n=>n.toLocaleString("en-GB")+" kg";
 const digits=x=>String(x||"").replace(/\D/g,"");
+const alnum=x=>String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const normName=x=>String(x).toLowerCase().replace(/[.,&]/g," ").replace(/\b(ltd|limited|co|company|plc|llp)\b/g," ").replace(/\s+/g," ").trim();
 const ISO={};{let v=10;for(const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ"){if(v%11===0)v++;ISO[c]=v++}}
 function contOK(c){c=String(c).toUpperCase().replace(/\s/g,"");if(!/^[A-Z]{3}[UJZ]\d{7}$/.test(c))return false;let t=0;for(let k=0;k<10;k++){const ch=c[k];t+=(/[A-Z]/.test(ch)?ISO[ch]:+ch)*2**k}return t%11%10===+c[10]}
@@ -530,181 +568,214 @@ const daysTo=iso=>Math.round((new Date(iso+"T00:00:00Z")-DAY0)/864e5);
 const fmtDate=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 function clock(){const m=Math.floor((Date.now()-t0)/60000);const base=9*60+12+m;return String(Math.floor(base/60)%24).padStart(2,"0")+":"+String(base%60).padStart(2,"0")}
 function log(id,text,who){LOG.unshift({id,time:clock(),text,who:who||"You"});if(tab==="log")renderLog()}
-function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2600)}
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2800)}
+function brandName(){return ($("#bn").value||"").trim()}
 
-/* get/set a field by key */
-function getF(s,k){const [doc,f]=k.split(".");const m=f.match(/^(code|qty|price|d)(\d)$/);
- if(doc==="inv"&&m)return s.inv.lines[+m[2]][m[1]];
+function getF(s,k){const [doc,f]=k.split(".");const m=f.match(/^(code|qty|price|d|lnet)(\d)$/);
+ if(doc==="inv"&&m&&m[1]!=="lnet")return s.inv.lines[+m[2]][m[1]];
  if(doc==="pl"&&m&&m[1]==="code")return s.pl.codes[+m[2]];
+ if(doc==="pl"&&m&&m[1]==="lnet")return s.pl.lnet[+m[2]];
  return s[doc][f]}
-function setF(s,k,v){const [doc,f]=k.split(".");const m=f.match(/^(code|qty|price|d)(\d)$/);
- if(doc==="inv"&&m){s.inv.lines[+m[2]][m[1]]=v;return}
+function setF(s,k,v){const [doc,f]=k.split(".");const m=f.match(/^(code|qty|price|d|lnet)(\d)$/);
+ if(doc==="inv"&&m&&m[1]!=="lnet"){s.inv.lines[+m[2]][m[1]]=v;return}
  if(doc==="pl"&&m&&m[1]==="code"){s.pl.codes[+m[2]]=v;return}
+ if(doc==="pl"&&m&&m[1]==="lnet"){s.pl.lnet[+m[2]]=v;return}
  s[doc][f]=v}
 
-/* tariff lookup: live result if fetched, else snapshot */
 function tariffOf(code){const c=digits(code);if(c.length!==10)return null;
  if(c in LIVE.tariff)return LIVE.tariff[c];
  if(TARIFF[c])return Object.assign({found:true,src:"snapshot"},TARIFF[c]);
- return {found:false,src:"snapshot"}}
+ return {found:false,src:LIVE.ok?"live":"snapshot"}}
+function rateOf(c){return (LIVE.rates&&LIVE.rates[c])||RATES[c]||null}
 
-/* ======================= the checks ======================= */
-function money2gbp(amount,cur){const r=(LIVE.rates&&LIVE.rates[cur])||RATES[cur];return r?amount/r:null}
+/* UK code for each line: the invoice code if it is on the tariff, else the packing-list code, else the 8-digit code + "00" */
+function lineCodes(s){
+ return s.inv.lines.map((l,k)=>{
+  const a=digits(l.code), b=digits(s.pl.codes[k]);
+  const cands=[a,b,a.length===8?a+"00":""].filter(c=>c.length===10);
+  let cand=null; for(const c of cands){const t=tariffOf(c);if(t&&t.found){cand=c;break}}
+  const notes=[];
+  if(!a)notes.push("invoice shows no code");
+  else if(a.length!==10)notes.push(`invoice shows ${a} (${a.length}-digit export code)`);
+  else {const t=tariffOf(a);if(t&&!t.found)notes.push(`invoice code ${a} isn't on the UK tariff`)}
+  if(!b)notes.push("packing list shows no code");
+  else if(b.length!==10)notes.push(`packing list shows ${b} (${b.length} digits)`);
+  else {const t=tariffOf(b);if(t&&!t.found)notes.push(`packing-list code ${b} isn't on the UK tariff`)}
+  if(a.length===10&&b.length===10&&a!==b)notes.push("the two documents disagree");
+  const settled=!!cand&&a===cand&&b===cand;
+  return {k,a,b,cand,t:cand?tariffOf(cand):null,notes,settled}});
+}
+
+/* ======================= valuation and duty ======================= */
 function valuation(s){
- const i=s.inv; let lines=0,ok=true; i.lines.forEach(l=>{const q=num(l.qty),p=num(l.price);if(q===null||p===null)ok=false;else lines+=q*p});
+ const i=s.inv; let lines=0,linesOK=true; i.lines.forEach(l=>{const q=num(l.qty),p=num(l.price);if(q===null||p===null)linesOK=false;else lines+=q*p});
+ const tot=num(i.total); const agree=linesOK&&tot!==null&&Math.abs(lines-tot)<=0.01;
  const inc=(i.incoterm||"").trim().split(/\s+/)[0].toUpperCase();
- const needF=["EXW","FCA","FAS","FOB"].includes(inc), needI=needF||["CFR","CPT"].includes(inc);
- const fr=needF?(num(s.freight.amount)||0):0, ins=needI?(num(s.freight.ins)||0):0;
- const invVal=ok?lines:num(i.total);
- const curr=i.currency||"GBP";
- const cv=invVal===null?null:money2gbp(invVal+(curr===s.freight.cur?fr+ins:0),curr);
- return {lines,linesOK:ok,inc,needF,needI,fr,ins,cv,curr}}
+ const grp=["EXW","FCA","FAS","FOB"].includes(inc)?"F":["CFR","CPT"].includes(inc)?"C":["CIF","CIP"].includes(inc)?"CI":["DAP","DPU","DDP"].includes(inc)?"D":"";
+ const needF=grp==="F", needI=grp==="F"||grp==="C";
+ const frN=num(s.cost.fr), insN=num(s.cost.ins);
+ const rI=rateOf(i.currency||"GBP"), rF=rateOf(s.cost.frCur), rN=rateOf(s.cost.insCur);
+ const goods=linesOK&&rI?lines/rI:(tot!==null&&rI?tot/rI:null);
+ const frG=needF&&frN!==null&&rF?frN/rF:0, insG=needI&&insN!==null&&rN?insN/rN:0;
+ const missing=[];
+ if(!agree)missing.push(linesOK&&tot!==null?"the invoice total and its lines disagree":"invoice values are incomplete");
+ if(!grp)missing.push("the Incoterm is missing");
+ if(needF&&!(frN>0))missing.push("freight cost not supplied");
+ if(needI&&!(insN>0))missing.push("insurance cost not supplied");
+ const cv=goods===null?null:goods+frG+insG;
+ return {lines,linesOK,tot,agree,inc,grp,needF,needI,frG,insG,goods,cv,curr:i.currency||"GBP",missing}}
 
 function dutyPlan(s){
  const v=valuation(s); if(v.cv===null)return null;
- const okey=ORIGIN_KEY[(s.inv.origin||"").trim()];
- let tcDuty=0,prefDuty=0,known=true,share=[];
- const tot=v.lines||1;
- s.inv.lines.forEach((l,k)=>{let t=tariffOf(l.code);if(!t||!t.found){const t2=tariffOf(s.pl.codes[k]);if(t2&&t2.found)t=t2};const lv=(num(l.qty)||0)*(num(l.price)||0);const part=v.cv*(lv/tot);
-  if(!t||!t.found){known=false;return}
-  tcDuty+=part*t.tc/100; const pr=(okey&&t.pref&&okey in t.pref)?t.pref[okey]:t.tc; prefDuty+=part*pr/100; share.push({code:digits(l.code),tc:t.tc,pr})});
- const hasProof=!!(s.inv.proof||"").trim();
+ const okey=ORIGIN_KEY[(s.inv.origin||"").trim()]||null;
+ const lc=lineCodes(s);
+ let tcDuty=0,prefDuty=0,known=true; const tot=v.lines||1;
+ s.inv.lines.forEach((l,k)=>{const t=lc[k].t;const lv=(num(l.qty)||0)*(num(l.price)||0);const part=v.cv*(lv/tot);
+  if(!t){known=false;return}
+  tcDuty+=part*t.tc/100; const pr=(okey&&t.pref&&okey in t.pref&&t.pref[okey]!=null)?t.pref[okey]:t.tc; prefDuty+=part*pr/100});
+ const hasProof=!!s.inv.proof&&!!okey;
  const duty=hasProof?prefDuty:tcDuty;
- return {v,okey,tcDuty,prefDuty,duty,known,hasProof,stake:tcDuty-prefDuty,vat:0.2*(v.cv+duty)}}
+ const vat=0.2*(v.cv+duty);
+ const missing=v.missing.slice(); if(!known)missing.push("a line has no valid UK commodity code");
+ const state=!known?"block":missing.length?"prov":"calc";
+ return {v,okey,tcDuty,prefDuty,duty,vat,known,hasProof,stake:Math.max(0,tcDuty-prefDuty),state,missing,cash:duty+(s.imp.pva?0:vat)}}
 
+/* ======================= the checks ======================= */
 function run(s){
- const R=[],i=s.inv,p=s.pl,b=s.bl;
- const add=o=>R.push(o);
- const SUP="Supplier", BLI=s.blIssuer, YOU="Your team", BRK="Customs broker";
- // 1 invoice arithmetic
- const v=valuation(s), tot=num(i.total);
- if(!v.linesOK||tot===null) add({lv:"red",t:"Invoice total can't be checked",d:"A quantity, unit price or the invoice total is missing.",f:["inv.total"],o:SUP,n:"Send a complete invoice",w:"The declared value depends on it."});
- else if(Math.abs(v.lines-tot)>0.01) add({lv:"red",t:"Invoice total doesn't add up",d:`The lines add up to ${money(v.lines,i.currency)}, but the invoice says ${money(tot,i.currency)}.`,f:["inv.total"],o:SUP,n:"Send a corrected invoice",w:"The broker can't declare a value the documents disagree on.",k:"value"});
- else add({lv:"grn",t:"Invoice total adds up",d:money(tot,i.currency)});
- // 2 packages
+ const R=[],i=s.inv,p=s.pl,b=s.bl,add=o=>R.push(o);
+ const BLI=s.blIssuer, fcl=s.fcl;
+ const v=valuation(s);
+ // invoice arithmetic
+ if(!v.linesOK||v.tot===null) add({lv:"red",t:"Invoice total can't be checked",d:"A quantity, unit price or the invoice total is missing.",f:["inv.total"],o:"Supplier",n:"Send a complete invoice",ask:{Supplier:"Please send a complete invoice: a quantity, price or the total is missing."}});
+ else if(!v.agree) add({lv:"red",t:"Invoice total doesn't add up",d:`The lines add up to ${money(v.lines,i.currency)}, but the invoice says ${money(v.tot,i.currency)}.`,f:["inv.total"],o:"Supplier",n:"Send a corrected invoice",w:"The broker can't declare a value the documents disagree on, so duty below is provisional.",k:"value",ask:{Supplier:`Please send a corrected invoice: the lines add up to ${money(v.lines,i.currency)} but the total says ${money(v.tot,i.currency)}.`}});
+ else add({lv:"grn",t:"Invoice total adds up",d:money(v.tot,i.currency)});
+ // packages
  const pp=num(p.packages),bp=num(b.packages);
- if(pp===null||bp===null) add({lv:"red",t:"Package count missing",d:"The packing list or the bill of lading has no package count.",f:["pl.packages","bl.packages"],o:SUP,n:"Confirm the count",w:"Customs and the port both need it."});
- else if(pp!==bp) add({lv:"red",t:"Package count differs",d:`Packing list says ${pp}, ${s.blName.toLowerCase()} says ${bp}.`,f:["pl.packages","bl.packages"],o:`${SUP}, then ${BLI.toLowerCase()}`,n:`Supplier confirms the real count; ${BLI==="Your team"?"you amend your house bill":"carrier amends the bill"}`,w:"A count that doesn't match can trigger a physical check on arrival."});
+ if(pp===null||bp===null) add({lv:"red",t:"Package count missing",d:`The packing list or the ${s.blName.toLowerCase()} has no package count.`,f:["pl.packages","bl.packages"],o:"Supplier",n:"Confirm the count",ask:{Supplier:"Please confirm the number of packages shipped."}});
+ else if(pp!==bp){const ask={Supplier:`Please confirm how many packages were shipped: the packing list says ${pp}, the ${s.blName.toLowerCase()} says ${bp}.`};if(BLI==="Carrier")ask.Carrier=`Please confirm the package count on bill of lading ${b.no}: it shows ${bp}, the shipper's packing list shows ${pp}.`;
+  add({lv:"red",t:"Package count differs",d:`Packing list says ${pp}, ${s.blName.toLowerCase()} says ${bp}.`,f:["pl.packages","bl.packages"],o:"Your team",n:fcl?"Check the count with the supplier; the wrong document gets corrected":"Check the warehouse cargo receipt; correct whichever document is wrong",w:"A count that doesn't match can lead to a physical check on arrival.",ask})}
  else add({lv:"grn",t:"Package count matches",d:`${pp} on both documents`});
- // 3 gross weight
+ // gross weight
  const pg=num(p.gross),bg=num(b.gross);
- if(pg===null||bg===null) add({lv:"red",t:"Gross weight missing",d:"Gross weight is missing on one document.",f:["pl.gross","bl.gross"],o:SUP,n:"Confirm the weight",w:"Needed for the declaration and the haulier."});
- else if(Math.abs(pg-bg)/Math.max(pg,bg)>0.005) add({lv:"red",t:"Gross weight differs",d:`Packing list ${kg(pg)}, ${s.blName.toLowerCase()} ${kg(bg)}. Swapped digits are a common cause.`,f:["pl.gross","bl.gross"],o:`${SUP}, then ${BLI.toLowerCase()}`,n:`Supplier confirms the weight; ${BLI==="Your team"?"you amend your house bill":"carrier amends the bill"}`,w:"Weights that disagree lead to queries and can hold the goods."});
+ if(pg===null||bg===null) add({lv:"red",t:"Gross weight missing",d:"Gross weight is missing on one document.",f:["pl.gross","bl.gross"],o:"Supplier",n:"Confirm the weight",ask:{Supplier:"Please confirm the gross weight."}});
+ else if(Math.abs(pg-bg)/Math.max(pg,bg)>0.005){const ask={Supplier:`Please confirm the gross weight${fcl?" and send the VGM or weighbridge ticket":""}: the packing list says ${kg(pg)}, the ${s.blName.toLowerCase()} ${kg(bg)}.`};if(BLI==="Carrier")ask.Carrier=`Please confirm the VGM declared for container ${b.container}. Bill of lading ${b.no} shows ${kg(bg)}; the packing list shows ${kg(pg)}.`;
+  add({lv:"red",t:"Gross weight differs",d:`Packing list ${kg(pg)}, ${s.blName.toLowerCase()} ${kg(bg)}. Swapped digits are a common cause.`,f:["pl.gross","bl.gross"],o:"Your team",n:fcl?"Check the VGM declared at loading; whichever document disagrees with it gets corrected":"Check the warehouse receiving weight; correct whichever document is wrong",w:"Weights that disagree lead to queries and can hold the goods. Amending a bill of lading costs money, so check first.",ask})}
  else add({lv:"grn",t:"Gross weight matches",d:`${kg(pg)} on both documents`});
- // 4 net weight
+ // net weight total
  const pn=num(p.net);
- if(pn===null) add({lv:"red",t:"Net weight missing",d:"The packing list has no net weight.",f:["pl.net"],o:SUP,n:"Add the net weight",w:"The declaration needs net mass for each item."});
- else if(pg!==null&&pn>pg) add({lv:"red",t:"Net weight above gross",d:`Net ${kg(pn)} is more than gross ${kg(pg)}.`,f:["pl.net","pl.gross"],o:SUP,n:"Correct the packing list"});
- else add({lv:"grn",t:"Net weight is below gross",d:"Packing list weights are consistent"});
- // 5 consignee
+ if(pn===null) add({lv:"red",t:"Net weight missing",d:"The packing list has no net weight.",f:["pl.net"],o:"Supplier",n:"Add the net weight",ask:{Supplier:"Please add the net weight to the packing list."}});
+ else if(pg===null) add({lv:"amb",t:"Net weight can't be compared",d:"Gross weight is missing, so net can't be checked against it.",f:["pl.net","pl.gross"],o:"Supplier",n:"Confirm the gross weight"});
+ else if(pn>pg) add({lv:"red",t:"Net weight above gross",d:`Net ${kg(pn)} is more than gross ${kg(pg)}.`,f:["pl.net","pl.gross"],o:"Supplier",n:"Correct the packing list",ask:{Supplier:`Please correct the packing list: net weight ${kg(pn)} is more than gross ${kg(pg)}.`}});
+ else add({lv:"grn",t:"Net weight is below gross",d:`${kg(pn)} net, ${kg(pg)} gross`});
+ // net weight per item
+ const ln=p.lnet.map(num), lnMissing=ln.map((x,k)=>x===null?k:-1).filter(k=>k>=0);
+ if(lnMissing.length) add({lv:"red",t:"Net weight per item missing",d:`The packing list gives one total, but the declaration needs net mass for each item (${lnMissing.map(k=>"line "+(k+1)).join(", ")}).`,f:lnMissing.map(k=>"pl.lnet"+k),o:"Supplier",n:"Add net kg for each item",ask:{Supplier:"Please add the net weight for each item on the packing list. We need it per line, not only the total."}});
+ else if(pn!==null&&Math.abs(ln.reduce((a,c)=>a+c,0)-pn)/pn>0.01) add({lv:"amb",t:"Item net weights don't add up",d:`Items add up to ${kg(ln.reduce((a,c)=>a+c,0))}, the total says ${kg(pn)}.`,f:[...ln.map((x,k)=>"pl.lnet"+k),"pl.net"],o:"Supplier",n:"Confirm the item weights",ask:{Supplier:"Please confirm the item net weights: they don't add up to the total."}});
+ else add({lv:"grn",t:"Net weight given per item",d:ln.map(x=>kg(x)).join(" + ")});
+ // consignee
  const a=(i.consignee||"").trim(),c=(b.consignee||"").trim();
- if(!a||!c) add({lv:"red",t:"Consignee missing",d:"A document has no consignee.",f:["inv.consignee","bl.consignee"],o:YOU,n:"Confirm who the importer is"});
- else if(a!==c){const same=normName(a)===normName(c);add({lv:"amb",t:same?"Consignee written differently":"Consignee differs",d:`"${a}" on the invoice, "${c}" on the ${s.blName.toLowerCase()}. ${same?"Probably the same company.":"Fine if intended, for example a notify party."}`,f:["inv.consignee","bl.consignee"],o:YOU,n:same?"Use one spelling on both":"Confirm who the importer is",w:"The importer named on the declaration must match the EORI used."})}
- else add({lv:"grn",t:"Consignee matches",d:a});
- // 6 packing list refers to this invoice
- if(digits(p.ref)!==digits(i.no)||!p.ref) add({lv:"red",t:"Packing list belongs to another invoice",d:`Packing list references ${p.ref||"nothing"}, the invoice is ${i.no}.`,f:["pl.ref","inv.no"],o:SUP,n:"Send the matching packing list",w:"Documents for different orders get mixed up more often than you'd think."});
+ if(!a||!c) add({lv:"red",t:"Consignee missing",d:"A document has no consignee.",f:["inv.consignee","bl.consignee"],o:"Your team",n:"Confirm who the importer is"});
+ else if(a===c) add({lv:"grn",t:"Consignee matches",d:a});
+ else if(normName(a)===normName(c)) add({lv:"grn",t:"Same consignee, written two ways",d:`"${a}" and "${c}". No amendment needed; the broker declares the legal name registered to the EORI.`});
+ else add({lv:"amb",t:"Consignee differs",d:`"${a}" on the invoice, "${c}" on the ${s.blName.toLowerCase()}. Fine if intended, for example a notify party.`,f:["inv.consignee","bl.consignee"],o:"Your team",n:"Confirm who the importer is"});
+ // packing list belongs to this invoice
+ if(!p.ref||alnum(p.ref)!==alnum(i.no)) add({lv:"red",t:"Packing list belongs to another invoice",d:`Packing list references ${p.ref||"nothing"}, the invoice is ${i.no}.`,f:["pl.ref","inv.no"],o:"Supplier",n:"Send the matching packing list",w:"Documents for different orders get mixed up more often than you'd think.",ask:{Supplier:`Please send the packing list for invoice ${i.no}: the one we have refers to ${p.ref||"no invoice"}.`}});
  else add({lv:"grn",t:"Packing list matches the invoice",d:i.no});
- // 7 codes: 10 digits
- const bad=i.lines.map((l,k)=>({k,c:digits(l.code)})).filter(x=>x.c.length!==10);
- if(bad.length) add({lv:"red",t:"Commodity code isn't 10 digits",d:bad.map(x=>`Line ${x.k+1}: "${x.c||"blank"}" has ${x.c.length} digits. UK import declarations use 10.`).join(" "),f:bad.map(x=>"inv.code"+x.k),o:SUP,n:"Supplier sends full codes; broker confirms",w:"The declaration can't be completed with a short code.",k:"codes"});
- else add({lv:"grn",t:"Commodity codes have 10 digits",d:"Right length for an import declaration"});
- // 8 codes exist on UK Trade Tariff
- const nf=[];[...i.lines.map((l,k)=>["inv.code"+k,l.code]),...p.codes.map((x,k)=>["pl.code"+k,x])].forEach(([f,code])=>{const t=tariffOf(code);if(t&&!t.found)nf.push({f,code:digits(code)})});
- if(nf.length) add({lv:"red",t:"Code not found on the UK Trade Tariff",d:[...new Set(nf.map(x=>x.code))].map(x=>`${x} doesn't exist in HMRC's tariff.`).join(" "),f:nf.map(x=>x.f),o:BRK,n:"Broker picks the right code; supplier corrects the documents",w:"A code that doesn't exist will be rejected.",k:"codes"});
- else add({lv:"grn",t:"Codes exist on the UK Trade Tariff",d:LIVE.ok?"Checked live with HMRC just now":"Checked against HMRC's tariff (21 Dec 2026)"});
- // 9 codes agree
- const dif=[];i.lines.forEach((l,k)=>{const x=digits(l.code),y=digits(p.codes[k]);if(x&&y&&x!==y)dif.push({k,x,y})});
- if(dif.length) add({lv:"amb",t:"Codes differ between documents",d:dif.map(z=>`Line ${z.k+1}: invoice ${z.x}, packing list ${z.y}.`).join(" "),f:dif.flatMap(z=>["inv.code"+z.k,"pl.code"+z.k]),o:SUP,n:"Ask which code is right",w:"The broker needs one answer, backed by the goods description."});
- else add({lv:"grn",t:"Codes agree across documents",d:"Invoice and packing list match"});
- // 10 origin
+ // UK commodity codes
+ const lc=lineCodes(s), open=lc.filter(x=>!x.settled);
+ if(open.length){
+  const none=open.filter(x=>!x.cand);
+  const d=open.map(x=>`Line ${x.k+1}: ${x.notes.join("; ")||"documents show different codes"}.${x.cand?` HMRC's tariff has ${x.cand} (${x.t.d}, ${x.t.tc}%).`:" No matching UK code found."}`).join(" ");
+  add({lv:none.length?"red":"amb",t:none.length?"No valid UK commodity code":"UK commodity code to confirm",d,f:open.flatMap(x=>["inv.code"+x.k,"pl.code"+x.k]),o:"Customs broker",n:"Broker confirms the UK code. Ask the supplier only for product details",w:"Suppliers often show their own export codes. Choosing the UK code is the importer's and broker's job.",link:LINK.codes,k:"codes",
+   ask:{Supplier:"Please confirm for each item: the material and fibre content, whether it is woven or knitted, and whether it is printed. Our broker will confirm the UK commodity code."}});
+ } else add({lv:"grn",t:"UK commodity codes on the tariff",d:lc.map(x=>x.cand).filter((x,j,a)=>a.indexOf(x)===j).join(", ")+(LIVE.ok?" · checked live with HMRC":" · HMRC tariff, 21 Dec 2026")});
+ // origin
  const o=(i.origin||"").trim();
- if(!o) add({lv:"red",t:"Country of origin missing",d:"Where the goods were made isn't stated. Shipping from Rotterdam doesn't make them Dutch.",f:["inv.origin"],o:SUP,n:"Supplier states where the goods were made",w:"Origin sets the duty rate and is required on the declaration.",k:"origin"});
+ if(!o) add({lv:"red",t:"Country of origin missing",d:"Where the goods were made isn't stated. Shipping from Rotterdam doesn't make them Dutch.",f:["inv.origin"],o:"Supplier",n:"State where the goods were made",w:"Origin decides the duty rate and is required on the declaration.",ask:{Supplier:"Please state the country where the goods were made (not the country they were shipped from)."}});
  else add({lv:"grn",t:"Country of origin stated",d:o});
- // 11 preference
+ // preference
  const dp=dutyPlan(s);
  if(o&&dp&&dp.known){
   const key=ORIGIN_KEY[o];
-  if(key&&dp.stake>1&&!dp.hasProof) add({lv:"amb",t:"Duty can drop to 0% with proof of origin",d:`Third-country duty is about ${gbp(dp.tcDuty)}. Under the ${DEAL[key]} it's ${gbp(dp.prefDuty)}, but only if the supplier provides proof of origin. Nothing in these documents shows it.`,f:["inv.proof"],o:SUP,n:"Ask for an origin declaration",w:`About ${gbp(dp.stake)} of duty at stake on this shipment.`,link:key==="IN"?LINK.india:LINK.eu,k:"pref"});
-  else if(key&&dp.stake>1&&dp.hasProof) add({lv:"grn",t:"Proof of origin on file",d:`Preferential rate can be claimed under the ${DEAL[key]}. The broker checks it before claiming.`});
-  else if(key&&dp.stake<=1) add({lv:"grn",t:"No origin proof needed to save duty",d:"The normal duty rate for these codes is already 0%, so there's nothing to chase."});
+  if(key&&dp.stake>1&&!dp.hasProof) add({lv:"amb",t:`Duty could drop to 0% under the ${DEAL_SHORT[key]} agreement`,d:`Normal duty is about ${gbp(dp.tcDuty)}. The ${DEAL[key]} rate is 0%, if the goods meet its origin rules and there's valid evidence. These documents show none.`,f:["inv.proof"],o:"Supplier and importer",n:"Ask the exporter for an origin declaration; the importer decides whether to claim",w:`About ${gbp(dp.stake)} of duty depends on it.`,link:key==="IN"?LINK.india:LINK.eu,k:"pref",
+   ask:{Supplier:`If these goods meet the ${DEAL[key]} origin rules, please send an origin declaration covering invoice ${i.no}.`,Importer:`These goods could qualify for 0% duty instead of the normal rate under the ${DEAL[key]}. Would you like us to ask the broker to claim it once the exporter's origin declaration arrives?`}});
+  else if(key&&dp.stake>1) add({lv:"grn",t:"Origin evidence on file",d:`${PROOF[i.proof]}. The broker checks the goods meet the origin rules before claiming the ${DEAL_SHORT[key]} rate.`});
+  else if(key) add({lv:"grn",t:"No origin evidence needed to save duty",d:"The normal duty rate for these codes is already 0%, so there's nothing to chase."});
  }
- // 12 incoterm
+ // incoterm and value
  const inc=v.inc;
- if(!inc) add({lv:"red",t:"Incoterm missing",d:"The invoice doesn't say who pays for transport and insurance, for example FOB, FCA or CIF.",f:["inv.incoterm"],o:SUP,n:"Add the Incoterm to the invoice",w:"The broker needs it to work out the customs value.",k:"value"});
- else if(!INCOTERMS.includes(inc)) add({lv:"amb",t:"Incoterm not recognised",d:`"${inc}" isn't one of the 11 Incoterms 2020 rules.`,f:["inv.incoterm"],o:SUP,n:"Confirm the delivery terms"});
- else if(v.needF&&!(num(s.freight.amount)>0)) add({lv:"amb",t:"Freight and insurance must be added to the value",d:`${inc} means the invoice price stops at the port of loading. The customs value also includes transport and insurance up to the UK border.`,f:["inv.incoterm"],o:YOU,n:"Enter your freight and insurance cost (Duty and VAT tab)",w:"Using the invoice price alone would under-declare.",link:LINK.value,k:"value"});
- else if(v.needI&&!v.needF&&!(num(s.freight.ins)>0)) add({lv:"amb",t:"Insurance must be added to the value",d:`${inc} includes freight but not insurance.`,f:["inv.incoterm"],o:YOU,n:"Enter the insurance cost (Duty and VAT tab)",link:LINK.value,k:"value"});
- else if(v.needF||v.needI) add({lv:"grn",t:"Freight and insurance included in the value",d:`${inc} plus ${s.freight.cur} ${s.freight.amount||0} freight and ${s.freight.ins||0} insurance`});
- else add({lv:"grn",t:"Incoterm covers transport to the UK",d:`${inc}: the invoice price already includes freight and insurance`});
- // 13 importer EORI
- const e=(i.eori||"").replace(/\s/g,"").toUpperCase();
- if(!e) add({lv:"red",t:"Importer's EORI number missing",d:`${i.consignee||"The importer"} has no EORI number on this shipment.`,f:["inv.eori"],o:YOU,n:"Get it from the importer",w:"Goods can't be declared into Great Britain without it.",link:LINK.eori});
- else if(!/^GB(\d{12}|\d{15})$/.test(e)) add({lv:"red",t:"EORI number format looks wrong",d:`"${e}" should be GB followed by 12 digits.`,f:["inv.eori"],o:YOU,n:"Check it with the importer",link:LINK.eori});
- else add({lv:"grn",t:"Importer's EORI number present",d:e});
- // 14 currency
- if(i.currency&&i.currency!=="GBP"){const r=(LIVE.rates&&LIVE.rates[i.currency])||RATES[i.currency];add({lv:"grn",t:`Invoice in ${i.currency}`,d:`Converted at HMRC's rate for ${RATE_MONTH}: ${r} ${i.currency} = £1`})}
- // 15 container
- if(b.container!==undefined){
-  const ct=String(b.container||"").toUpperCase().replace(/\s/g,"");
-  if(!ct) add({lv:"red",t:"Container number missing",d:`The ${s.blName.toLowerCase()} has no container number.`,f:["bl.container"],o:BLI,n:"Add the container number"});
-  else if(!contOK(ct)) add({lv:"red",t:"Container number fails its check digit",d:`${ct} fails the ISO 6346 check, so it's probably mistyped.`,f:["bl.container"],o:BLI,n:"Confirm the container number",w:"A wrong number means the port can't match the box to the paperwork."});
-  else add({lv:"grn",t:"Container number is valid",d:`${ct} passes the ISO 6346 check digit`});
-  if(!(b.seal||"").trim()) add({lv:"amb",t:"Seal number missing",d:"No seal number on the bill.",f:["bl.seal"],o:BLI,n:"Add the seal number"});
- }
+ if(!inc) add({lv:"red",t:"Incoterm missing",d:"The invoice doesn't say who pays for transport and insurance, for example FOB, FCA or CIF.",f:["inv.incoterm"],o:"Supplier",n:"Add the Incoterm and named place",w:"The broker needs it to work out the customs value.",k:"value",ask:{Supplier:"Please add the Incoterm and named place to the invoice (for example FCA Rotterdam)."}});
+ else if(!INCOTERMS.includes(inc)) add({lv:"amb",t:"Incoterm not recognised",d:`"${inc}" isn't one of the 11 Incoterms 2020 rules.`,f:["inv.incoterm"],o:"Supplier",n:"Confirm the delivery terms",ask:{Supplier:`Please confirm the delivery terms: "${inc}" isn't an Incoterms 2020 rule.`}});
+ else if(v.needF&&!(num(s.cost.fr)>0)) add({lv:"amb",t:"Freight cost needed for the customs value",d:`${inc}: the invoice price doesn't include transport to the UK border.`,f:["inv.incoterm"],o:"Your team",n:"Enter your freight cost (Duty and VAT tab)",link:LINK.value,k:"value"});
+ else if(v.needI&&!(num(s.cost.ins)>0)) add({lv:"amb",t:"Insurance cost needed for the customs value",d:`${inc}: the invoice price doesn't include insurance to the UK border.`,f:["inv.incoterm"],o:"Your team",n:"Enter the insurance cost (Duty and VAT tab)",link:LINK.value,k:"value"});
+ else if(v.grp==="D") add({lv:"amb",t:"Check costs after the UK border",d:`${inc}: the price may include transport inside the UK, which comes out of the customs value, and may not include insurance.`,f:["inv.incoterm"],o:"Customs broker",n:"Confirm the breakdown with the supplier",link:LINK.value});
+ else add({lv:"grn",t:v.needF||v.needI?"Freight and insurance added to the value":"Incoterm covers transport to the UK",d:v.needF||v.needI?`${inc} plus freight and insurance from your booking (sample figures)`:`${inc}: the price includes freight and insurance`});
+ // importer EORI (client record)
+ const e=(s.imp.eori||"").replace(/\s/g,"").toUpperCase();
+ if(!e) add({lv:"red",t:"Importer's EORI number missing",d:`${s.imp.name} has no EORI number on their client record.`,f:["imp.eori"],o:"Importer",n:"Your team asks the importer for it",w:"Goods can't be declared into Great Britain without it.",link:LINK.eori,ask:{Importer:"Please send your GB EORI number so we can prepare the import declaration."}});
+ else if(!/^GB\d{12}$/.test(e)) add({lv:"red",t:"EORI number format looks wrong",d:`"${e}" should be GB followed by 12 digits.`,f:["imp.eori"],o:"Importer",n:"Confirm it with the importer",link:LINK.eori,ask:{Importer:`Please confirm your EORI number: "${e}" doesn't look like GB followed by 12 digits.`}});
+ else add({lv:"grn",t:"Importer's EORI number format OK",d:`${e} (format check, not an HMRC lookup)`});
+ // container and seal
+ const ct=String(b.container||"").toUpperCase().replace(/\s/g,"");
+ if(!ct) add({lv:"red",t:"Container number missing",d:`The ${s.blName.toLowerCase()} has no container number.`,f:["bl.container"],o:BLI,n:"Add the container number",ask:BLI==="Carrier"?{Carrier:`Please add the container number to bill of lading ${b.no}.`}:{}});
+ else if(!contOK(ct)) add({lv:"red",t:"Container number fails its check digit",d:`${ct} fails the ISO 6346 check, so it's probably mistyped.`,f:["bl.container"],o:BLI,n:"Confirm the container number",w:"A wrong number means the port can't match the box to the paperwork.",ask:BLI==="Carrier"?{Carrier:`Please confirm the container number on bill of lading ${b.no}: ${ct} fails the ISO 6346 check digit.`}:{}});
+ else add({lv:"grn",t:"Container number is valid",d:`${ct} passes the ISO 6346 check digit`});
+ if(!(b.seal||"").trim()) add({lv:"amb",t:"Seal number missing",d:"No seal number on the bill.",f:["bl.seal"],o:BLI,n:"Add the seal number",ask:BLI==="Carrier"?{Carrier:`Please confirm the seal number for container ${ct}.`}:{}});
  const order={red:0,amb:1,grn:2};
  return R.sort((x,y)=>order[x.lv]-order[y.lv]);
 }
 
 /* ======================= rendering ======================= */
-function statusOf(s){const r=run(s);const red=r.filter(x=>x.lv==="red").length,amb=r.filter(x=>x.lv==="amb").length;return {r,red,amb}}
+function statusOf(s){const r=run(s);return {r,red:r.filter(x=>x.lv==="red").length,amb:r.filter(x=>x.lv==="amb").length}}
 
 function renderRail(){
- let need=0,ready=0;
+ let need=0,ready=0,save=0;
  $("#ships").innerHTML=DATA.map((s,k)=>{const st=statusOf(s);if(st.red||st.amb)need++;else ready++;
+  const dp=dutyPlan(s); if(dp&&dp.known&&!dp.hasProof)save+=dp.stake;
   const pill=st.red?`<span class="pill red">${st.red} to fix</span>`:st.amb?`<span class="pill amb">${st.amb} to confirm</span>`:`<span class="pill grn">Ready for broker</span>`;
-  const d=daysTo(s.eta);
-  return `<li><button class="ship" type="button" data-k="${k}" aria-current="${k===cur}"><div class="ship-top"><b>${s.id}</b>${pill}</div><div class="ship-t">${esc(s.title)}</div><div class="ship-m">${esc(s.from.split(",")[0])} to ${esc(s.to.split(",")[0])} · arrives in ${d} days</div></button></li>`}).join("");
- $("#rail-sum").textContent=`${DATA.length} shipments · ${need} need attention · ${ready} ready`;
+  return `<li><button class="ship" type="button" data-k="${k}" aria-current="${k===cur}"><div class="ship-top"><b>${s.id}</b>${pill}</div><div class="ship-t">${esc(s.title)}</div><div class="ship-m">${esc(s.from.split(",")[0])} to ${esc(s.to.split(",")[0])} · arrives in ${daysTo(s.eta)} days</div></button></li>`}).join("");
+ $("#rail-sum").textContent=`${DATA.length} shipments · ${need} need attention · ${ready} ready`+(save>1?` · ≈${gbp(save)} duty could be saved`:"");
 }
 
 function renderHead(s,st){
  $("#sh-title").textContent=`${s.id} · ${s.title}`;
  $("#sh-route").textContent=`${s.from} to ${s.to}`;
- $("#sh-meta").textContent=`${s.mode} · ${s.inv.seller} to ${s.inv.consignee}`;
+ $("#sh-meta").textContent=`${s.mode} · ${s.inv.seller} to ${s.imp.name}`;
  const d=daysTo(s.eta), dp=dutyPlan(s);
  const k1=st.red?`<div class="key red"><div class="v num">${st.red}</div><div class="l">${st.red===1?"problem":"problems"} to fix before the broker can file</div><div class="s">${st.amb?st.amb+" more to confirm":"Nothing else to confirm"}</div></div>`
   :st.amb?`<div class="key amb"><div class="v num">${st.amb}</div><div class="l">${st.amb===1?"point":"points"} to confirm</div><div class="s">No blockers left</div></div>`
   :`<div class="key grn"><div class="v">Ready</div><div class="l">for the broker to prepare the declaration</div><div class="s">All cross-document checks passed</div></div>`;
  let k2;
- if(dp&&dp.known&&dp.stake>1&&!dp.hasProof) k2=`<div class="key amb"><div class="v num">${gbp(dp.stake)}</div><div class="l">duty at stake</div><div class="s">${dp.okey==="IN"?"UK–India":"EU–UK"} rate is 0% with proof of origin</div></div>`;
- else if(dp&&dp.known) k2=`<div class="key"><div class="v num">${gbp(dp.duty+dp.vat)}</div><div class="l">estimated duty and import VAT</div><div class="s">Duty ${gbp(dp.duty)} · VAT ${gbp(dp.vat)}</div></div>`;
- else k2=`<div class="key"><div class="v">—</div><div class="l">duty can't be estimated yet</div><div class="s">Needs valid codes and a value</div></div>`;
- const rate=delayRate[s.id];
- const k3=`<div class="key"><div class="v num">${d} days</div><div class="l">until it arrives, ${fmtDate(s.eta)}</div><div class="s">${s.fcl?`Delay cost if held: £<input id="dr" inputmode="numeric" value="${esc(rate)}" aria-label="Daily delay cost in pounds">/day after free days`:`Storage if held: £<input id="dr" inputmode="numeric" value="${esc(rate)}" placeholder="?" aria-label="Daily storage cost in pounds">/day`}</div></div>`;
+ const prov=dp&&dp.state==="prov"?" · provisional":"";
+ if(dp&&dp.known&&dp.stake>1&&!dp.hasProof) k2=`<div class="key amb"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">duty that could be saved</div><div class="s">${DEAL_SHORT[dp.okey]} rate 0% with origin evidence${prov}</div></div>`;
+ else if(dp&&dp.known&&dp.stake>1) k2=`<div class="key grn"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">potential duty saving</div><div class="s">Evidence on file · broker confirms the claim${prov}</div></div>`;
+ else if(dp&&dp.known) k2=`<div class="key"><div class="v num">${gbp(dp.cash)}</div><div class="l">${s.imp.pva?"cash due at the border (duty)":"duty and import VAT at the border"}</div><div class="s">${s.imp.pva?`Import VAT ${gbp(dp.vat)} via postponed accounting`:`Duty ${gbp(dp.duty)} · VAT ${gbp(dp.vat)}`}${prov}</div></div>`;
+ else k2=`<div class="key"><div class="v">—</div><div class="l">duty can't be estimated yet</div><div class="s">${dp?"A line has no valid UK commodity code":"The invoice value is missing"}</div></div>`;
+ const k3=`<div class="key"><div class="v num">${d} days</div><div class="l">until it arrives, ${fmtDate(s.eta)}</div><div class="s">${s.fcl?`Daily charge if held: £<input id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" aria-label="Daily charge if held, pounds"> after free days (example carrier tariff)`:`Daily storage if held: £<input id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" placeholder="?" aria-label="Daily storage if held, pounds">`}</div></div>`;
  $("#keys").innerHTML=k1+k2+k3;
  $("#dr").addEventListener("input",e=>{delayRate[s.id]=e.target.value.replace(/[^0-9.]/g,"")});
  $("#steps").innerHTML=s.steps.map(([who,txt,state])=>{
   let cls=state, t=txt;
-  if(state==="check"){ if(st.red){cls="held";t=`Held: ${st.red} to fix first`} else if(st.amb){cls="now";t=`${st.amb} to confirm`} else {cls="ready";t="Ready for the declaration"} }
+  if(state==="check"){ if(st.red){cls="held";t=`Blocked before arrival: ${st.red} to fix`} else if(st.amb){cls="now";t=`${st.amb} to confirm`} else {cls="ready";t="Ready for the declaration"} }
   return `<li class="step ${cls}"><span class="dot" aria-hidden="true"></span><b>${esc(who)}</b><span>${esc(t)}</span></li>`}).join("");
 }
 
 function cellState(key){let lv=null;lastRes.forEach(r=>{if(r.lv!=="grn"&&(r.f||[]).includes(key)){if(r.lv==="red")lv="bad";else if(!lv)lv="warn"}});return lv}
 function inp(s,key,opt={}){const v=getF(s,key);const stt=cellState(key);const cls=["cell"];if(opt.id)cls.push("id");if(stt)cls.push(stt);if(!String(v||"").trim())cls.push("empty");
- return `<input class="${cls.join(" ")}" data-f="${key}" value="${esc(v)}" placeholder="${opt.ph||"missing"}" aria-label="${esc(opt.label||key)}" autocomplete="off" spellcheck="false">`}
+ const w=Math.min(28,Math.max(opt.id?12:8,String(v||opt.ph||"missing").length+2));
+ return `<input class="${cls.join(" ")}" style="min-width:${w}ch" data-f="${key}" value="${esc(v)}" placeholder="${opt.ph||"missing"}" aria-label="${esc(opt.label||key)}" autocomplete="off" spellcheck="false">`}
 function rowStatus(keys){let lv="grn";lastRes.forEach(r=>{if(r.lv!=="grn"&&(r.f||[]).some(f=>keys.includes(f))){if(r.lv==="red")lv="red";else if(lv!=="red")lv="amb"}});
  return lv==="red"?`<span class="ne red"><i aria-hidden="true">≠</i>Fix</span>`:lv==="amb"?`<span class="ne amb"><i aria-hidden="true">?</i>Confirm</span>`:`<span class="ne grn"><i aria-hidden="true">✓</i>OK</span>`}
 
 function renderCompare(s){
- const i=s.inv,p=s.pl,b=s.bl, na=`<td class="na" title="Not on this document">—</td>`;
- const v=valuation(s);
+ const i=s.inv,p=s.pl,b=s.bl, na=`<td class="na" title="Not on this document">—</td>`, v=valuation(s), lc=lineCodes(s);
  let h=`<thead><tr><th scope="col">Field</th><th scope="col">Commercial invoice<small>from ${esc(i.seller)}</small></th><th scope="col">Packing list<small>from the supplier</small></th><th scope="col">${esc(s.blName)}<small>${esc(s.blBy)}</small></th><th scope="col">Result</th></tr></thead><tbody>`;
  const row=(label,a,bb,cc,keys)=>`<tr><td class="f">${label}</td>${a}${bb}${cc}<td class="st">${rowStatus(keys)}</td></tr>`;
  const td=x=>`<td>${x}</td>`;
  h+=`<tr class="grp"><td colspan="5">Parties and references</td></tr>`;
  h+=row("Document number",td(inp(s,"inv.no",{id:1,label:"Invoice number"})),td(inp(s,"pl.ref",{id:1,label:"Packing list invoice reference"})),td(`<span class="cell id" style="border:0">${esc(b.no)}</span>`),["inv.no","pl.ref"]);
  h+=row("Consignee",td(inp(s,"inv.consignee",{label:"Invoice consignee"})),na,td(inp(s,"bl.consignee",{label:"Bill of lading consignee"})),["inv.consignee","bl.consignee"]);
- h+=row("Importer EORI",td(inp(s,"inv.eori",{id:1,label:"Importer EORI",ph:"missing"})),na,na,["inv.eori"]);
+ h+=row(`Importer EORI<br><span style="color:var(--muted);font-size:12px">from your client record</span>`,`<td colspan="3">${inp(s,"imp.eori",{id:1,label:"Importer EORI",ph:"not on file"})}</td>`,"","",["imp.eori"]);
  h+=`<tr class="grp"><td colspan="5">Cargo</td></tr>`;
  h+=row("Packages",na,td(inp(s,"pl.packages",{label:"Packing list packages"})),td(inp(s,"bl.packages",{label:"Bill packages"})),["pl.packages","bl.packages"]);
  h+=row("Gross weight, kg",na,td(inp(s,"pl.gross",{label:"Packing list gross kg"})),td(inp(s,"bl.gross",{label:"Bill gross kg"})),["pl.gross","bl.gross"]);
@@ -712,119 +783,139 @@ function renderCompare(s){
  h+=row("Container",na,na,td(inp(s,"bl.container",{id:1,label:"Container number"})),["bl.container"]);
  h+=row("Seal",na,na,td(inp(s,"bl.seal",{id:1,label:"Seal number"})),["bl.seal"]);
  h+=`<tr class="grp"><td colspan="5">Value, terms and origin</td></tr>`;
- h+=row("Incoterm",td(inp(s,"inv.incoterm",{label:"Incoterm"})),na,na,["inv.incoterm"]);
+ h+=row("Incoterm",td(inp(s,"inv.incoterm",{label:"Incoterm and named place"})),na,na,["inv.incoterm"]);
  h+=row(`Invoice total, ${esc(i.currency)}`,td(inp(s,"inv.total",{label:"Invoice total"})+(v.linesOK?`<span class="sum">Lines add up to ${money(v.lines,i.currency)}</span>`:"")),na,na,["inv.total"]);
  h+=row("Country of origin",td(inp(s,"inv.origin",{label:"Country of origin"})),na,na,["inv.origin"]);
- h+=row("Proof of origin",td(inp(s,"inv.proof",{label:"Proof of origin",ph:"none in documents"})),na,na,["inv.proof"]);
- h+=`<tr class="grp"><td colspan="5">Goods and commodity codes</td></tr>`;
+ const st=cellState("inv.proof");
+ h+=row("Origin evidence",td(`<select class="cell${st?" "+st:""}" data-f="inv.proof" aria-label="Origin evidence">${Object.entries(PROOF).map(([k,t])=>`<option value="${k}"${i.proof===k?" selected":""}>${t}</option>`).join("")}</select>`),na,na,["inv.proof"]);
+ h+=`<tr class="grp"><td colspan="5">Goods, UK commodity codes and net weight</td></tr>`;
  i.lines.forEach((l,k)=>{
-  const ti=tariffOf(l.code), tp=tariffOf(p.codes[k]);
-  const tl=t=>t===null?"":t.found?`<span class="tariff">${esc(t.d||"Found on UK Trade Tariff")} · duty ${t.tc}%</span>`:`<span class="tariff bad">Not on the UK Trade Tariff</span>`;
-  h+=row(`Line ${k+1}: ${esc(l.d)}`,
-   td(inp(s,"inv.code"+k,{id:1,label:`Invoice line ${k+1} code`})+tl(ti)),
-   td(inp(s,"pl.code"+k,{id:1,label:`Packing list line ${k+1} code`})+tl(tp)),
-   na,["inv.code"+k,"pl.code"+k]);
-  h+=row(`Quantity, unit price`,td(`<div style="display:flex;gap:6px">${inp(s,"inv.qty"+k,{label:`Line ${k+1} quantity`})}${inp(s,"inv.price"+k,{label:`Line ${k+1} unit price`})}</div>`),na,na,["inv.qty"+k,"inv.price"+k]);
+  const x=lc[k];
+  const tag=(code)=>{const c=digits(code);if(c.length!==10)return c?`<span class="tariff">${c.length}-digit code, not a UK import code</span>`:"";const t=tariffOf(c);if(!t)return"";return t.found?`<span class="tariff">HMRC: ${esc(t.d)} · ${t.tc}%${t.pref&&ORIGIN_KEY[i.origin]&&t.pref[ORIGIN_KEY[i.origin]]!=null&&t.pref[ORIGIN_KEY[i.origin]]!==t.tc?` · ${DEAL_SHORT[ORIGIN_KEY[i.origin]]} ${t.pref[ORIGIN_KEY[i.origin]]}%`:""}${t.src==="live"?` · live ${LIVE.at}`:""}</span>`:`<span class="tariff bad">Not on the UK Trade Tariff${t.src==="live"?" (checked live)":""}</span>`};
+  h+=row(`Line ${k+1}: ${esc(l.d)}`,td(inp(s,"inv.code"+k,{id:1,label:`Invoice line ${k+1} code`})+tag(l.code)),td(inp(s,"pl.code"+k,{id:1,label:`Packing list line ${k+1} code`})+tag(p.codes[k])),na,["inv.code"+k,"pl.code"+k]);
+  h+=row(`Quantity × price`,td(`<div style="display:flex;gap:6px">${inp(s,"inv.qty"+k,{label:`Line ${k+1} quantity`})}${inp(s,"inv.price"+k,{label:`Line ${k+1} unit price`})}</div>`),na,na,["inv.qty"+k,"inv.price"+k]);
+  h+=row(`Net weight, kg`,na,td(inp(s,"pl.lnet"+k,{label:`Line ${k+1} net kg`,ph:"not given"})),na,["pl.lnet"+k]);
  });
  h+="</tbody>";
  $("#cmp").innerHTML=h;
 }
 
-function mk(s,key,txt){const st=cellState(key);const v=txt!==undefined?txt:getF(s,key);if(!String(v||"").trim())return `<span class="mk miss">missing</span>`;return st?`<span class="mk ${st}">${esc(v)}</span>`:esc(v)}
+function mk(s,key,txt){const st=cellState(key);const v=txt!==undefined?txt:getF(s,key);if(!String(v||"").trim())return `<span class="mk miss">not shown</span>`;return st?`<span class="mk ${st}">${esc(v)}</span>`:esc(v)}
 function renderPapers(s){
  const i=s.inv,p=s.pl,b=s.bl;
  const inv=`<article class="paper" aria-label="Commercial invoice"><h4>COMMERCIAL INVOICE</h4><div class="by">${esc(i.seller)}</div><dl>
-  <dt>Invoice</dt><dd class="id">${mk(s,"inv.no")}</dd><dt>Buyer</dt><dd>${mk(s,"inv.consignee")}</dd><dt>Importer EORI</dt><dd class="id">${mk(s,"inv.eori")}</dd><dt>Terms</dt><dd>${mk(s,"inv.incoterm")}</dd><dt>Origin</dt><dd>${mk(s,"inv.origin")}</dd></dl>
-  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}<br><span class="id">${mk(s,"inv.code"+k)}</span></span><span class="num">${mk(s,"inv.qty"+k)} × ${mk(s,"inv.price"+k)}</span></div>`).join("")}
+  <dt>Invoice</dt><dd class="id">${mk(s,"inv.no")}</dd><dt>Buyer</dt><dd>${mk(s,"inv.consignee")}</dd><dt>Terms</dt><dd>${mk(s,"inv.incoterm")}</dd><dt>Origin</dt><dd>${mk(s,"inv.origin")}</dd></dl>
+  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}<br><span class="id">${mk(s,"inv.code"+k)}</span></span><span class="num">${esc(l.qty)} × ${esc(l.price)}</span></div>`).join("")}
   <div class="ln" style="font-weight:600;margin-top:4px"><span>Total ${esc(i.currency)}</span><span class="num">${mk(s,"inv.total")}</span></div></div>
-  <div class="by" style="margin:10px 0 0">${(i.proof||"").trim()?esc(i.proof):"No origin declaration on this invoice"}</div></article>`;
+  <div class="by" style="margin:10px 0 0">${i.proof==="decl"?"Origin declaration printed on the invoice":"No origin declaration on this invoice"}</div></article>`;
  const pl=`<article class="paper" aria-label="Packing list"><h4>PACKING LIST</h4><div class="by">${esc(i.seller)}</div><dl>
   <dt>For invoice</dt><dd class="id">${mk(s,"pl.ref")}</dd><dt>Packages</dt><dd class="num">${mk(s,"pl.packages")}</dd><dt>Gross</dt><dd class="num">${mk(s,"pl.gross")} kg</dd><dt>Net</dt><dd class="num">${mk(s,"pl.net")} kg</dd></dl>
-  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}</span><span class="id">${mk(s,"pl.code"+k)}</span></div>`).join("")}</div></article>`;
+  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}<br><span class="id">${mk(s,"pl.code"+k)}</span></span><span class="num">${mk(s,"pl.lnet"+k)} kg</span></div>`).join("")}</div></article>`;
  const bl=`<article class="paper" aria-label="${esc(s.blName)}"><h4>${esc(s.blName.toUpperCase())}</h4><div class="by">${esc(s.blBy)}</div><dl>
   <dt>Number</dt><dd class="id">${esc(b.no)}</dd><dt>Consignee</dt><dd>${mk(s,"bl.consignee")}</dd><dt>Container</dt><dd class="id">${mk(s,"bl.container")}</dd><dt>Seal</dt><dd class="id">${mk(s,"bl.seal")}</dd><dt>Packages</dt><dd class="num">${mk(s,"bl.packages")}</dd><dt>Gross</dt><dd class="num">${mk(s,"bl.gross")} kg</dd><dt>Discharge</dt><dd>${esc(b.port)}</dd></dl></article>`;
  $("#papers").innerHTML=inv+pl+bl;
 }
 
-function mailItems(res,who){return res.filter(r=>r.lv!=="grn"&&(who==="Supplier"?(r.o.startsWith("Supplier")||(r.o==="Customs broker"&&r.k==="codes")):(r.o==="Carrier"||/then carrier$/.test(r.o))))}
-function ownersOf(res){const m={};["Supplier","Carrier"].forEach(w=>{const n=mailItems(res,w).length;if(n)m[w]=n});return m}
+const PARTIES=["Supplier","Carrier","Importer"];
+function mailItems(res,who){return res.filter(r=>r.lv!=="grn"&&r.ask&&r.ask[who])}
+
+function brokerPack(s){
+ const dp=dutyPlan(s), v=dp.v, lc=lineCodes(s);
+ const L=[`BROKER PACK · ${s.id} · ${s.title}`,`Prepared ${fmtDate("2026-12-21")}${brandName()?" by "+brandName():""}`,"",
+  `Importer: ${s.imp.name} · EORI ${s.imp.eori}`,`Exporter: ${s.inv.seller}`,`Route: ${s.from} to ${s.to} · arrives ${fmtDate(s.eta)}`,
+  `Documents: invoice ${s.inv.no} · packing list · ${s.blName.toLowerCase()} ${s.bl.no}`,`Container ${s.bl.container} · seal ${s.bl.seal} · ${s.pl.packages} packages · ${s.pl.gross} kg gross`,"",
+  ...s.inv.lines.map((l,k)=>`Item ${k+1}: ${l.d} · UK code ${lc[k].cand} · ${l.qty} × ${l.price} ${s.inv.currency} · net ${s.pl.lnet[k]} kg`),"",
+  `Terms: ${s.inv.incoterm} · origin ${s.inv.origin} · origin evidence: ${PROOF[s.inv.proof]}`,
+  `Customs value estimate: ${gbp(v.cv)} (goods ${gbp(v.goods)}${v.frG?` + freight ${gbp(v.frG)}`:""}${v.insG?` + insurance ${gbp(v.insG)}`:""})`,
+  `Duty estimate: ${gbp(dp.duty)}${dp.hasProof&&dp.stake>1?` with the ${DEAL_SHORT[dp.okey]} preference (normal rate ${gbp(dp.tcDuty)}), subject to your check of the origin rules`:""}`,
+  `Import VAT estimate: ${gbp(dp.vat)} before UK delivery costs${s.imp.pva?" · importer uses postponed VAT accounting":""}`,"",
+  "All cross-document checks passed. Classification, value and any preference claim are for the broker to confirm."];
+ return L.join("\n");
+}
 
 function renderFix(s,st){
  const open=lastRes.filter(r=>r.lv!=="grn"), passed=lastRes.filter(r=>r.lv==="grn");
- $("#c-fix").textContent=open.length; $("#c-fix").className="c"+(st.red?" red":"");
- const v=$("#verdict");
- if(st.red){v.className="verdict red";v.innerHTML=`<div><b>Not ready for the broker</b><span>${st.red} to fix${st.amb?`, ${st.amb} to confirm`:""}. ${daysTo(s.eta)} days until arrival, so there's time to fix it before anything is held.</span></div>`}
- else if(st.amb){v.className="verdict amb";v.innerHTML=`<div><b>Nearly ready</b><span>No blockers. ${st.amb} ${st.amb===1?"point":"points"} for you or the broker to confirm.</span></div>`}
+ $("#c-fix").innerHTML=st.red||st.amb?`${st.red?`<span style="color:var(--red)">${st.red}</span>`:""}${st.red&&st.amb?" · ":""}${st.amb?`<span style="color:var(--amb)">${st.amb}</span>`:""}`:"0";
+ $("#c-fix").className="c";
+ const v=$("#verdict"), dp=dutyPlan(s);
+ if(st.red){v.className="verdict red";v.innerHTML=`<div><b>Not ready for the broker</b><span>${st.red} to fix${st.amb?`, ${st.amb} to confirm`:""}. ${daysTo(s.eta)} days until arrival, so there's time to sort it before anything is held.</span></div>`}
+ else if(st.amb){v.className="verdict amb";v.innerHTML=`<div><b>Nearly ready</b><span>No blockers. ${st.amb} ${st.amb===1?"point":"points"} to confirm.</span></div>`}
  else {v.className="verdict grn";v.innerHTML=`<div><b>Ready for the broker</b><span>${passed.length} checks passed across the invoice, packing list and ${s.blName.toLowerCase()}.</span></div>`}
- const own=ownersOf(lastRes);
  const acts=[];
- Object.keys(own).forEach(o=>{acts.push(`<button class="btn small${acts.length?"":" primary"}" type="button" data-mail="${esc(o)}">Draft email to ${esc(o.toLowerCase())} (${own[o]})</button>`)});
- if(s.reply&&open.length) acts.push(`<button class="btn small" type="button" id="sim">Simulate the replies</button>`);
+ PARTIES.forEach(w=>{const n=mailItems(lastRes,w).length;if(n)acts.push(`<button class="btn small${acts.length?"":" primary"}" type="button" data-mail="${w}">Email to ${w.toLowerCase()} (${n})</button>`)});
+ if(s.replies.length&&open.length) acts.push(`<button class="btn small demo" type="button" id="sim">Demo: simulate the replies</button>`);
  $("#acts").innerHTML=acts.join("");
- $("#issues").innerHTML=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0" aria-label="${esc(r.t)}"><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("")
-  ||`<li class="why" style="padding:6px 2px">Nothing to fix on this shipment.</li>`;
+ let html=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0"><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("");
+ if(!open.length&&dp&&dp.known){
+  const saved=dp.hasProof&&dp.stake>1?`<p><b style="font-size:14px">Potential duty saving: ${gbp(dp.stake)}</b>, if the broker confirms the ${DEAL_SHORT[dp.okey]} claim.</p>`:"";
+  html=`<li class="pack"><b>Broker pack ready</b><p>Everything the broker needs, from documents that now agree.</p>${saved}<pre id="packtxt">${esc(brokerPack(s))}</pre><button class="btn small primary" type="button" id="copypack">Copy broker pack</button></li>`;
+ }
+ $("#issues").innerHTML=html;
+ const cp=$("#copypack"); if(cp)cp.addEventListener("click",()=>{(navigator.clipboard?navigator.clipboard.writeText(brokerPack(s)):Promise.reject()).then(()=>toast("Broker pack copied")).catch(()=>toast("Select the text to copy it"));log(s.id,"Broker pack copied for the customs broker")});
  $("#passed-s").textContent=`${passed.length} checks passed`;
  $("#passed-l").innerHTML=passed.map(r=>`<li><i aria-hidden="true">✓</i><span><b style="font-weight:500">${esc(r.t)}</b> · ${esc(r.d)}</span></li>`).join("");
 }
 
 function renderDuty(s){
  const dp=dutyPlan(s), i=s.inv;
- if(!dp){$("#duty").innerHTML=`<tr><td>Can't estimate: the invoice value is missing.</td><td></td></tr>`;$("#stake").innerHTML="";return}
- const v=dp.v, r=(LIVE.rates&&LIVE.rates[v.curr])||RATES[v.curr];
- const fin=`<input id="frt" inputmode="decimal" value="${esc(s.freight.amount)}" aria-label="Freight cost">`, iin=`<input id="ins" inputmode="decimal" value="${esc(s.freight.ins)}" aria-label="Insurance cost">`;
- let rows=`<tr><td>Goods, per invoice lines<small>${v.linesOK?money(v.lines,v.curr):"incomplete"}</small></td><td>${v.linesOK?gbp(money2gbp(v.lines,v.curr)):"—"}</td></tr>`;
- if(v.needF) rows+=`<tr><td>Freight to the UK border, ${esc(s.freight.cur)}<small>Your cost for this booking (sample figure)</small></td><td>${fin}</td></tr>`;
- if(v.needI) rows+=`<tr><td>Insurance, ${esc(s.freight.cur)}<small>Sample figure</small></td><td>${iin}</td></tr>`;
- rows+=`<tr><td>Customs value, estimated<small>${v.curr!=="GBP"?`At HMRC's ${RATE_MONTH} rate, ${r} ${v.curr} = £1`:""}</small></td><td>${gbp(v.cv)}</td></tr>`;
- rows+=`<tr><td>Import duty<small>${dp.known?(dp.hasProof&&dp.stake>1?"Preferential rate, proof of origin on file":"Third-country rate from the UK Trade Tariff"):"Unknown until every code is valid"}</small></td><td>${dp.known?gbp(dp.duty):"—"}</td></tr>`;
- rows+=`<tr><td>Import VAT at 20%<small>On customs value plus duty. UK delivery costs are added on the real declaration. Can be postponed to the VAT return: <a href="${LINK.pva}" target="_blank" rel="noopener">how</a></small></td><td>${dp.known?gbp(dp.vat):"—"}</td></tr>`;
- rows+=`<tr class="tot"><td>Duty and VAT, estimated</td><td>${dp.known?gbp(dp.duty+dp.vat):"—"}</td></tr>`;
+ const key=ORIGIN_KEY[(i.origin||"").trim()];
+ $("#dctl").innerHTML=`<div class="ctl"><label>Origin evidence${key?` (${DEAL_SHORT[key]})`:""}<select id="proofsel" ${key?"":"disabled"}>${Object.entries(PROOF).map(([k,t])=>`<option value="${k}"${i.proof===k?" selected":""}>${t}</option>`).join("")}</select></label>
+  <label>Importer uses postponed VAT accounting<input type="checkbox" id="pvabox" ${s.imp.pva?"checked":""}></label></div>`;
+ $("#proofsel").addEventListener("change",e=>{const was=i.proof;i.proof=e.target.value;log(s.id,`Origin evidence: ${PROOF[was]} → ${PROOF[i.proof]}`);render()});
+ $("#pvabox").addEventListener("change",e=>{s.imp.pva=e.target.checked;log(s.id,`Postponed VAT accounting ${s.imp.pva?"on":"off"} for ${s.imp.name}`);render()});
+ if(!dp){$("#duty").innerHTML=`<tr><td>Can't estimate: the invoice value is missing.</td><td></td></tr>`;$("#stake").innerHTML="";$("#dsrc").innerHTML="";return}
+ const v=dp.v, r=rateOf(v.curr);
+ const stateTxt=dp.state==="block"?`<div class="state block">Blocked: ${esc(dp.missing.join("; "))}</div>`:dp.state==="prov"?`<div class="state prov">Provisional: ${esc(dp.missing.join("; "))}</div>`:`<div class="state calc">Inputs agree. Estimate for planning</div>`;
+ const etaM=new Date(s.eta+"T00:00:00Z"), month=MONTHS[etaM.getUTCMonth()]+" "+etaM.getUTCFullYear();
+ let rows=`<tr><td colspan="2" style="border:0;padding:0">${stateTxt}</td></tr>`;
+ rows+=`<tr><td>Goods, from the invoice lines<small>${v.linesOK?money(v.lines,v.curr):"incomplete"}${v.curr!=="GBP"?` at ${r} ${v.curr} = £1`:""}</small></td><td>${v.goods!==null?gbp(v.goods):"—"}</td></tr>`;
+ if(v.needF) rows+=`<tr><td>Freight to the UK border, ${esc(s.cost.frCur)}<small>From your booking (sample figure)</small></td><td><input id="frt" inputmode="decimal" value="${esc(s.cost.fr)}" aria-label="Freight cost ${esc(s.cost.frCur)}"></td></tr>`;
+ if(v.needI) rows+=`<tr><td>Insurance to the UK border, ${esc(s.cost.insCur)}<small>Importer to confirm (sample figure)</small></td><td><input id="ins" inputmode="decimal" value="${esc(s.cost.ins)}" aria-label="Insurance cost ${esc(s.cost.insCur)}"></td></tr>`;
+ rows+=`<tr><td>Customs value, estimated<small>${v.inc||"No Incoterm"}${v.needF||v.needI?" plus the costs above, each converted at HMRC's rate":""}</small></td><td>${gbp(v.cv)}</td></tr>`;
+ rows+=`<tr><td>Import duty<small>${!dp.known?"Unknown until every line has a valid UK code":dp.hasProof&&dp.stake>1?`${DEAL_SHORT[dp.okey]} preference, if the broker confirms it (normal rate ${gbp(dp.tcDuty)})`:"Normal third-country rate from the UK Trade Tariff"}</small></td><td>${dp.known?gbp(dp.duty):"—"}</td></tr>`;
+ rows+=`<tr><td>Import VAT at 20%<small>On customs value plus duty, before UK delivery costs. <a href="${LINK.vatvalue}" target="_blank" rel="noopener">What's added</a></small></td><td>${dp.known?gbp(dp.vat):"—"}</td></tr>`;
+ rows+=`<tr class="tot"><td>Cash due at the border<small style="font-weight:400">${s.imp.pva?`Duty only: import VAT goes on the importer's VAT return. <a href="${LINK.pva}" target="_blank" rel="noopener">Eligibility</a>`:"Duty plus import VAT"}</small></td><td>${dp.known?gbp(dp.cash):"—"}</td></tr>`;
  $("#duty").innerHTML=rows;
- const key=dp.okey;
- if(dp.known&&key&&dp.stake>1&&!dp.hasProof) $("#stake").innerHTML=`<div class="stake"><b>${gbp(dp.stake)} of duty depends on one document</b><p>These goods pay ${gbp(dp.tcDuty)} at the normal rate. With a valid proof of origin from ${esc(i.seller)}, the ${DEAL[key]} rate is 0%. <a href="${key==="IN"?LINK.india:LINK.eu}" target="_blank" rel="noopener">What counts as proof</a></p></div>`;
- else if(dp.known&&key&&dp.stake>1) $("#stake").innerHTML=`<div class="stake ok"><b>Saving ${gbp(dp.stake)} with the preferential rate</b><p>Proof of origin is on file. The broker checks it before claiming.</p></div>`;
+ if(dp.known&&key&&dp.stake>1&&!dp.hasProof) $("#stake").innerHTML=`<div class="stake"><b>≈${gbp(dp.stake)} of duty depends on origin evidence</b><p>Normal duty is ${gbp(dp.tcDuty)}. Under the ${DEAL[key]} it's 0%, if the goods meet the agreement's origin rules and the evidence is valid: an origin declaration, a certificate of origin, or the importer's own knowledge. Try the evidence switch above. <a href="${key==="IN"?LINK.india:LINK.eu}" target="_blank" rel="noopener">Read more</a></p></div>`;
+ else if(dp.known&&key&&dp.stake>1) $("#stake").innerHTML=`<div class="stake ok"><b>Potential saving ≈${gbp(dp.stake)}</b><p>${PROOF[i.proof]} on file. The broker checks the origin rules before claiming.</p></div>`;
  else $("#stake").innerHTML="";
- $("#dsrc").innerHTML=`<span class="live${LIVE.ok?" on":""}"><i aria-hidden="true"></i>${LIVE.ok?"Rates checked live with HMRC":"HMRC rates from 21 Dec 2026"}</span> An estimate for planning, not customs advice. Codes on the tariff: ${[...new Set([...i.lines.map(l=>digits(l.code)),...s.pl.codes.map(digits)].filter(c=>{const t=tariffOf(c);return t&&t.found}))].map(c=>`<a href="${LINK.tariff+c}" target="_blank" rel="noopener" class="id">${c}</a>`).join(", ")}.`;
+ const codes=[...new Set(lineCodes(s).map(x=>x.cand).filter(Boolean))];
+ $("#dsrc").innerHTML=`<span class="live${LIVE.ok?" on":""}"><i aria-hidden="true"></i>${LIVE.ok?`HMRC data checked live at ${LIVE.at}`:"HMRC data from 21 Dec 2026"}</span> HMRC's December 2026 rate is used as an estimate; the rate that applies is the one for the month the declaration is accepted (${month} for this arrival). ${codes.length?`Tariff: ${codes.map(c=>`<a href="${LINK.tariff+c}" target="_blank" rel="noopener" class="id">${c}</a>`).join(", ")}.`:""}`;
  const f=$("#frt"),n=$("#ins");
- if(f)f.addEventListener("change",e=>{s.freight.amount=e.target.value;log(s.id,`Freight cost set to ${e.target.value} ${s.freight.cur}`);render()});
- if(n)n.addEventListener("change",e=>{s.freight.ins=e.target.value;log(s.id,`Insurance cost set to ${e.target.value} ${s.freight.cur}`);render()});
+ if(f)f.addEventListener("change",e=>{s.cost.fr=e.target.value;log(s.id,`Freight cost set to ${e.target.value} ${s.cost.frCur}`);render()});
+ if(n)n.addEventListener("change",e=>{s.cost.ins=e.target.value;log(s.id,`Insurance cost set to ${e.target.value} ${s.cost.insCur}`);render()});
 }
 
 function mailFor(s,who){
- const items=mailItems(lastRes,who);
- const brand=($("#bn").value||"").trim()||"[Your company]";
- if(!items.length) return null;
- const to=who==="Supplier"?s.inv.seller:who==="Carrier"?"the carrier's documentation team":who;
- const ref=who==="Carrier"?s.bl.no:s.inv.no;
- const body=`Hello,\n\nWe're preparing the UK import for ${s.id} (${s.title}, ${who==="Carrier"?"B/L "+s.bl.no:"invoice "+s.inv.no}, arriving ${fmtDate(s.eta)}). Before our customs broker can file, we need the following:\n\n`+
-  items.map((r,k)=>`${k+1}. ${r.t}. ${r.d}${r.n?"\n   Please: "+r.n.replace(/^Supplier /,"").replace(/^Ask /,"ask ")+".":""}`).join("\n\n")+
-  `\n\nCorrected documents by ${fmtDate(new Date(DAY0.getTime()+3*864e5).toISOString().slice(0,10))} would keep the goods moving on arrival.\n\nThank you,\n${brand} operations`;
- return {to,subj:`${s.id}: documents needed before UK customs (ref ${ref})`,body,n:items.length};
+ const items=mailItems(lastRes,who); if(!items.length)return null;
+ const brand=brandName()||"[Your company]";
+ const to=who==="Supplier"?s.inv.seller:who==="Carrier"?"Carrier documentation team":s.imp.name;
+ const ref=who==="Carrier"?`B/L ${s.bl.no}`:`invoice ${s.inv.no}`;
+ const due=fmtDate(new Date(DAY0.getTime()+3*864e5).toISOString().slice(0,10));
+ const intro=who==="Importer"?`Hello,\n\nYour shipment ${s.id} (${s.title}) arrives at ${s.to.split(",")[0]} on ${fmtDate(s.eta)}. To prepare the customs entry, we need:\n\n`:`Hello,\n\nWe're preparing the UK import for ${s.id} (${s.title}, ${ref}, arriving ${fmtDate(s.eta)}). Before our customs broker can file, we need:\n\n`;
+ const body=intro+items.map((r,k)=>`${k+1}. ${r.ask[who]}`).join("\n\n")+`\n\nA reply by ${due} keeps the goods moving on arrival.\n\nThank you,\n${brand} operations`;
+ return {to,subj:`${s.id}: ${who==="Importer"?"details needed for your customs entry":"documents needed before UK customs"} (${ref})`,body,n:items.length};
 }
 function renderMsg(s){
- const own=ownersOf(lastRes);
- const kinds=["Supplier"]; if(own["Carrier"])kinds.push("Carrier"); kinds.push("Customer chat");
+ const kinds=PARTIES.filter(w=>mailItems(lastRes,w).length); kinds.push("Customer chat");
  if(!kinds.includes(msgKind))msgKind=kinds[0];
- $("#msgseg").innerHTML=kinds.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===msgKind}">${k==="Customer chat"?k:"Email to "+k.toLowerCase()}</button>`).join("");
+ $("#msgseg").innerHTML=kinds.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===msgKind}">${k==="Customer chat"?k:"To "+k.toLowerCase()}</button>`).join("");
  if(msgKind==="Customer chat"){renderChat(s);return}
  const m=mailFor(s,msgKind);
- if(!m){$("#msgbody").innerHTML=`<p class="rule">Nothing to ask the ${msgKind.toLowerCase()} on this shipment.</p>`;return}
- $("#msgbody").innerHTML=`<div class="mail"><div class="h">To: <b>${esc(m.to)}</b><br>Subject: <b>${esc(m.subj)}</b></div><div class="b" id="mailb">${esc(m.body)}</div></div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn small primary" id="copy" type="button">Copy email</button><span class="rule" style="margin:0">Written from the open issues only. A person reviews and sends it.</span></div>`;
- $("#copy").addEventListener("click",()=>{const t=`Subject: ${m.subj}\n\n${m.body}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Email copied")).catch(()=>toast("Select the text to copy it"));log(s.id,`Email to ${msgKind.toLowerCase()} copied (${m.n} ${m.n===1?"item":"items"})`)});
+ $("#msgbody").innerHTML=`<div class="mail"><div class="h">To: <b>${esc(m.to)}</b><br>Subject: <b>${esc(m.subj)}</b></div><div class="b">${esc(m.body)}</div></div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn small primary" id="copy" type="button">Copy email</button><span class="rule" style="margin:0">Drafted from the open issues. A person reviews and sends it.</span></div>`;
+ $("#copy").addEventListener("click",()=>{const t=`Subject: ${m.subj}\n\n${m.body}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Email copied")).catch(()=>toast("Select the text to copy it"));log(s.id,`Email to ${msgKind.toLowerCase()} drafted and copied (${m.n} ${m.n===1?"item":"items"})`)});
 }
 
-/* customer chat: answers only from the shipment record */
-const CHAT={};
 function answer(s,q){
  q=q.toLowerCase(); const st=statusOf(s); const d=daysTo(s.eta);
+ if(/deliver|warehouse/.test(q)) return `Delivery is planned for ${s.steps[4][1].replace(/^Delivery /,"")}. That depends on customs releasing the goods after arrival.`;
  if(/where|eta|arriv|when/.test(q)) return `${s.id} is due at ${s.to.split(",")[0]} on ${fmtDate(s.eta)}, ${d} days from now. ${s.steps.find(x=>x[2]==="now")[1]}.`;
- if(/deliver|warehouse/.test(q)) return `${s.steps[4][1]}. That depends on customs releasing the goods after arrival.`;
- if(/document|paper|missing|problem|issue|hold|held|ready/.test(q)) return st.red?`We're waiting for ${st.red} corrected ${st.red===1?"document detail":"document details"} before your customs entry can be prepared. We've already asked for them, and there's still time before arrival.`:st.amb?`Your documents are nearly ready. We're confirming ${st.amb} ${st.amb===1?"detail":"details"} with the supplier and broker.`:`Your documents are complete and ready for the customs declaration.`;
- if(/duty|vat|tax|cost|price|pay|charge/.test(q)) return `I can't confirm duty or charges in this chat. I've passed your question to the team, who'll reply by email. (In this demo, nothing is actually sent.)`;
- return `I can answer questions about arrival, delivery and documents for ${s.id}. For anything else I'll pass you to the team. (In this demo, nothing is actually sent.)`;
+ if(/document|paper|missing|problem|issue|hold|held|ready/.test(q)) return st.red?`${st.red} ${st.red===1?"detail needs":"details need"} correcting before your customs entry can be prepared. Our team is working on it and will update you. There's still time before arrival.`:st.amb?`Your documents are nearly ready. ${st.amb} ${st.amb===1?"detail is":"details are"} being confirmed.`:`Your documents have passed our checks and are with the customs broker.`;
+ if(/duty|vat|tax|cost|price|pay|charge/.test(q)) return `I can't confirm duty or charges here. I'll pass this question to the team, who'll reply by email. (In this demo, nothing is sent.)`;
+ return `I can answer questions about arrival, delivery and documents for ${s.id}. For anything else I'll pass you to the team. (In this demo, nothing is sent.)`;
 }
 function renderChat(s){
- if(!CHAT[s.id])CHAT[s.id]=[{me:false,t:`Hi, this is ${(($("#bn").value||"").trim()||"the")} shipment assistant for ${s.inv.consignee}. Ask me about ${s.id}.`}];
+ if(!CHAT[s.id])CHAT[s.id]=[{me:false,t:`Hi, this is the ${brandName()||"Shipment Desk"} assistant for ${s.imp.name}. Ask me about ${s.id}.`}];
  $("#msgbody").innerHTML=`<div class="chat" id="chat" aria-live="polite">${CHAT[s.id].map(m=>`<div class="bub ${m.me?"me":"bot"}">${esc(m.t)}${m.me?"":`<small>Answered from the shipment record</small>`}</div>`).join("")}</div>
   <div class="chips">${["When does it arrive?","Are the documents ready?","When will it be delivered?","How much duty will I pay?"].map(c=>`<button class="chip" type="button">${c}</button>`).join("")}</div>
   <form class="ask" id="askf"><input id="ask" placeholder="Ask as the customer would" aria-label="Customer question" autocomplete="off"><button class="btn small primary" type="submit">Send</button></form>
@@ -835,50 +926,45 @@ function renderChat(s){
  $("#askf").addEventListener("submit",e=>{e.preventDefault();ask($("#ask").value)});
 }
 
-function renderLog(){
- const s=DATA[cur];
- const items=LOG.filter(x=>x.id===s.id||x.id==="*");
- $("#log").innerHTML=items.map(x=>`<li><time>${x.time}</time><div>${esc(x.text)}<div class="w">${esc(x.who)}</div></div></li>`).join("");
-}
+function renderLog(){const s=DATA[cur];$("#log").innerHTML=LOG.filter(x=>x.id===s.id||x.id==="*").map(x=>`<li><time>${x.time}</time><div>${esc(x.text)}<div class="w">${esc(x.who)}</div></div></li>`).join("")}
 
-function renderPrintHead(s,st){
- const brand=($("#bn").value||"").trim();
- $("#printhead").innerHTML=`<h1 style="font-size:18px;margin:0">Pre-arrival report · ${esc(s.id)}</h1><p style="margin:4px 0 0;color:#555">${brand?esc(brand)+" · ":""}Prepared ${fmtDate("2026-12-21")} · ${st.red} to fix, ${st.amb} to confirm</p>`;
-}
+function renderPrintHead(s,st){$("#printhead").innerHTML=`<h1 style="font-size:18px;margin:0">Pre-arrival report · ${esc(s.id)}</h1><p style="margin:4px 0 0;color:#555">${brandName()?esc(brandName())+" · ":""}Prepared ${fmtDate("2026-12-21")} · ${st.red} to fix, ${st.amb} to confirm</p>`}
 
 function render(){
  const s=DATA[cur];
  lastRes=run(s);
- const st={r:lastRes,red:lastRes.filter(x=>x.lv==="red").length,amb:lastRes.filter(x=>x.lv==="amb").length};
+ const st={red:lastRes.filter(x=>x.lv==="red").length,amb:lastRes.filter(x=>x.lv==="amb").length};
  renderRail(); renderHead(s,st);
- const ae=document.activeElement, af=ae&&ae.dataset&&ae.dataset.f, pos=af?ae.selectionStart:null;
+ const ae=document.activeElement, af=ae&&ae.dataset&&ae.dataset.f, pos=af&&ae.tagName==="INPUT"?ae.selectionStart:null;
  if(view==="cmp")renderCompare(s); else renderPapers(s);
- if(af){const el=document.querySelector(`.cell[data-f="${af}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+ if(af){const el=document.querySelector(`.cell[data-f="${af}"]`);if(el){el.focus();if(pos!==null)try{el.setSelectionRange(pos,pos)}catch(e){}}}
  renderFix(s,st); renderDuty(s); if(tab==="msg")renderMsg(s); if(tab==="log")renderLog(); renderPrintHead(s,st);
 }
 
 /* ======================= interactions ======================= */
 let editTimer=null, editStart={};
-document.addEventListener("input",e=>{
- const el=e.target; if(!el.classList.contains("cell"))return;
+function onEdit(e){
+ const el=e.target; if(!el.classList||!el.classList.contains("cell")||!el.dataset.f)return;
  const s=DATA[cur], k=el.dataset.f; if(!(k in editStart))editStart[k]=getF(s,k);
  setF(s,k,el.value); selIssue=-1; render();
- clearTimeout(editTimer); editTimer=setTimeout(()=>{Object.keys(editStart).forEach(f=>{const was=editStart[f],now=getF(s,f);if(was!==now)log(s.id,`${labelOf(f)} changed: ${was||"blank"} → ${now||"blank"}`)});editStart={};const st=statusOf(s);log(s.id,`Checks re-run: ${st.red} to fix, ${st.amb} to confirm`,"Shipment Desk")},900);
-});
+ if(/code\d$/.test(k))ensureLive(el.value);
+ clearTimeout(editTimer); editTimer=setTimeout(()=>{Object.keys(editStart).forEach(f=>{const was=editStart[f],now=getF(s,f);if(was!==now)log(s.id,`${labelOf(f)} changed: ${f==="inv.proof"?PROOF[was]:was||"blank"} → ${f==="inv.proof"?PROOF[now]:now||"blank"}`)});editStart={};const st=statusOf(s);log(s.id,`Checks re-run: ${st.red} to fix, ${st.amb} to confirm`,"Shipment Desk")},900);
+}
+document.addEventListener("input",onEdit);
 function labelOf(f){const el=document.querySelector(`.cell[data-f="${f}"]`);return el?el.getAttribute("aria-label"):f}
 
 $("#ships").addEventListener("click",e=>{const b=e.target.closest(".ship");if(b)select(+b.dataset.k)});
-function select(k){cur=k;selIssue=-1;render();if(innerWidth<980)$("#sh-title").scrollIntoView({block:"start",behavior:"smooth"})}
+function select(k,scroll){cur=k;selIssue=-1;render();if(scroll!==false&&innerWidth<980)$("#sh-title").scrollIntoView({block:"start",behavior:"smooth"})}
 
 $("#issues").addEventListener("click",e=>{const li=e.target.closest(".issue");if(!li||e.target.closest("a"))return;focusIssue(+li.dataset.i)});
 $("#issues").addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest(".issue");if(li)focusIssue(+li.dataset.i)}});
 function focusIssue(k){
  const open=lastRes.filter(r=>r.lv!=="grn"); const r=open[k]; if(!r)return; selIssue=k;
  document.querySelectorAll(".issue").forEach((x,j)=>x.classList.toggle("sel",j===k));
- if(view!=="cmp"){setView("cmp")}
- if(innerWidth<=640)setM("docs");
- const first=(r.f||[]).map(f=>document.querySelector(`.cell[data-f="${f}"]`)).filter(Boolean);
- if(first[0]){first[0].scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});first.forEach(x=>{x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse")})}
+ if(innerWidth<=640){if(selIssue===k)return}
+ if(view!=="cmp")setView("cmp");
+ const els=(r.f||[]).map(f=>document.querySelector(`.cell[data-f="${f}"]`)).filter(Boolean);
+ if(els[0]&&innerWidth>640){els[0].scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});els.forEach(x=>{x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse")})}
 }
 $("#acts").addEventListener("click",e=>{
  const m=e.target.closest("[data-mail]"); if(m){msgKind=m.dataset.mail;setTab("msg");return}
@@ -886,12 +972,11 @@ $("#acts").addEventListener("click",e=>{
 });
 function simulate(){
  const s=DATA[cur]; const before=statusOf(s);
- [s.reply,s.reply2,s.reply3].filter(Boolean).forEach((rp,n)=>{Object.entries(rp.fields).forEach(([f,v])=>setF(s,f,v));log(s.id,rp.note,rp.who)});
- s.replied=true; render();
- const after=statusOf(s);
+ s.replies.forEach(rp=>{Object.entries(rp.fields).forEach(([f,v])=>setF(s,f,v));log(s.id,rp.note,rp.who)});
+ render(); const after=statusOf(s);
  log(s.id,`Checks re-run: ${after.red} to fix, ${after.amb} to confirm`,"Shipment Desk");
  toast(`Replies applied: ${before.red+before.amb-after.red-after.amb} issues closed`);
- const v=$("#verdict");v.classList.add("fixed-flash");
+ $("#verdict").classList.add("fixed-flash");
 }
 $("#reset").addEventListener("click",()=>{const s=DATA[cur];DATA[cur]=JSON.parse(JSON.stringify(BASE[cur]));delete CHAT[s.id];log(s.id,"Shipment reset to the documents as received");selIssue=-1;render()});
 
@@ -907,62 +992,68 @@ $("#msgseg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 
 function setM(m){$("#work").className="work m-"+m;document.querySelectorAll("#mtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
 $("#mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setM(b.dataset.m)});
+$("#stepmore").addEventListener("click",()=>{const c=$("#steps").classList.toggle("collapsed");$("#stepmore").textContent=c?"Show all hand-offs":"Show fewer";$("#stepmore").setAttribute("aria-expanded",!c)});
 
 document.addEventListener("keydown",e=>{
- if(e.target.matches("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
- if(/^[1-3]$/.test(e.key)){select(+e.key-1)}
+ if(e.target.matches("input,textarea,select")||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(/^[1-3]$/.test(e.key))select(+e.key-1);
  const open=lastRes.filter(r=>r.lv!=="grn").length;
- if(e.key==="j"&&open){setTab("fix");focusIssue(Math.min(open-1,selIssue+1))}
- if(e.key==="k"&&open){setTab("fix");focusIssue(Math.max(0,selIssue-1))}
- if(e.key==="p"){doPrint()}
+ if(e.key==="j"&&open){if(tab!=="fix")setTab("fix");focusIssue(Math.min(open-1,selIssue+1))}
+ if(e.key==="k"&&open){if(tab!=="fix")setTab("fix");focusIssue(Math.max(0,selIssue-1))}
+ if(e.key==="p")doPrint();
 });
-function doPrint(){const s=DATA[cur];log(s.id,"Pre-arrival report printed");const prev=tab;setTab("fix");TABS.forEach(x=>{if(x==="duty")$("#p-duty").hidden=false});window.print();setTab(prev)}
+function doPrint(){const s=DATA[cur];log(s.id,"Pre-arrival report printed");const prev=tab;setTab("fix");$("#p-duty").hidden=false;window.print();setTab(prev)}
 $("#printbtn").addEventListener("click",doPrint);
 
 /* white-label */
 const COLORS=["#0B4DA2","#0F6B5C","#7A1F3D","#1F2937","#B45309"];
+let brandColor=COLORS[0];
 function applyBrand(name,color,silent){
  name=(name||"").trim().slice(0,40);
  document.documentElement.style.setProperty("--brand",color);
- const soft=color+"1A"; document.documentElement.style.setProperty("--brand-soft",soft);
+ document.documentElement.style.setProperty("--brand-soft",color+"1A");
  $("#logo").textContent=(name||"Shipment Desk").trim()[0].toUpperCase();
- $("#bname").textContent=name?name:"Shipment Desk";
+ $("#bname").textContent=name||"Shipment Desk";
  $("#bfor").textContent=name?"Shipment Desk":"sample workspace";
  document.body.classList.toggle("clean",!!name||location.hash==="#clean");
  $("#sw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===color));
  if(!silent&&name)log("*",`Workspace shown as ${name}`);
 }
 $("#sw").innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="false"></button>`).join("");
-let brandColor=COLORS[0];
 $("#sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;brandColor=b.dataset.c;applyBrand($("#bn").value,brandColor)});
 $("#bn").addEventListener("input",()=>applyBrand($("#bn").value,brandColor,true));
 $("#bn").addEventListener("change",()=>{applyBrand($("#bn").value,brandColor);render()});
 $("#brandbtn").addEventListener("click",()=>{const p=$("#pop");p.hidden=!p.hidden;$("#brandbtn").setAttribute("aria-expanded",!p.hidden);if(!p.hidden)$("#bn").focus()});
 $("#breset").addEventListener("click",()=>{$("#bn").value="";brandColor=COLORS[0];applyBrand("",brandColor);render()});
-$("#bcopy").addEventListener("click",()=>{const u=new URL(location.href);u.search="";u.hash="";const n=($("#bn").value||"").trim();if(n)u.searchParams.set("for",n);if(brandColor!==COLORS[0])u.searchParams.set("c",brandColor.slice(1));(navigator.clipboard?navigator.clipboard.writeText(u.toString()):Promise.reject()).then(()=>toast("Branded link copied")).catch(()=>toast(u.toString()))});
+$("#bcopy").addEventListener("click",()=>{const u=new URL(location.href);u.search="";u.hash="";const n=brandName();if(n)u.searchParams.set("for",n);if(brandColor!==COLORS[0])u.searchParams.set("c",brandColor.slice(1));(navigator.clipboard?navigator.clipboard.writeText(u.toString()):Promise.reject()).then(()=>toast("Branded link copied")).catch(()=>toast(u.toString()))});
 document.addEventListener("click",e=>{const p=$("#pop");if(!p.hidden&&!e.target.closest("#pop")&&!e.target.closest("#brandbtn")){p.hidden=true;$("#brandbtn").setAttribute("aria-expanded","false")}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#pop").hidden){$("#pop").hidden=true;$("#brandbtn").focus()}});
 
 /* ======================= live HMRC data ======================= */
-async function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))])}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))])}
 async function liveTariff(code){
- const r=await withTimeout(fetch("https://www.trade-tariff.service.gov.uk/api/v2/commodities/"+code),5000);
+ const r=await withTimeout(fetch("https://www.trade-tariff.service.gov.uk/api/v2/commodities/"+code),6000);
  if(r.status===404)return {found:false,src:"live"};
  if(!r.ok)throw new Error("http "+r.status);
- const j=await r.json(); const inc=j.included||[]; const by=(t,id)=>inc.find(x=>x.type===t&&x.id===id);
+ const j=await r.json(), inc=j.included||[], by=(t,id)=>inc.find(x=>x.type===t&&x.id===id);
  const rate=(mt,ga)=>{const m=inc.find(x=>x.type==="measure"&&x.attributes.import&&x.relationships.measure_type?.data?.id===mt&&x.relationships.geographical_area?.data?.id===ga);if(!m)return null;const de=by("duty_expression",m.relationships.duty_expression?.data?.id);const n=de?parseFloat(String(de.attributes.base||"").replace(/<[^>]+>/g,"")):NaN;return isNaN(n)?null:n};
- const tc=rate("103","1011"); if(tc===null)throw new Error("no rate");
+ const tc=rate("103","1011"); if(tc===null)throw new Error("no third-country rate");
  const snap=TARIFF[code]||{};
- return {found:true,src:"live",d:snap.d||String(j.data.attributes.formatted_description||"").replace(/<[^>]+>/g,""),tc,pref:{IN:rate("142","IN")??tc,EU:rate("142","1013")??tc}};
+ return {found:true,src:"live",d:snap.d||String(j.data.attributes.formatted_description||"").replace(/<[^>]+>/g,""),tc,pref:{IN:rate("142","IN"),EU:rate("142","1013")}};
+}
+async function ensureLive(code){
+ const c=digits(code); if(c.length!==10||c in LIVE.tariff||LIVE.pending[c])return;
+ LIVE.pending[c]=true;
+ try{LIVE.tariff[c]=await liveTariff(c);render()}catch(e){}finally{delete LIVE.pending[c]}
 }
 async function goLive(){
- if(LIVE.tried)return; LIVE.tried=true;
- const codes=new Set(); DATA.forEach(s=>{s.inv.lines.forEach(l=>codes.add(digits(l.code)));s.pl.codes.forEach(c=>codes.add(digits(c)))}); Object.keys(TARIFF).forEach(c=>codes.add(c));
+ const codes=new Set(Object.keys(TARIFF)); DATA.forEach(s=>{s.inv.lines.forEach(l=>codes.add(digits(l.code)));s.pl.codes.forEach(c=>codes.add(digits(c)))});
  try{
   const res=await Promise.all([...codes].filter(c=>c.length===10).map(async c=>[c,await liveTariff(c)]));
   res.forEach(([c,t])=>LIVE.tariff[c]=t);
-  try{const t=await withTimeout(fetch("https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/files/monthly_csv_2026-12.csv"),5000);if(t.ok){const csv=await t.text();const R={GBP:1};csv.split("\n").forEach(l=>{const p=l.split(",");if(p[2]&&/^(USD|EUR)$/.test(p[2]))R[p[2]]=parseFloat(p[3])});if(R.USD&&R.EUR)LIVE.rates=R}}catch(e){}
-  LIVE.ok=true; log("*","Commodity codes and duty rates re-checked live with HMRC's UK Trade Tariff","Shipment Desk"); render();
+  try{const t=await withTimeout(fetch("https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/files/monthly_csv_2026-12.csv"),6000);if(t.ok){const R={GBP:1};(await t.text()).split("\n").forEach(l=>{const p=l.split(",");if(/^(USD|EUR)$/.test(p[2]||""))R[p[2]]=parseFloat(p[3])});if(R.USD&&R.EUR)LIVE.rates=R}}catch(e){}
+  LIVE.ok=true; const n=new Date(); LIVE.at=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  log("*",`Commodity codes, duty rates and exchange rates re-checked live with HMRC's UK Trade Tariff (${LIVE.at} your time)`,"Shipment Desk"); render();
  }catch(e){LIVE.tariff={};LIVE.ok=false;render()}
 }
 
@@ -973,13 +1064,13 @@ if(qc&&/^[0-9a-fA-F]{6}$/.test(qc))brandColor="#"+qc;
 if(qn)$("#bn").value=qn;
 applyBrand(qn||"",brandColor,true);
 window.addEventListener("hashchange",()=>applyBrand($("#bn").value,brandColor,true));
-LOG.push({id:"BD-2422",time:"09:05",text:"3 documents received by email and read: invoice SS/26/0877, packing list, bill of lading HLCU2412018401",who:"Shipment Desk"});
-LOG.push({id:"BD-2417",time:"09:06",text:"3 documents received by email and read: invoice KT/EX/2026/1142, packing list, bill of lading MAEU241893012",who:"Shipment Desk"});
-LOG.push({id:"BD-2430",time:"09:07",text:"3 documents received by email and read: invoice VH-2026-1184, packing list, house bill FRT-HBL-26-0415",who:"Shipment Desk"});
+LOG.push({id:"BD-2422",time:"09:05",text:"Sample: invoice SS/26/0877, packing list and bill of lading HLCU2412018401 added to the shipment",who:"Shipment Desk"});
+LOG.push({id:"BD-2417",time:"09:06",text:"Sample: invoice KT/EX/2026/1142, packing list and bill of lading MAEU241893012 added to the shipment",who:"Shipment Desk"});
+LOG.push({id:"BD-2430",time:"09:07",text:"Sample: invoice VH-2026-1184, packing list and house bill FRT-HBL-26-0415 added to the shipment",who:"Shipment Desk"});
 DATA.forEach(s=>{const st=statusOf(s);LOG.unshift({id:s.id,time:"09:08",text:`Checks run: ${st.red} to fix, ${st.amb} to confirm`,who:"Shipment Desk"})});
 render();
-if("fetch" in window) setTimeout(goLive,300);
-window.__SD={DATA,run:()=>run(DATA[cur]),select,simulate,tariffOf,dutyPlan:()=>dutyPlan(DATA[cur]),LIVE,setTab,setView};
+if("fetch" in window)setTimeout(goLive,300);
+window.__SD={DATA,run:()=>run(DATA[cur]),select:k=>select(k,false),simulate,tariffOf,dutyPlan:()=>dutyPlan(DATA[cur]),LIVE,setTab,setView,num,brokerPack:()=>brokerPack(DATA[cur])};
 })();
 </script>
 </body>
