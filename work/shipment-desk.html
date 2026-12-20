@@ -1,437 +1,986 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Shipment Desk: a working demo prepared for BizDaftar</title>
-<meta name="claude:search" content="An interactive logistics demo: pick an import shipment, see its hand-offs from supplier to warehouse, and watch eleven paperwork checks compare the invoice, packing list and bill of lading. Edit any field and the checks, a supplier email and a WhatsApp-style customer chat update. Dark header, light working area, red, amber and green results.">
-<meta name="description" content="One connected view of a shipment: hand-offs, paperwork checks in code, a supplier email and a WhatsApp-style assistant that answers only from the shipment record. Invented data.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipment Desk: catch paperwork problems before the ship docks</title>
+<meta name="description" content="A working demo: invoice, packing list and bill of lading checked against each other and against the UK Trade Tariff, with who fixes what and the duty at stake.">
+<meta name="claude:search" content="Shipment Desk demo for UK freight forwarders">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0B1220;--night2:#141E33;--line:#DCE3EF;--paper:#F7F7F4;--card:#fff;--g:#14171E;--mut:#5D6371;--ink:#233F94;--blue:#4C6FFF;--hi:#FFE45C;--red:#C8352B;--redbg:#FDECEA;--amb:#9A6A00;--ambbg:#FFF3CC;--grn:#1D7349;--grnbg:#E5F4EC;--r:10px}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --canvas:#EEF1F5; --surface:#FFFFFF; --paper:#FCFCFA; --ink:#121821; --ink2:#384150; --muted:#5D6776; --faint:#8A93A1;
+ --line:#DCE1E8; --line2:#E9EDF2;
+ --brand:#0B4DA2; --brand-ink:#FFFFFF; --brand-soft:#E6EEF9;
+ --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B1;
+ --amb:#8A5300; --amb-soft:#FFF4DB; --amb-line:#F2CF7F;
+ --grn:#17663F; --grn-soft:#E7F5EC; --grn-line:#A9D8BC;
+ --r:10px; --r-sm:7px;
+ --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 1px rgba(16,24,40,.04);
+ --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--g);font-size:15px;line-height:1.5}
-button,input,select{font:inherit;color:inherit}
-a{color:var(--ink)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1420px;margin:0 auto;padding:0 20px}
-/* top */
-.top{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.top::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(140,165,255,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(140,165,255,.07) 1px,transparent 1px) 0 0/28px 28px;pointer-events:none}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;position:relative;font-size:13px;color:#8E9AB5;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-variation-settings:"wdth" 110}
-.brand i{width:22px;height:22px;border-radius:6px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:12px}
-.hero{position:relative;padding:12px 0 22px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:end}
-.kick{font-size:13px;font-weight:700;color:#9FB4FF;display:flex;gap:8px;align-items:center}
-.kick::before{content:"";width:22px;height:2px;background:currentColor}
-h1{font-size:clamp(28px,3.4vw,42px);line-height:.98;font-weight:800;font-variation-settings:"wdth" 116;letter-spacing:-.025em;margin-top:12px}
-h1 em{font-style:normal;color:var(--hi)}
-.lede{color:#B9C4DB;margin-top:14px;max-width:560px;font-size:16px}
-.quote{border-left:3px solid var(--hi);padding:4px 0 4px 14px;color:#DDE5F7;font-size:14.5px}
-.quote span{display:block;color:#8E9AB5;font-size:12.5px;margin-top:6px}
-.how{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.how span{font-size:12.5px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;color:#DDE5F7}
-/* layout */
-main{padding:22px 0 40px}
-.grid{display:grid;grid-template-columns:270px 1fr 360px;gap:16px;align-items:start}
-.panel{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px #E2E6EE,0 8px 22px -16px rgba(20,23,30,.25)}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;gap:8px}
-.ph h2{font-size:14px;font-weight:750;font-variation-settings:"wdth" 105}
-.ph small{font-size:12px;color:var(--mut)}
-/* shipments */
-.ships{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
-.ship{all:unset;cursor:pointer;display:block;padding:11px 12px;border-radius:8px;border:1px solid transparent}
-.ship:hover{background:#F3F5FA}
-.ship[aria-pressed=true]{background:#EEF2FF;border-color:#C9D5FF}
-.ship .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ship b{font-size:14px}
-.ship .rt{font-size:12.5px;color:var(--mut);margin-top:2px}
-.pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}
-/* timeline */
-.tl{padding:4px 16px 16px;list-style:none}
-.tl li{position:relative;padding:0 0 14px 26px}
-.tl li::before{content:"";position:absolute;left:7px;top:16px;bottom:-2px;width:2px;background:var(--line)}
-.tl li:last-child::before{display:none}
-.tl .dot{position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;border:2px solid #C9D0DC;background:#fff}
-.tl .done .dot{background:var(--grn);border-color:var(--grn)}
-.tl .now .dot{background:var(--hi);border-color:#E1C400;box-shadow:0 0 0 4px rgba(255,228,92,.35)}
-.tl .held .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(200,53,43,.18)}
-.tl b{font-size:13.5px;display:block}
-.tl span{font-size:12.5px;color:var(--mut)}
-.tl .own{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#fff;background:var(--g);border-radius:4px;padding:1px 6px}
-/* docs */
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 14px 14px}
-.doc{border:1px solid var(--line);border-radius:8px;padding:11px 11px 6px;background:#FCFCFB;min-width:0}
-.doc h3{font-size:13.5px;font-weight:750;line-height:1.2}
-.doc h3 span{display:block;font-weight:500;color:var(--mut);font-size:11.5px;margin-top:2px}
-.f{display:block;margin-top:8px}
-.f label{display:block;font-size:11px;color:var(--mut);font-weight:600}
-.f input{width:calc(100% + 5px);border:1px solid transparent;background:transparent;border-radius:5px;padding:3px 5px;margin-left:-5px;font-size:13px;font-variant-numeric:tabular-nums;min-width:0}
-.f input:hover{border-color:var(--line);background:#fff}
-.f input:focus{border-color:var(--blue);background:#fff;outline:none}
-.f.flag-red input{background:var(--redbg);box-shadow:inset 3px 0 0 var(--red)}
-.f.flag-amb input{background:var(--ambbg);box-shadow:inset 3px 0 0 #E1A500}
-.f.glow input{outline:2px solid var(--blue);outline-offset:1px}
-.lines{margin-top:9px;border-top:1px dashed var(--line);padding-top:6px}
-.lines .ln{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
-.edit-note{font-size:12px;color:var(--mut);padding:0 16px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.edit-note kbd{font-family:inherit;font-size:11px;background:#F0F2F6;border:1px solid var(--line);border-radius:4px;padding:0 5px}
-.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:10px 15px}
-.btn:hover{background:#000}
-.btn.ghost{background:transparent;color:var(--g);box-shadow:inset 0 0 0 1px #C9D0DC}
-.btn.ghost:hover{background:#F3F5FA}
-.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-/* checks */
-.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
-.tab{all:unset;cursor:pointer;font-size:13.5px;font-weight:650;padding:10px 8px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab[aria-selected=true]{color:var(--g);border-color:var(--g)}
-.tab:focus-visible{outline:2px solid var(--blue)}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 15px/1.5 var(--font);font-feature-settings:"tnum" 1}
+button,input{font:inherit;color:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.id{font-family:var(--mono);font-size:.93em;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1480px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.mark b{font-size:16px;font-weight:600;white-space:nowrap}
+.mark .for{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today{margin-left:auto;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.today b{color:var(--ink2);font-weight:500}
+.bar-act{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#B9C2CF;background:#FAFBFC}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--brand)}
+.btn.small{min-height:30px;padding:4px 10px;font-size:13px}
+.btn.link{border:0;background:none;padding:0;min-height:0;color:var(--brand);font-weight:500}
+
+/* ---------- intro ---------- */
+.intro{max-width:1480px;margin:0 auto;padding:26px 20px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.intro h1{margin:0;font-size:clamp(26px,3.1vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:20ch}
+.intro p{margin:10px 0 0;color:var(--ink2);font-size:16px;max-width:68ch}
+.intro .note{font-size:13px;color:var(--muted);max-width:34ch;text-align:right}
+
+/* ---------- app frame ---------- */
+.app{max-width:1480px;margin:0 auto;padding:0 20px 28px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* rail */
+.rail{position:sticky;top:66px}
+.rail-h{padding:14px 16px 10px;border-bottom:1px solid var(--line2)}
+.rail-h h2{margin:0;font-size:15px;font-weight:600}
+.rail-h p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ships{list-style:none;margin:0;padding:8px}
+.ship{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:11px 12px;cursor:pointer}
+.ship:hover{background:#F6F8FA}
+.ship[aria-current="true"]{background:var(--brand-soft);border-color:#BFD2EE}
+.ship-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ship-top b{font-weight:600;font-size:14.5px}
+.ship-t{font-size:14px;color:var(--ink2);margin-top:2px}
+.ship-m{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.amb{background:var(--amb-soft);color:var(--amb)}
+.pill.grn{background:var(--grn-soft);color:var(--grn)}
+.pill.gry{background:#EEF1F4;color:var(--ink2)}
+.rail-f{border-top:1px solid var(--line2);padding:12px 16px;font-size:12.5px;color:var(--muted)}
+.rail-f kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;color:var(--ink2)}
+
+/* shipment head */
+.head{padding:18px 20px 16px}
+.head-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.head h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.head .route{color:var(--ink2);font-size:15px}
+.head .meta{color:var(--muted);font-size:13.5px;margin-top:3px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.key{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:#FBFCFD}
+.key .v{font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.key .l{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.key .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.key.red{border-color:var(--red-line);background:var(--red-soft)} .key.red .v{color:var(--red)}
+.key.amb{border-color:var(--amb-line);background:var(--amb-soft)} .key.amb .v{color:var(--amb)}
+.key.grn{border-color:var(--grn-line);background:var(--grn-soft)} .key.grn .v{color:var(--grn)}
+.key input{width:64px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;background:#fff}
+
+/* stepper */
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.step{position:relative;padding-top:24px;padding-right:10px}
+.step:before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--line)}
+.step:first-child:before{left:8px}
+.step:last-child:before{right:auto;width:8px}
+.step.done:before{background:var(--grn)}
+.dot{position:absolute;top:1px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+.step.done .dot{background:var(--grn);border-color:var(--grn)}
+.step.done .dot:after{content:"";width:6px;height:3px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.step.now .dot{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.step.now .dot:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.step.held .dot{border-color:var(--red);background:var(--red)}
+.step.held .dot:after{content:"!";color:#fff;font-size:11px;font-weight:700;line-height:1}
+.step.ready .dot{border-color:var(--grn)}
+.step b{display:block;font-size:13.5px;font-weight:600}
+.step span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.step.held span{color:var(--red)}
+
+/* work area */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;margin-top:16px;align-items:start}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.sec-h h3{margin:0;font-size:15px;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:#F5F7F9}
+.seg button{border:0;background:none;padding:4px 11px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+
+/* compare table */
+.cmp-wrap{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+.cmp th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);background:#FAFBFC;white-space:nowrap}
+.cmp th small{display:block;font-weight:400;color:var(--faint)}
+.cmp td{padding:5px 6px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.cmp tr.grp td{background:#F7F9FB;font-size:12.5px;font-weight:600;color:var(--ink2);padding:7px 10px}
+.cmp td.f{color:var(--ink2);font-size:13px;width:128px;padding-left:12px}
+.cmp td.st{width:84px;white-space:nowrap}
+.cmp td.na{color:#C3C9D2;font-size:13px;padding-left:12px}
+.cell{display:block;width:100%;min-width:80px;border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.cell:hover{border-color:var(--line)}
+.cell:focus{border-color:var(--brand);background:#fff;outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.cell.id{font-family:var(--mono);font-size:12.5px;min-width:118px}
+.cell.bad{background:var(--red-soft);border-color:var(--red-line)}
+.cell.warn{background:var(--amb-soft);border-color:var(--amb-line)}
+.cell.empty::placeholder{color:var(--red);font-style:italic}
+.cell.pulse{animation:pulse 1.4s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,77,162,.55)}100%{box-shadow:0 0 0 10px rgba(11,77,162,0)}}
+.sum{font-size:12px;color:var(--muted);padding:0 7px}
+.ne{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600}
+.ne.red{color:var(--red)} .ne.amb{color:var(--amb)} .ne.grn{color:var(--grn)}
+.ne i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+.ne.red i{background:var(--red);color:#fff} .ne.amb i{background:#E5A11A;color:#fff} .ne.grn i{background:var(--grn-soft);color:var(--grn)}
+.tariff{font-size:12px;color:var(--muted);display:block;padding:2px 7px 0;line-height:1.3}
+.tariff.bad{color:var(--red)}
+.cmp-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+
+/* paper docs */
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px 16px;background:#F4F6F8}
+.paper{background:var(--paper);border:1px solid #E2E4E0;border-radius:4px;box-shadow:0 1px 0 #E2E4E0,0 8px 18px -12px rgba(16,24,40,.25);padding:14px 14px 16px;font-size:12.5px;min-width:0}
+.paper h4{margin:0;font-size:11.5px;letter-spacing:.08em;font-weight:700;color:var(--ink2)}
+.paper .by{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
+.paper dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.paper dt{color:var(--muted)}
+.paper dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.paper dd.id{font-size:11.5px;overflow-wrap:normal;white-space:nowrap}
+.paper .lines{margin-top:10px;border-top:1px dashed #D5D8D2;padding-top:8px}
+.paper .ln{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.mk{border-radius:3px;padding:0 3px}
+.mk.bad{background:#FBD3CF;box-shadow:inset 0 -2px 0 var(--red)}
+.mk.warn{background:#FFE7AE;box-shadow:inset 0 -2px 0 #D89A12}
+.mk.miss{background:#FBD3CF;color:var(--red);font-style:italic}
+
+/* side panel */
+.tabs{display:flex;border-bottom:1px solid var(--line2);padding:0 8px;overflow-x:auto}
+.tab{border:0;background:none;padding:12px 10px 10px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.tab .c{font-size:12px;background:#EEF1F4;color:var(--ink2);border-radius:99px;padding:0 6px;margin-left:4px}
+.tab .c.red{background:var(--red-soft);color:var(--red)}
 .pane{padding:14px 16px 16px}
-.verdict{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px}
-.verdict.red{background:var(--redbg)}.verdict.amb{background:var(--ambbg)}.verdict.grn{background:var(--grnbg)}
-.verdict b{font-size:22px;font-weight:800;font-variation-settings:"wdth" 112;line-height:1}
-.verdict .vt{font-size:13px}
-.verdict .vt strong{display:block;font-size:14px}
-.meta{font-size:12px;color:var(--mut);margin:8px 0 6px;display:flex;justify-content:space-between;gap:8px}
-.ck{list-style:none}
-.ck li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:9px 4px;border-bottom:1px solid #EEF0F4;cursor:default;border-radius:6px}
-.ck li:hover,.ck li:focus-within{background:#F6F8FC}
-.ck .tag{font-size:10.5px;font-weight:800;text-align:center;border-radius:4px;padding:3px 0;height:fit-content;letter-spacing:.02em}
-.ck .t-red{background:var(--red);color:#fff}.ck .t-amb{background:#E1A500;color:#2B1E00}.ck .t-grn{background:var(--grnbg);color:var(--grn)}
-.ck b{font-size:13.5px;display:block}
-.ck span{font-size:12.5px;color:#3b4252}
-.ck li.fresh{animation:fresh .9s ease}
-@keyframes fresh{from{background:#FFF8C7}to{background:transparent}}
-.mail{width:100%;min-height:270px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;background:#FCFCFB}
-.row2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-/* chat */
-.chat{background:#EFEAE2;border-radius:8px;padding:12px;height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:86%;padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.42;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.msg.in{background:#fff;align-self:flex-start}
-.msg.out{background:#D9FDD3;align-self:flex-end}
-.msg.hand{background:#FFF3CC}
-.msg small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{all:unset;cursor:pointer;font-size:12.5px;border:1px solid #C9D0DC;border-radius:999px;padding:5px 10px;background:#fff}
-.chip:hover{border-color:var(--g)}
-.chip:focus-visible{outline:2px solid var(--blue)}
-.ask{display:flex;gap:6px;margin-top:8px}
-.ask input{flex:1;border:1px solid #C9D0DC;border-radius:999px;padding:8px 12px;font-size:13.5px;min-width:0}
-.rule{font-size:12px;color:var(--mut);margin-top:8px}
-/* bottom */
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--g);margin-top:28px}
-.why div{padding:14px 16px 0 0}.why div+div{padding-left:16px;border-left:1px solid var(--line)}
-.why b{font-size:15px;display:block;margin-bottom:3px}
-.why p{font-size:13.5px;color:#3b4252}
-.cta{margin-top:28px;background:var(--night);color:#fff;border-radius:12px;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-.cta h3{font-size:22px;font-weight:800;font-variation-settings:"wdth" 112;line-height:1.1}
-.cta p{color:#B9C4DB;font-size:14px;margin-top:6px;max-width:640px}
-.cta .btn{background:var(--hi);color:#1a1a1a}
-foot{display:block}
-.fine{font-size:12px;color:var(--mut);padding:18px 0 30px;line-height:1.6}
-.f input.pulse{animation:pulse 1.2s ease 2}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(76,111,255,0)}50%{box-shadow:0 0 0 5px rgba(76,111,255,.35)}}
-.ck li{cursor:pointer}
-.who{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--g);background:#EEF0F4;border-radius:4px;padding:1px 6px}
-.why-line{display:block;font-size:12px;color:var(--red);margin-top:2px}
-.passed{margin-top:6px}
-.passed summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--grn);padding:8px 4px;list-style:none}
-.passed summary::-webkit-details-marker{display:none}
-.passed summary::before{content:"+ ";}
-.passed[open] summary::before{content:"− ";}
-.fixbar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.btn.sim{background:var(--grn)}
-.btn.sim:hover{background:#155c39}
-.jump{display:none}
-body.clean .bar span,body.clean .cta,body.clean .credit,body.clean .brand{display:none}
-@media (max-width:1360px){.grid{grid-template-columns:300px 1fr}.col-left{grid-column:1;grid-row:1}.col-right{grid-column:2;grid-row:1}.col-docs{grid-column:1/-1;grid-row:2}}
-@media (max-width:1100px){.why{grid-template-columns:1fr 1fr}.why div:nth-child(3){padding-left:0;border-left:0}}
-@media (max-width:760px){.hero{grid-template-columns:1fr;gap:18px}.grid{grid-template-columns:1fr}.col-left{display:contents}.p-ships{order:1}.col-right{order:2}.col-docs{order:3}.p-tl{order:4}.col-left,.col-right,.col-docs{grid-column:1;grid-row:auto}.jump{display:flex;position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:10px 14px;gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;border-radius:0 0 10px 10px}.jump a{color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px}.docs{grid-template-columns:1fr}.why{grid-template-columns:1fr}.why div{padding-left:0!important;border-left:0!important;padding-top:12px}.chat{height:260px}}
+.verdict{border-radius:var(--r-sm);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.verdict.red{background:var(--red-soft);border:1px solid var(--red-line)}
+.verdict.amb{background:var(--amb-soft);border:1px solid var(--amb-line)}
+.verdict.grn{background:var(--grn-soft);border:1px solid var(--grn-line)}
+.verdict b{display:block;font-size:15px}
+.verdict span{font-size:13.5px;color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.issues{list-style:none;margin:10px 0 0;padding:0}
+.issue{border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;margin-top:8px;cursor:pointer;background:#fff;transition:border-color .15s}
+.issue:hover{border-color:#B9C2CF}
+.issue.sel{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.issue.red{border-left:3px solid var(--red)} .issue.amb{border-left:3px solid #E5A11A}
+.issue-t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.issue-t b{font-size:14.5px;font-weight:600;line-height:1.3}
+.issue p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
+.who{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:7px;font-size:13px}
+.who .o{font-weight:600;color:var(--ink)}
+.who .n{color:var(--ink2)}
+.why{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.why a{font-size:12.5px}
+.passed{margin-top:14px;border-top:1px solid var(--line2);padding-top:10px}
+.passed summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2)}
+.passed ul{list-style:none;margin:8px 0 0;padding:0}
+.passed li{display:flex;gap:8px;font-size:13px;color:var(--ink2);padding:4px 0}
+.passed li i{font-style:normal;color:var(--grn);font-weight:700}
+.limits{margin-top:10px;font-size:12.5px;color:var(--muted);background:#F7F9FB;border-radius:6px;padding:8px 10px}
+.fixed-flash{animation:flash 1.2s ease-out 1}
+@keyframes flash{0%{background:var(--grn-soft)}100%{background:transparent}}
+
+/* duty */
+.duty{width:100%;border-collapse:collapse;font-size:14px}
+.duty td{padding:7px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+.duty td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.duty tr.tot td{font-weight:600;border-bottom:0;padding-top:10px}
+.duty small{display:block;color:var(--muted);font-size:12px}
+.duty input{width:92px;text-align:right;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-variant-numeric:tabular-nums}
+.stake{margin-top:12px;border-radius:var(--r-sm);padding:12px 14px;background:var(--amb-soft);border:1px solid var(--amb-line)}
+.stake.ok{background:var(--grn-soft);border-color:var(--grn-line)}
+.stake b{font-size:15px}
+.stake p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
+.src{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink2);background:#F1F4F7;border-radius:99px;padding:2px 9px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.live.on i{background:#1F9D57}
+
+/* messages */
+.mail{border:1px solid var(--line);border-radius:var(--r-sm);font-size:13.5px;background:#fff}
+.mail .h{padding:9px 12px;border-bottom:1px solid var(--line2);color:var(--muted);font-size:12.5px;line-height:1.6}
+.mail .h b{color:var(--ink);font-weight:500}
+.mail .b{padding:12px;white-space:pre-wrap;line-height:1.55;max-height:340px;overflow:auto}
+.chat{background:#EFEAE2;border-radius:var(--r-sm);padding:12px;height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:84%;padding:7px 10px;border-radius:9px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bub.me{align-self:flex-end;background:#D9FDD3}
+.bub.bot{align-self:flex-start;background:#fff}
+.bub small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:13px;cursor:pointer}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.rule{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+
+/* activity */
+.log{list-style:none;margin:0;padding:0;font-size:13.5px}
+.log li{display:grid;grid-template-columns:46px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px;padding-top:1px}
+.log .w{color:var(--muted);font-size:12.5px}
+
+/* pilot / footer */
+.pilot{max-width:1480px;margin:0 auto 18px;padding:0 20px}
+.pilot-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:22px 24px;align-items:center}
+.pilot h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.pilot p{margin:8px 0 0;color:var(--ink2);font-size:14.5px}
+.pilot ol{margin:0;padding-left:20px;color:var(--ink2);font-size:14px}
+.pilot ol li{margin:3px 0}
+.pilot .mailto{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.fine{max-width:1480px;margin:0 auto;padding:0 20px 34px;font-size:12.5px;color:var(--muted)}
+.fine p{margin:4px 0;max-width:120ch}
+
+/* popover */
+.pop{position:absolute;right:20px;top:58px;width:320px;padding:14px;z-index:40}
+.pop h4{margin:0 0 4px;font-size:14.5px}
+.pop p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.pop input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.sw{display:flex;gap:8px;margin:10px 0}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13.5px;padding:9px 14px;border-radius:8px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+/* mobile switcher */
+.mtabs{display:none}
+
+@media (max-width:1240px){ .work{grid-template-columns:minmax(0,1fr)} .papers{grid-template-columns:1fr 1fr} }
+@media (max-width:980px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .rail{position:static}
+ .ships{display:flex;gap:8px;overflow-x:auto;padding:8px}
+ .ship{min-width:230px;border-color:var(--line)}
+ .rail-f{display:none}
+ .intro{grid-template-columns:1fr}
+ .intro .note{text-align:left}
+ .today{display:none}
+ .pilot-in{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .bar-in{padding:8px 12px;gap:8px}
+ .bar-act .hide-s{display:none}
+ .mark .for{display:none}
+ .intro{padding:16px 12px 10px}
+ .intro p,.intro .note{display:none}
+ .intro h1{font-size:24px}
+ .app,.pilot,.fine{padding-left:12px;padding-right:12px}
+ .head{padding:14px}
+ .keys{grid-template-columns:1fr 1fr;gap:8px}
+ .keys .key:first-child{grid-column:1/-1}
+ .key .v{font-size:22px}
+ .steps{grid-template-columns:1fr;gap:0}
+ .step{padding:0 0 12px 26px}
+ .step:before{top:16px;left:7px;right:auto;width:2px;height:100%}
+ .step:last-child:before{display:none}
+ .step:first-child:before{left:7px}
+ .dot{top:2px}
+ .papers{grid-template-columns:1fr}
+ .mtabs{display:flex;position:sticky;top:51px;z-index:20;background:var(--canvas);padding:8px 0;gap:6px;overflow-x:auto}
+ .mtabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:500;min-height:36px}
+ .mtabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+ .work{margin-top:0}
+ .work.m-issues #docsec{display:none}
+ .work.m-docs #side{display:none}
+ table.cmp{min-width:560px}
+ .pop{left:12px;right:12px;width:auto}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* white-label clean mode */
+body.clean .credit{display:none}
+
+/* print: the pre-arrival report */
+@media print{
+ body{background:#fff;font-size:12px}
+ .bar,.intro,.rail,.mtabs,.tabs,.acts,.cmp-foot,.pilot,.ask,.chips,#docsec,.seg,.pop,.toast,.passed summary{display:none!important}
+ .app{display:block;padding:0}
+ .card{box-shadow:none;border:0}
+ .work{display:block}
+ .pane{display:block!important;padding:0 0 10px}
+ .pane[data-print="no"]{display:none!important}
+ .issue{break-inside:avoid}
+ .printhead{display:block!important;margin-bottom:10px}
+ .fine{padding:0}
+}
+.printhead{display:none}
 </style>
 </head>
 <body>
-<header class="top">
- <div class="wrap">
-  <div class="bar"><div class="brand"><i>P</i>Parshwa Panchiwala</div><span>A working demo prepared for BizDaftar · invented shipments, real checks in code</span></div>
-  <div class="hero">
-   <div>
-    <p class="kick">Shipment Desk</p>
-    <h1>One view of every shipment: hand-offs, paperwork and <em>what to fix next.</em></h1>
-    <p class="lede">Pick a shipment. Every document is compared with the others in your browser, so mistakes surface before customs does. Change any number in the documents and watch the checks update.</p>
-   </div>
-   <div>
-    <p class="quote">"The fix isn't working harder. It's giving every shipment one connected view of tracking, paper work and hand-offs."<span>BizDaftar UK on LinkedIn, December 2026. This demo is one way to build it.</span></p>
-    <div class="how"><span>Up to 14 checks, run in code</span><span>No AI guessing on numbers</span><span>Nothing sent without a person</span></div>
-   </div>
+
+<header class="bar">
+ <div class="bar-in">
+  <div class="mark"><span class="logo" id="logo" aria-hidden="true">S</span><b id="bname">Shipment Desk</b><span class="for" id="bfor">sample workspace</span></div>
+  <div class="today">Today in this demo: <b>Mon 21 Dec 2026</b></div>
+  <div class="bar-act">
+   <button class="btn hide-s" id="brandbtn" type="button" aria-expanded="false" aria-controls="pop">Show as your company</button>
+   <button class="btn hide-s" id="printbtn" type="button">Pre-arrival report</button>
+   <a class="btn primary" href="#pilot">Try it on real shipments</a>
+  </div>
+ </div>
+ <div class="card pop" id="pop" hidden role="dialog" aria-labelledby="pop-h">
+  <h4 id="pop-h">Show it under a forwarder's name</h4>
+  <p>Type the company you're showing it to. Their name and colour replace ours, and the builder credit disappears.</p>
+  <label class="sr" for="bn">Company name</label>
+  <input type="text" id="bn" placeholder="e.g. Tay Freight" maxlength="40" autocomplete="off">
+  <div class="sw" id="sw" role="group" aria-label="Brand colour"></div>
+  <div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+   <button class="btn small" id="bcopy" type="button">Copy branded link</button>
+   <button class="btn small link" id="breset" type="button">Reset</button>
   </div>
  </div>
 </header>
 
-<div class="jump" id="jump"><span id="jump-t"></span><a href="#results">See checks</a></div>
-<main class="wrap">
- <div class="grid">
-  <!-- LEFT: shipments + hand-offs -->
-  <div class="col-left">
-   <section class="panel p-ships" aria-labelledby="h-ships">
-    <div class="ph"><h2 id="h-ships">Shipments</h2><small>3 open</small></div>
-    <div class="ships" id="ships"></div>
-   </section>
-   <section class="panel p-tl" style="margin-top:14px" aria-labelledby="h-tl">
-    <div class="ph"><h2 id="h-tl">Hand-offs</h2><small id="tl-ref"></small></div>
-    <ol class="tl" id="tl"></ol>
-   </section>
+<section class="intro">
+ <div>
+  <h1>Catch paperwork problems before the ship docks.</h1>
+  <p>The invoice, packing list and bill of lading are checked against each other and against HMRC's UK Trade Tariff. You see what's wrong, who has to fix it and what it could cost, while the goods are still at sea.</p>
+ </div>
+ <p class="note">Sample data: the companies, people and shipments are invented. Tariff and exchange rates come from HMRC.</p>
+</section>
+
+<div class="app">
+ <aside class="card rail" aria-labelledby="rail-h">
+  <div class="rail-h"><h2 id="rail-h">Shipments</h2><p id="rail-sum"></p></div>
+  <ul class="ships" id="ships"></ul>
+  <div class="rail-f">Shortcuts: <kbd>1</kbd>–<kbd>3</kbd> shipments, <kbd>J</kbd>/<kbd>K</kbd> issues, <kbd>P</kbd> report.</div>
+ </aside>
+
+ <main>
+  <div class="printhead" id="printhead"></div>
+  <section class="card head" aria-labelledby="sh-title">
+   <div class="head-row"><h2 id="sh-title"></h2><span class="route" id="sh-route"></span></div>
+   <div class="meta" id="sh-meta"></div>
+   <div class="keys" id="keys"></div>
+   <ol class="steps" id="steps" aria-label="Hand-offs"></ol>
+  </section>
+
+  <div class="mtabs" id="mtabs" role="group" aria-label="View">
+   <button type="button" data-m="issues" aria-pressed="true">What to fix</button>
+   <button type="button" data-m="docs" aria-pressed="false">Documents</button>
   </div>
 
-  <!-- MIDDLE: documents -->
-  <section class="panel col-docs" aria-labelledby="h-docs">
-   <div class="ph"><h2 id="h-docs">Documents</h2><small id="doc-sub"></small></div>
-   <div class="docs" id="docs"></div>
-   <div class="edit-note"><span>Try it: change a weight or a package count, or clear the EORI number. Tap a result to jump to its field.</span><button class="btn ghost" id="reset" type="button">Reset this shipment</button></div>
-  </section>
+  <div class="work m-issues" id="work">
+   <section class="card" id="docsec" aria-labelledby="docs-h">
+    <div class="sec-h">
+     <h3 id="docs-h">Documents, field by field</h3>
+     <div class="seg" role="group" aria-label="Document view"><button type="button" id="v-cmp" aria-pressed="true">Compare</button><button type="button" id="v-pap" aria-pressed="false">As received</button></div>
+    </div>
+    <div id="cmpview"><div class="cmp-wrap"><table class="cmp" id="cmp"></table></div></div>
+    <div id="papview" hidden><div class="papers" id="papers"></div></div>
+    <div class="cmp-foot"><span>Every value is editable. Change a weight, clear a code or fix a total and the checks re-run as you type.</span><button class="btn small" id="reset" type="button">Reset this shipment</button></div>
+   </section>
 
-  <!-- RIGHT: checks / email / chat -->
-  <section class="panel col-right" aria-label="Results" id="results">
-   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" aria-controls="pane-ck" id="tab-ck">Pre-check</button>
-    <button class="tab" role="tab" aria-selected="false" aria-controls="pane-mail" id="tab-mail">Supplier email</button>
-    <button class="tab" role="tab" aria-selected="false" aria-controls="pane-chat" id="tab-chat">Customer chat</button>
-   </div>
-   <div class="pane" role="tabpanel" id="pane-ck" aria-labelledby="tab-ck">
-    <div class="verdict" id="verdict"></div>
-    <div class="meta"><span id="ck-meta"></span></div>
-    <ul class="ck" id="ck" aria-live="polite"></ul>
-    <details class="passed" id="passed"><summary id="passed-s"></summary><ul class="ck" id="ck-ok"></ul></details>
-    <div class="fixbar"><button class="btn sim" id="sim" type="button">Simulate the supplier's corrected documents</button></div>
-   </div>
-   <div class="pane" role="tabpanel" id="pane-mail" aria-labelledby="tab-mail" hidden>
-    <p class="rule" style="margin:0 0 8px">Drafted from the failed checks only. A person reviews it and presses send.</p>
-    <div class="mail" id="mail" tabindex="0"></div>
-    <div class="row2"><button class="btn" id="copy" type="button">Copy email</button><span class="rule" id="copied" aria-live="polite"></span></div>
-   </div>
-   <div class="pane" role="tabpanel" id="pane-chat" aria-labelledby="tab-chat" hidden>
-    <div class="chat" id="chat" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
-    <form class="ask" id="askf"><input id="ask" placeholder="Ask about this shipment" aria-label="Ask about this shipment" autocomplete="off"><button class="btn" type="submit">Send</button></form>
-    <p class="rule">Answers come only from the shipment record. Anything else, like duty amounts or promises, goes to a person.</p>
-   </div>
-  </section>
+   <section class="card" id="side" aria-label="Results">
+    <div class="tabs" role="tablist" aria-label="Results">
+     <button class="tab" role="tab" id="t-fix" aria-controls="p-fix" aria-selected="true">To fix<span class="c" id="c-fix"></span></button>
+     <button class="tab" role="tab" id="t-duty" aria-controls="p-duty" aria-selected="false" tabindex="-1">Duty and VAT</button>
+     <button class="tab" role="tab" id="t-msg" aria-controls="p-msg" aria-selected="false" tabindex="-1">Messages</button>
+     <button class="tab" role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Activity</button>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-fix" aria-labelledby="t-fix">
+     <div class="verdict" id="verdict"></div>
+     <div class="acts" id="acts"></div>
+     <ul class="issues" id="issues" aria-live="polite"></ul>
+     <details class="passed" id="passed"><summary id="passed-s"></summary><ul id="passed-l"></ul></details>
+     <p class="limits">Not checked here: whether a code is the right one for the goods, the final customs value, or whether CDS will accept the declaration. The customs broker decides those.</p>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-duty" aria-labelledby="t-duty" hidden>
+     <table class="duty" id="duty"></table>
+     <div id="stake"></div>
+     <p class="src" id="dsrc"></p>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-msg" aria-labelledby="t-msg" hidden data-print="no">
+     <div class="seg" role="group" aria-label="Message type" id="msgseg"></div>
+     <div id="msgbody" style="margin-top:12px"></div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-log" aria-labelledby="t-log" hidden data-print="no">
+     <ul class="log" id="log"></ul>
+    </div>
+   </section>
+  </div>
+ </main>
+</div>
+
+<section class="pilot" id="pilot" aria-labelledby="pilot-h">
+ <div class="card pilot-in">
+  <div>
+   <h3 id="pilot-h">See it on a forwarder's real paperwork</h3>
+   <p>After a short call, send 3 to 5 past shipments with personal data removed. Within 48 hours this desk runs on those documents, under the forwarder's own name. Then a paid one-month pilot on live shipments, judged on the issues it catches.</p>
+   <div class="mailto credit"><a class="btn primary" href="mailto:parshwapanchiwala@gmail.com?subject=Shipment%20Desk%20on%20real%20shipments">Email Parshwa</a><span>parshwapanchiwala@gmail.com</span></div>
+  </div>
+  <ol>
+   <li>Documents arrive by email or upload, as they do today.</li>
+   <li>Checks run in rules you can read, so the same documents always give the same result.</li>
+   <li>People approve every message. The broker still classifies, values and declares.</li>
+   <li>Sample documents are used only for the demo and deleted afterwards. An NDA can be signed first.</li>
+  </ol>
  </div>
+</section>
 
- <div class="why">
-  <div><b>Checks in code</b><p>Weights, counts, totals, codes and names are compared by rules, not guessed by AI, so the same documents always give the same result.</p></div>
-  <div><b>Who fixes what</b><p>Every issue names who must fix it and what happens next, across supplier, forwarder, carrier, customs and warehouse.</p></div>
-  <div><b>People stay in charge</b><p>The tool flags and drafts. The broker decides and declares. It does not file declarations, decide customs value or give customs advice.</p></div>
-  <div><b>Fits what they use</b><p>Documents can arrive by email or upload; results can go to the forwarder's existing system or a weekly sheet.</p></div>
- </div>
+<footer class="fine">
+ <p>All companies, people, shipments, freight costs and document numbers on this page are invented. Commodity codes, duty rates and the UK–India and EU–UK preference rates were taken from HMRC's UK Trade Tariff on 21 Dec 2026 and are re-checked live when the page can reach it. Exchange rates are HMRC's monthly rates for December 2026. Estimates on this page are for planning only and are not customs advice.</p>
+ <p class="credit">Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></p>
+</footer>
 
- <div class="cta">
-  <div><h3>Want this on a real forwarder's shipments?</h3><p>After a short discovery call, send 3 to 5 past shipments with personal data removed. Within 48 hours you get this demo running on their own documents, free, then a one-month paid pilot on live paperwork.</p></div>
-  <div style="text-align:right"><a class="btn" href="mailto:parshwapanchiwala@gmail.com?subject=Shipment%20Desk%20for%20a%20forwarder">Email Parshwa</a><div style="font-size:13px;color:#B9C4DB;margin-top:8px">parshwapanchiwala@gmail.com</div></div>
- </div>
-
- <p class="fine"><span class="credit-wrap">All companies, people, shipments and numbers on this page are invented for the demo. Commodity codes are shown for format checks only and are not classification advice. In the UK, import declarations use 10-digit commodity codes and GB EORI numbers are GB followed by 12 digits (HMRC also accepts 15 in some cases); the checks here look at format and consistency between documents, not at whether a code is correct for the goods. </span><span class="credit"> Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
-</main>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 "use strict";
-{
+(function(){
+/* ======================= reference data ======================= */
+// HMRC UK Trade Tariff snapshot, 21 Dec 2026 (api/v2/commodities). tc = third-country duty %, pref = preferential rate % by origin
+const TARIFF={
+ "6302310000":{d:"Other bed linen, of cotton",tc:12,pref:{IN:0,EU:0}},
+ "7323930090":{d:"Household articles of stainless steel, other",tc:0,pref:{IN:0,EU:0}},
+ "8413910090":{d:"Parts of pumps for liquids, other",tc:0,pref:{IN:0,EU:0}},
+ "8484200090":{d:"Mechanical seals, other",tc:0,pref:{IN:0,EU:0}}
+};
+const RATES={USD:1.3158,EUR:1.2003,GBP:1}; // HMRC monthly rates, December 2026: currency units per £1
+const RATE_MONTH="December 2026";
+const ORIGIN_KEY={India:"IN",Netherlands:"EU",Germany:"EU",France:"EU",Belgium:"EU",Spain:"EU",Italy:"EU"};
+const DEAL={IN:"UK–India trade agreement (in force 15 Jul 2026)",EU:"EU–UK Trade and Cooperation Agreement"};
 const INCOTERMS=["EXW","FCA","CPT","CIP","DAP","DPU","DDP","FAS","FOB","CFR","CIF"];
+const LINK={
+ eori:"https://www.gov.uk/eori",
+ codes:"https://www.gov.uk/guidance/finding-commodity-codes-for-imports-or-exports",
+ value:"https://www.gov.uk/guidance/delivery-costs-to-include-in-the-customs-value",
+ origin:"https://www.gov.uk/guidance/get-proof-of-origin-for-your-goods",
+ india:"https://www.business.gov.uk/export-from-uk/markets/india/trade-agreement/tariffs-and-customs-for-imports-from-and-exports-to-india/",
+ eu:"https://www.gov.uk/guidance/claiming-preferential-rates-of-duty-between-the-uk-and-eu",
+ pva:"https://www.gov.uk/guidance/check-when-you-can-account-for-import-vat-on-your-vat-return",
+ tariff:"https://www.trade-tariff.service.gov.uk/commodities/"
+};
+const DAY0=new Date(Date.UTC(2026,11,21));
+
+/* ======================= shipments (invented) ======================= */
 const BASE=[
- {id:"BD-2417",title:"Cotton bed linen",route:"Nhava Sheva, India → Felixstowe, UK",mode:"Sea · LCL (shared container)",eta:"Wed 6 Jan",
-  stages:[["Supplier","Documents sent 28 Nov","done"],["Forwarder","Consolidated and booked, sailed 2 Dec","done"],["Carrier","At sea, estimated arrival Felixstowe Wed 6 Jan","now"],["Customs","Pre-arrival document check","check"],["Warehouse","Slot pencilled for Fri 8 Jan, Dundee","wait"]],
-  inv:{no:"INV-58213",seller:"Kaveri Textiles Pvt Ltd",consignee:"Tay Linen Co. Ltd",eori:"",origin:"India",incoterm:"FOB Nhava Sheva",currency:"GBP",total:"18,640.00",
-   lines:[{d:"Duvet covers, double",code:"63023100",qty:"1,200",price:"9.20"},{d:"Pillowcases, pair",code:"6302310090",qty:"2,400",price:"3.10"}]},
-  pl:{ref:"INV-58213",packages:"120",gross:"2,140",net:"1,880",codes:["6302310010","6302310090"]},
-  bl:{no:"MAEU241893012",consignee:"Tay Linen Company Ltd",container:"MSKU7741905",seal:"ML-4471209",packages:"120",gross:"2,410",port:"Felixstowe"},
-  fix:{"inv.total":"18,480.00","bl.gross":"2,140","inv.code0":"6302310010","inv.eori":"GB283746510000","bl.consignee":"Tay Linen Co. Ltd"}},
- {id:"BD-2422",title:"Stainless kitchenware",route:"Mundra, India → Southampton, UK",mode:"Sea · 40ft container",eta:"Mon 11 Jan",
-  stages:[["Supplier","Documents sent 1 Dec","done"],["Forwarder","Booked, sailed 5 Dec","done"],["Carrier","At sea, estimated arrival Southampton Mon 11 Jan","now"],["Customs","Pre-arrival document check","check"],["Warehouse","Slot booked Wed 13 Jan, Glasgow","wait"]],
-  inv:{no:"INV-60177",seller:"Shree Steelcraft LLP",consignee:"Clyde Kitchen Supplies Ltd",eori:"GB283746510294",origin:"India",incoterm:"CIF Southampton",currency:"GBP",total:"24,960.00",
-   lines:[{d:"Saucepan set, 5 piece",code:"7323930010",qty:"800",price:"21.70"},{d:"Mixing bowls, set of 3",code:"7323930090",qty:"1,600",price:"4.75"}]},
-  pl:{ref:"INV-60177",packages:"240",gross:"6,820",net:"6,310",codes:["7323930010","7323930090"]},
+ {id:"BD-2430",title:"Pump spare parts",from:"Rotterdam, Netherlands",to:"Grangemouth, UK",mode:"Short sea · groupage in a shared 20ft container",eta:"2026-12-29",blIssuer:"Your team",blName:"House bill of lading",blBy:"issued by your team",fcl:false,
+  steps:[["Supplier","Documents received Fri 18 Dec 2026","done"],["Your team","Booked on feeder, sails Sun 27 Dec","now"],["Carrier","Rotterdam to Grangemouth, arrives Tue 29 Dec","wait"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Wed 30 Dec, Falkirk","wait"]],
+  inv:{no:"VH-2026-1184",seller:"Van Hoek Pompen B.V.",consignee:"Forth Pump Services Ltd",eori:"GB918273645520",origin:"",incoterm:"",currency:"EUR",total:"7,410.00",proof:"",
+   lines:[{d:"Impeller, bronze",code:"8413910090",qty:"60",price:"86.50"},{d:"Mechanical seal kit",code:"8484200090",qty:"120",price:"18.50"}]},
+  pl:{ref:"VH-2026-1148",packages:"16",gross:"1,180",net:"1,060",codes:["8413910090","8484200090"]},
+  bl:{no:"FRT-HBL-26-0415",consignee:"Forth Pump Services Ltd",container:"TGHU8802144",seal:"RT-551902",packages:"18",gross:"1,180",port:"Grangemouth"},
+  freight:{cur:"EUR",amount:"",ins:""},
+  reply:{who:"Supplier",fields:{"inv.origin":"Netherlands","inv.incoterm":"FCA Rotterdam","pl.ref":"VH-2026-1184"},note:"Van Hoek sent a corrected invoice and packing list: origin Netherlands, Incoterm FCA Rotterdam, packing list reference fixed. They confirmed 16 packages."},
+  reply2:{who:"Your team",fields:{"bl.packages":"16","freight.amount":"640","freight.ins":"20"},note:"You amended your house bill of lading to 16 packages and entered the freight and insurance cost from the booking (EUR 640 + EUR 20)."}},
+ {id:"BD-2417",title:"Cotton bed linen",from:"Nhava Sheva, India",to:"Felixstowe, UK",mode:"Sea · full 20ft container",eta:"2027-01-06",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
+  steps:[["Supplier","Documents received Tue 1 Dec 2026","done"],["Your team","Booked, sailed Fri 4 Dec","done"],["Carrier","At sea, arrives Felixstowe Wed 6 Jan 2027","now"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Mon 11 Jan, Dundee","wait"]],
+  inv:{no:"KT/EX/2026/1142",seller:"Kaveri Textiles Pvt Ltd",consignee:"Tay Linen Co. Ltd",eori:"",origin:"India",incoterm:"FOB Nhava Sheva",currency:"USD",total:"73,290.00",proof:"",
+   lines:[{d:"Duvet covers, double, cotton",code:"63023100",qty:"4,800",price:"9.20"},{d:"Pillowcases, pair, cotton",code:"6302310090",qty:"9,600",price:"3.10"}]},
+  pl:{ref:"KT/EX/2026/1142",packages:"480",gross:"8,540",net:"7,980",codes:["6302310000","6302310000"]},
+  bl:{no:"MAEU241893012",consignee:"Tay Linen Company Ltd",container:"MSKU7741905",seal:"ML-4471209",packages:"480",gross:"8,450",port:"Felixstowe"},
+  freight:{cur:"USD",amount:"",ins:""},
+  reply:{who:"Supplier",fields:{"inv.total":"73,920.00","inv.code0":"6302310000","inv.code1":"6302310000","inv.proof":"Origin declaration on invoice"},note:"Kaveri sent a corrected invoice and packing list (total USD 73,920.00, codes 6302310000) and added an origin declaration for the UK–India agreement. They confirmed 8,540 kg gross."},
+  reply2:{who:"Carrier",fields:{"bl.gross":"8,540","bl.consignee":"Tay Linen Co. Ltd"},note:"The carrier amended the bill of lading: 8,540 kg gross, consignee Tay Linen Co. Ltd."},
+  reply3:{who:"Your team",fields:{"inv.eori":"GB561209837004","freight.amount":"2,650","freight.ins":"222"},note:"Tay Linen sent their EORI number, and you entered the freight and insurance cost from your booking (USD 2,650 + USD 222)."}},
+ {id:"BD-2422",title:"Stainless kitchenware",from:"Mundra, India",to:"Southampton, UK",mode:"Sea · full 40ft container",eta:"2027-01-14",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
+  steps:[["Supplier","Documents received Mon 7 Dec 2026","done"],["Your team","Booked, sailed Thu 10 Dec","done"],["Carrier","At sea, arrives Southampton Thu 14 Jan 2027","now"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Mon 18 Jan, Glasgow","wait"]],
+  inv:{no:"SS/26/0877",seller:"Shree Steelcraft LLP",consignee:"Clyde Kitchen Supplies Ltd",eori:"GB283746510294",origin:"India",incoterm:"CIF Southampton",currency:"USD",total:"25,000.00",proof:"",
+   lines:[{d:"Saucepan set, 5 piece, stainless steel",code:"7323930090",qty:"800",price:"21.75"},{d:"Mixing bowls, set of 3, stainless steel",code:"7323930090",qty:"1,600",price:"4.75"}]},
+  pl:{ref:"SS/26/0877",packages:"240",gross:"6,820",net:"6,310",codes:["7323930090","7323930090"]},
   bl:{no:"HLCU2412018401",consignee:"Clyde Kitchen Supplies Ltd",container:"HLXU5523011",seal:"HL-0098311",packages:"240",gross:"6,820",port:"Southampton"},
-  fix:{}},
- {id:"BD-2430",title:"Pump spare parts",route:"Rotterdam, Netherlands → Grangemouth, UK",mode:"Short sea · groupage",eta:"Tue 29 Dec",
-  stages:[["Supplier","Documents sent 22 Dec","done"],["Forwarder","Booked on feeder vessel","done"],["Carrier","Sails Sun 27 Dec, estimated arrival Tue 29 Dec","now"],["Customs","Pre-arrival document check","check"],["Warehouse","Slot requested, Falkirk","wait"]],
-  inv:{no:"VH-2026-1184",seller:"Van Hoek Pompen B.V.",consignee:"Forth Pump Services Ltd",eori:"GB91827364552",origin:"",incoterm:"",currency:"EUR",total:"7,410.00",
-   lines:[{d:"Impeller, bronze",code:"8413910010",qty:"60",price:"86.50"},{d:"Mechanical seal kit",code:"8484200000",qty:"120",price:"18.50"}]},
-  pl:{ref:"VH-2026-1148",packages:"16",gross:"1,180",net:"1,060",codes:["8413910010","8484200000"]},
-  bl:{no:"ROT-GRG-004415",consignee:"Forth Pump Services Ltd",container:"",seal:"",packages:"18",gross:"1,180",port:"Grangemouth"},
-  fix:{"inv.origin":"Netherlands","inv.incoterm":"DAP Grangemouth","inv.eori":"GB918273645520","pl.ref":"VH-2026-1184","bl.packages":"16"}}
+  freight:{cur:"USD",amount:"0",ins:"0"}}
 ];
-let DATA=JSON.parse(JSON.stringify(BASE)); let cur=0; let lastRun=[];
-const $=q=>document.querySelector(q);
+
+/* ======================= state ======================= */
+let DATA=JSON.parse(JSON.stringify(BASE));
+let cur=0, view="cmp", tab="fix", msgKind="Supplier", selIssue=-1, lastRes=[];
+const LIVE={tariff:{},rates:null,ok:false,tried:false};
+const delayRate={"BD-2430":"","BD-2417":"60","BD-2422":"100"};
+const LOG=[];
+const t0=Date.now();
+const $=s=>document.querySelector(s);
+const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n};
-const fmt=n=>n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const money=(n,c)=>(c==="GBP"?"£":c==="USD"?"$":c==="EUR"?"€":c+" ")+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const kg=n=>n.toLocaleString("en-GB")+" kg";
+const digits=x=>String(x||"").replace(/\D/g,"");
 const normName=x=>String(x).toLowerCase().replace(/[.,&]/g," ").replace(/\b(ltd|limited|co|company|plc|llp)\b/g," ").replace(/\s+/g," ").trim();
 const ISO={};{let v=10;for(const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ"){if(v%11===0)v++;ISO[c]=v++}}
-function contOK(c){if(!/^[A-Z]{3}[UJZ]\d{7}$/.test(c))return false;let t=0;for(let k=0;k<10;k++){const ch=c[k];t+=(/[A-Z]/.test(ch)?ISO[ch]:+ch)*2**k}return t%11%10===+c[10]}
-const SEA=s=>/^Sea/.test(s.mode);
-function checks(s){
- const R=[],i=s.inv,p=s.pl,b=s.bl;
- const add=(lv,t,d,f,who,why)=>R.push({lv,t,d,f,who,why});
- let sum=0,ok=true; i.lines.forEach(l=>{const q=num(l.qty),pr=num(l.price); if(q===null||pr===null) ok=false; else sum+=q*pr});
- const tot=num(i.total);
- if(!ok||tot===null) add("red","Invoice total can't be checked","A quantity, price or the total is missing.",["inv.total"],"Supplier","The declared value can't be confirmed.");
- else if(Math.abs(sum-tot)>0.01) add("red","Invoice total doesn't add up",`Lines add up to ${i.currency||""} ${fmt(sum)}, the invoice says ${i.currency||""} ${fmt(tot)}.`,["inv.total","inv.lines"],"Supplier","The value on the declaration would be wrong.");
- else add("grn","Invoice total adds up",`${i.currency} ${fmt(tot)} matches the line items.`,["inv.total"]);
- const pp=num(p.packages),bp=num(b.packages);
- if(pp===null||bp===null) add("red","Package count missing","The packing list or transport document has no package count.",["pl.packages","bl.packages"],"Supplier and carrier");
- else if(pp!==bp) add("red","Package count differs",`Packing list ${pp}, transport document ${bp}.`,["pl.packages","bl.packages"],"Supplier and carrier","Can trigger a physical check on arrival.");
- else add("grn","Package count matches",`${pp} on both documents.`,["pl.packages","bl.packages"]);
- const pg=num(p.gross),bg=num(b.gross);
- if(pg===null||bg===null) add("red","Gross weight missing","Gross weight is missing on one document.",["pl.gross","bl.gross"],"Supplier and carrier");
- else if(Math.abs(pg-bg)/Math.max(pg,bg)>0.005) add("red","Gross weight differs",`Packing list ${pg.toLocaleString("en-GB")} kg, transport document ${bg.toLocaleString("en-GB")} kg. Swapped digits are a common cause.`,["pl.gross","bl.gross"],"Supplier and carrier","A mismatch can lead to queries and a hold.");
- else add("grn","Gross weight matches",`${pg.toLocaleString("en-GB")} kg on both documents.`,["pl.gross","bl.gross"]);
- const pn=num(p.net);
- if(pn!==null&&pg!==null&&pn>pg) add("red","Net weight above gross",`Net ${pn} kg is more than gross ${pg} kg on the packing list.`,["pl.net","pl.gross"],"Supplier");
- else add("grn","Net weight is below gross","Packing list weights are consistent.",["pl.net","pl.gross"]);
- const a=i.consignee.trim(),c=b.consignee.trim();
- if(!a||!c) add("red","Consignee missing","The consignee name is missing on a document.",["inv.consignee","bl.consignee"],"Supplier and carrier");
- else if(a===c) add("grn","Consignee matches",a,["inv.consignee","bl.consignee"]);
- else add("amb",normName(a)===normName(c)?"Consignee written differently":"Consignee differs",`"${a}" vs "${c}". ${normName(a)===normName(c)?"Probably the same company; confirm and use one spelling.":"Fine if intended (for example an agent); confirm who the importer is."}`,["inv.consignee","bl.consignee"],"Forwarder");
- const bad=i.lines.map((l,k)=>({k,c:String(l.code).replace(/\s/g,"")})).filter(x=>!/^\d{10}$/.test(x.c));
- if(bad.length) add("red","Commodity code not 10 digits",bad.map(x=>`Line ${x.k+1}: "${x.c}" has ${x.c.replace(/\D/g,"").length} digits. UK import declarations need 10.`).join(" "),bad.map(x=>"inv.code"+x.k),"Supplier","The declaration can't be completed with this code.");
- else add("grn","Commodity codes have 10 digits","Right format for an import declaration. Whether each code is right for the goods is the broker's call.",i.lines.map((l,k)=>"inv.code"+k));
- const dif=[]; i.lines.forEach((l,k)=>{const x=String(l.code).replace(/\D/g,""),y=String(p.codes[k]||"").replace(/\D/g,""); if(x&&y&&x!==y) dif.push({k,x,y})});
- if(dif.length) add("amb","Codes differ between documents",dif.map(z=>`Line ${z.k+1}: invoice ${z.x}, packing list ${z.y}.`).join(" ")+" Ask the supplier which is right.",dif.flatMap(z=>["inv.code"+z.k,"pl.code"+z.k]),"Supplier");
- else add("grn","Codes agree across documents","Invoice and packing list show the same codes.",i.lines.map((l,k)=>"pl.code"+k));
- const o=(i.origin||"").trim();
- if(!o) add("red","Country of origin missing","The declaration needs the goods' country of origin. A preferential duty rate also needs proof of origin.",["inv.origin"],"Supplier","Origin decides the duty rate.");
- else add("grn","Country of origin stated",`${o}. If a preferential rate is claimed, the broker will need proof of origin.`,["inv.origin"]);
+function contOK(c){c=String(c).toUpperCase().replace(/\s/g,"");if(!/^[A-Z]{3}[UJZ]\d{7}$/.test(c))return false;let t=0;for(let k=0;k<10;k++){const ch=c[k];t+=(/[A-Z]/.test(ch)?ISO[ch]:+ch)*2**k}return t%11%10===+c[10]}
+const daysTo=iso=>Math.round((new Date(iso+"T00:00:00Z")-DAY0)/864e5);
+const fmtDate=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+function clock(){const m=Math.floor((Date.now()-t0)/60000);const base=9*60+12+m;return String(Math.floor(base/60)%24).padStart(2,"0")+":"+String(base%60).padStart(2,"0")}
+function log(id,text,who){LOG.unshift({id,time:clock(),text,who:who||"You"});if(tab==="log")renderLog()}
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2600)}
+
+/* get/set a field by key */
+function getF(s,k){const [doc,f]=k.split(".");const m=f.match(/^(code|qty|price|d)(\d)$/);
+ if(doc==="inv"&&m)return s.inv.lines[+m[2]][m[1]];
+ if(doc==="pl"&&m&&m[1]==="code")return s.pl.codes[+m[2]];
+ return s[doc][f]}
+function setF(s,k,v){const [doc,f]=k.split(".");const m=f.match(/^(code|qty|price|d)(\d)$/);
+ if(doc==="inv"&&m){s.inv.lines[+m[2]][m[1]]=v;return}
+ if(doc==="pl"&&m&&m[1]==="code"){s.pl.codes[+m[2]]=v;return}
+ s[doc][f]=v}
+
+/* tariff lookup: live result if fetched, else snapshot */
+function tariffOf(code){const c=digits(code);if(c.length!==10)return null;
+ if(c in LIVE.tariff)return LIVE.tariff[c];
+ if(TARIFF[c])return Object.assign({found:true,src:"snapshot"},TARIFF[c]);
+ return {found:false,src:"snapshot"}}
+
+/* ======================= the checks ======================= */
+function money2gbp(amount,cur){const r=(LIVE.rates&&LIVE.rates[cur])||RATES[cur];return r?amount/r:null}
+function valuation(s){
+ const i=s.inv; let lines=0,ok=true; i.lines.forEach(l=>{const q=num(l.qty),p=num(l.price);if(q===null||p===null)ok=false;else lines+=q*p});
  const inc=(i.incoterm||"").trim().split(/\s+/)[0].toUpperCase();
- if(!inc) add("red","Incoterm missing","The invoice doesn't say who pays for transport and insurance (for example FOB, CIF or DAP). The broker needs it to work out the customs value.",["inv.incoterm"],"Supplier");
- else if(!INCOTERMS.includes(inc)) add("amb","Incoterm not recognised",`"${inc}" isn't one of the 11 Incoterms 2020 rules.`,["inv.incoterm"],"Supplier");
- else add("grn","Incoterm stated",`${i.incoterm}.`,["inv.incoterm"]);
- const e=(i.eori||"").replace(/\s/g,"").toUpperCase();
- if(!e) add("red","Importer EORI missing","A GB EORI number is needed to import goods into Great Britain.",["inv.eori"],"Importer","No declaration can be made without it.");
- else if(!/^GB(\d{12}|\d{15})$/.test(e)) add("red","EORI format looks wrong",`"${e}" should be GB followed by 12 digits, or 15 for some numbers (it has ${e.replace(/\D/g,"").length}).`,["inv.eori"],"Importer");
- else add("grn","EORI format is right",`${e}. The broker still confirms it belongs to the importer.`,["inv.eori"]);
- const cu=(i.currency||"").trim().toUpperCase();
- if(!/^[A-Z]{3}$/.test(cu)) add("red","Currency missing","The invoice has no 3-letter currency code.",["inv.currency"],"Supplier");
- else if(cu==="GBP") add("grn","Currency stated","GBP.",["inv.currency"]);
- else add("amb","Invoice in "+cu,`Fine. The broker converts it using HMRC's exchange rate for the month.`,["inv.currency"],"Broker");
- if(!p.ref.trim()) add("amb","Packing list has no invoice reference","Add the invoice number so the documents can be matched.",["pl.ref"],"Supplier");
- else if(p.ref.trim()!==i.no.trim()) add("red","Packing list points to another invoice",`Packing list says ${p.ref}, invoice is ${i.no}.`,["pl.ref","inv.no"],"Supplier","The documents may not belong to the same shipment.");
- else add("grn","Documents refer to the same invoice",i.no,["pl.ref","inv.no"]);
- if(SEA(s)){
-  const cn=(b.container||"").replace(/\s/g,"").toUpperCase();
-  if(!cn) add("red","Container number missing","The transport document has no container number.",["bl.container"],"Carrier");
-  else if(!contOK(cn)) add("red","Container number fails its check digit",`"${cn}" doesn't pass the ISO 6346 check. A digit is probably mistyped.`,["bl.container"],"Carrier","The container can't be matched at the port.");
-  else add("grn","Container number is valid",`${cn} passes the ISO 6346 check digit.`,["bl.container"]);
-  if(!(b.seal||"").trim()) add("amb","Seal number missing","Add the seal number so the container can be checked on arrival.",["bl.seal"],"Carrier");
-  else add("grn","Seal number recorded",b.seal,["bl.seal"]);
+ const needF=["EXW","FCA","FAS","FOB"].includes(inc), needI=needF||["CFR","CPT"].includes(inc);
+ const fr=needF?(num(s.freight.amount)||0):0, ins=needI?(num(s.freight.ins)||0):0;
+ const invVal=ok?lines:num(i.total);
+ const curr=i.currency||"GBP";
+ const cv=invVal===null?null:money2gbp(invVal+(curr===s.freight.cur?fr+ins:0),curr);
+ return {lines,linesOK:ok,inc,needF,needI,fr,ins,cv,curr}}
+
+function dutyPlan(s){
+ const v=valuation(s); if(v.cv===null)return null;
+ const okey=ORIGIN_KEY[(s.inv.origin||"").trim()];
+ let tcDuty=0,prefDuty=0,known=true,share=[];
+ const tot=v.lines||1;
+ s.inv.lines.forEach((l,k)=>{let t=tariffOf(l.code);if(!t||!t.found){const t2=tariffOf(s.pl.codes[k]);if(t2&&t2.found)t=t2};const lv=(num(l.qty)||0)*(num(l.price)||0);const part=v.cv*(lv/tot);
+  if(!t||!t.found){known=false;return}
+  tcDuty+=part*t.tc/100; const pr=(okey&&t.pref&&okey in t.pref)?t.pref[okey]:t.tc; prefDuty+=part*pr/100; share.push({code:digits(l.code),tc:t.tc,pr})});
+ const hasProof=!!(s.inv.proof||"").trim();
+ const duty=hasProof?prefDuty:tcDuty;
+ return {v,okey,tcDuty,prefDuty,duty,known,hasProof,stake:tcDuty-prefDuty,vat:0.2*(v.cv+duty)}}
+
+function run(s){
+ const R=[],i=s.inv,p=s.pl,b=s.bl;
+ const add=o=>R.push(o);
+ const SUP="Supplier", BLI=s.blIssuer, YOU="Your team", BRK="Customs broker";
+ // 1 invoice arithmetic
+ const v=valuation(s), tot=num(i.total);
+ if(!v.linesOK||tot===null) add({lv:"red",t:"Invoice total can't be checked",d:"A quantity, unit price or the invoice total is missing.",f:["inv.total"],o:SUP,n:"Send a complete invoice",w:"The declared value depends on it."});
+ else if(Math.abs(v.lines-tot)>0.01) add({lv:"red",t:"Invoice total doesn't add up",d:`The lines add up to ${money(v.lines,i.currency)}, but the invoice says ${money(tot,i.currency)}.`,f:["inv.total"],o:SUP,n:"Send a corrected invoice",w:"The broker can't declare a value the documents disagree on.",k:"value"});
+ else add({lv:"grn",t:"Invoice total adds up",d:money(tot,i.currency)});
+ // 2 packages
+ const pp=num(p.packages),bp=num(b.packages);
+ if(pp===null||bp===null) add({lv:"red",t:"Package count missing",d:"The packing list or the bill of lading has no package count.",f:["pl.packages","bl.packages"],o:SUP,n:"Confirm the count",w:"Customs and the port both need it."});
+ else if(pp!==bp) add({lv:"red",t:"Package count differs",d:`Packing list says ${pp}, ${s.blName.toLowerCase()} says ${bp}.`,f:["pl.packages","bl.packages"],o:`${SUP}, then ${BLI.toLowerCase()}`,n:`Supplier confirms the real count; ${BLI==="Your team"?"you amend your house bill":"carrier amends the bill"}`,w:"A count that doesn't match can trigger a physical check on arrival."});
+ else add({lv:"grn",t:"Package count matches",d:`${pp} on both documents`});
+ // 3 gross weight
+ const pg=num(p.gross),bg=num(b.gross);
+ if(pg===null||bg===null) add({lv:"red",t:"Gross weight missing",d:"Gross weight is missing on one document.",f:["pl.gross","bl.gross"],o:SUP,n:"Confirm the weight",w:"Needed for the declaration and the haulier."});
+ else if(Math.abs(pg-bg)/Math.max(pg,bg)>0.005) add({lv:"red",t:"Gross weight differs",d:`Packing list ${kg(pg)}, ${s.blName.toLowerCase()} ${kg(bg)}. Swapped digits are a common cause.`,f:["pl.gross","bl.gross"],o:`${SUP}, then ${BLI.toLowerCase()}`,n:`Supplier confirms the weight; ${BLI==="Your team"?"you amend your house bill":"carrier amends the bill"}`,w:"Weights that disagree lead to queries and can hold the goods."});
+ else add({lv:"grn",t:"Gross weight matches",d:`${kg(pg)} on both documents`});
+ // 4 net weight
+ const pn=num(p.net);
+ if(pn===null) add({lv:"red",t:"Net weight missing",d:"The packing list has no net weight.",f:["pl.net"],o:SUP,n:"Add the net weight",w:"The declaration needs net mass for each item."});
+ else if(pg!==null&&pn>pg) add({lv:"red",t:"Net weight above gross",d:`Net ${kg(pn)} is more than gross ${kg(pg)}.`,f:["pl.net","pl.gross"],o:SUP,n:"Correct the packing list"});
+ else add({lv:"grn",t:"Net weight is below gross",d:"Packing list weights are consistent"});
+ // 5 consignee
+ const a=(i.consignee||"").trim(),c=(b.consignee||"").trim();
+ if(!a||!c) add({lv:"red",t:"Consignee missing",d:"A document has no consignee.",f:["inv.consignee","bl.consignee"],o:YOU,n:"Confirm who the importer is"});
+ else if(a!==c){const same=normName(a)===normName(c);add({lv:"amb",t:same?"Consignee written differently":"Consignee differs",d:`"${a}" on the invoice, "${c}" on the ${s.blName.toLowerCase()}. ${same?"Probably the same company.":"Fine if intended, for example a notify party."}`,f:["inv.consignee","bl.consignee"],o:YOU,n:same?"Use one spelling on both":"Confirm who the importer is",w:"The importer named on the declaration must match the EORI used."})}
+ else add({lv:"grn",t:"Consignee matches",d:a});
+ // 6 packing list refers to this invoice
+ if(digits(p.ref)!==digits(i.no)||!p.ref) add({lv:"red",t:"Packing list belongs to another invoice",d:`Packing list references ${p.ref||"nothing"}, the invoice is ${i.no}.`,f:["pl.ref","inv.no"],o:SUP,n:"Send the matching packing list",w:"Documents for different orders get mixed up more often than you'd think."});
+ else add({lv:"grn",t:"Packing list matches the invoice",d:i.no});
+ // 7 codes: 10 digits
+ const bad=i.lines.map((l,k)=>({k,c:digits(l.code)})).filter(x=>x.c.length!==10);
+ if(bad.length) add({lv:"red",t:"Commodity code isn't 10 digits",d:bad.map(x=>`Line ${x.k+1}: "${x.c||"blank"}" has ${x.c.length} digits. UK import declarations use 10.`).join(" "),f:bad.map(x=>"inv.code"+x.k),o:SUP,n:"Supplier sends full codes; broker confirms",w:"The declaration can't be completed with a short code.",k:"codes"});
+ else add({lv:"grn",t:"Commodity codes have 10 digits",d:"Right length for an import declaration"});
+ // 8 codes exist on UK Trade Tariff
+ const nf=[];[...i.lines.map((l,k)=>["inv.code"+k,l.code]),...p.codes.map((x,k)=>["pl.code"+k,x])].forEach(([f,code])=>{const t=tariffOf(code);if(t&&!t.found)nf.push({f,code:digits(code)})});
+ if(nf.length) add({lv:"red",t:"Code not found on the UK Trade Tariff",d:[...new Set(nf.map(x=>x.code))].map(x=>`${x} doesn't exist in HMRC's tariff.`).join(" "),f:nf.map(x=>x.f),o:BRK,n:"Broker picks the right code; supplier corrects the documents",w:"A code that doesn't exist will be rejected.",k:"codes"});
+ else add({lv:"grn",t:"Codes exist on the UK Trade Tariff",d:LIVE.ok?"Checked live with HMRC just now":"Checked against HMRC's tariff (21 Dec 2026)"});
+ // 9 codes agree
+ const dif=[];i.lines.forEach((l,k)=>{const x=digits(l.code),y=digits(p.codes[k]);if(x&&y&&x!==y)dif.push({k,x,y})});
+ if(dif.length) add({lv:"amb",t:"Codes differ between documents",d:dif.map(z=>`Line ${z.k+1}: invoice ${z.x}, packing list ${z.y}.`).join(" "),f:dif.flatMap(z=>["inv.code"+z.k,"pl.code"+z.k]),o:SUP,n:"Ask which code is right",w:"The broker needs one answer, backed by the goods description."});
+ else add({lv:"grn",t:"Codes agree across documents",d:"Invoice and packing list match"});
+ // 10 origin
+ const o=(i.origin||"").trim();
+ if(!o) add({lv:"red",t:"Country of origin missing",d:"Where the goods were made isn't stated. Shipping from Rotterdam doesn't make them Dutch.",f:["inv.origin"],o:SUP,n:"Supplier states where the goods were made",w:"Origin sets the duty rate and is required on the declaration.",k:"origin"});
+ else add({lv:"grn",t:"Country of origin stated",d:o});
+ // 11 preference
+ const dp=dutyPlan(s);
+ if(o&&dp&&dp.known){
+  const key=ORIGIN_KEY[o];
+  if(key&&dp.stake>1&&!dp.hasProof) add({lv:"amb",t:"Duty can drop to 0% with proof of origin",d:`Third-country duty is about ${gbp(dp.tcDuty)}. Under the ${DEAL[key]} it's ${gbp(dp.prefDuty)}, but only if the supplier provides proof of origin. Nothing in these documents shows it.`,f:["inv.proof"],o:SUP,n:"Ask for an origin declaration",w:`About ${gbp(dp.stake)} of duty at stake on this shipment.`,link:key==="IN"?LINK.india:LINK.eu,k:"pref"});
+  else if(key&&dp.stake>1&&dp.hasProof) add({lv:"grn",t:"Proof of origin on file",d:`Preferential rate can be claimed under the ${DEAL[key]}. The broker checks it before claiming.`});
+  else if(key&&dp.stake<=1) add({lv:"grn",t:"No origin proof needed to save duty",d:"The normal duty rate for these codes is already 0%, so there's nothing to chase."});
  }
- return R;
+ // 12 incoterm
+ const inc=v.inc;
+ if(!inc) add({lv:"red",t:"Incoterm missing",d:"The invoice doesn't say who pays for transport and insurance, for example FOB, FCA or CIF.",f:["inv.incoterm"],o:SUP,n:"Add the Incoterm to the invoice",w:"The broker needs it to work out the customs value.",k:"value"});
+ else if(!INCOTERMS.includes(inc)) add({lv:"amb",t:"Incoterm not recognised",d:`"${inc}" isn't one of the 11 Incoterms 2020 rules.`,f:["inv.incoterm"],o:SUP,n:"Confirm the delivery terms"});
+ else if(v.needF&&!(num(s.freight.amount)>0)) add({lv:"amb",t:"Freight and insurance must be added to the value",d:`${inc} means the invoice price stops at the port of loading. The customs value also includes transport and insurance up to the UK border.`,f:["inv.incoterm"],o:YOU,n:"Enter your freight and insurance cost (Duty and VAT tab)",w:"Using the invoice price alone would under-declare.",link:LINK.value,k:"value"});
+ else if(v.needI&&!v.needF&&!(num(s.freight.ins)>0)) add({lv:"amb",t:"Insurance must be added to the value",d:`${inc} includes freight but not insurance.`,f:["inv.incoterm"],o:YOU,n:"Enter the insurance cost (Duty and VAT tab)",link:LINK.value,k:"value"});
+ else if(v.needF||v.needI) add({lv:"grn",t:"Freight and insurance included in the value",d:`${inc} plus ${s.freight.cur} ${s.freight.amount||0} freight and ${s.freight.ins||0} insurance`});
+ else add({lv:"grn",t:"Incoterm covers transport to the UK",d:`${inc}: the invoice price already includes freight and insurance`});
+ // 13 importer EORI
+ const e=(i.eori||"").replace(/\s/g,"").toUpperCase();
+ if(!e) add({lv:"red",t:"Importer's EORI number missing",d:`${i.consignee||"The importer"} has no EORI number on this shipment.`,f:["inv.eori"],o:YOU,n:"Get it from the importer",w:"Goods can't be declared into Great Britain without it.",link:LINK.eori});
+ else if(!/^GB(\d{12}|\d{15})$/.test(e)) add({lv:"red",t:"EORI number format looks wrong",d:`"${e}" should be GB followed by 12 digits.`,f:["inv.eori"],o:YOU,n:"Check it with the importer",link:LINK.eori});
+ else add({lv:"grn",t:"Importer's EORI number present",d:e});
+ // 14 currency
+ if(i.currency&&i.currency!=="GBP"){const r=(LIVE.rates&&LIVE.rates[i.currency])||RATES[i.currency];add({lv:"grn",t:`Invoice in ${i.currency}`,d:`Converted at HMRC's rate for ${RATE_MONTH}: ${r} ${i.currency} = £1`})}
+ // 15 container
+ if(b.container!==undefined){
+  const ct=String(b.container||"").toUpperCase().replace(/\s/g,"");
+  if(!ct) add({lv:"red",t:"Container number missing",d:`The ${s.blName.toLowerCase()} has no container number.`,f:["bl.container"],o:BLI,n:"Add the container number"});
+  else if(!contOK(ct)) add({lv:"red",t:"Container number fails its check digit",d:`${ct} fails the ISO 6346 check, so it's probably mistyped.`,f:["bl.container"],o:BLI,n:"Confirm the container number",w:"A wrong number means the port can't match the box to the paperwork."});
+  else add({lv:"grn",t:"Container number is valid",d:`${ct} passes the ISO 6346 check digit`});
+  if(!(b.seal||"").trim()) add({lv:"amb",t:"Seal number missing",d:"No seal number on the bill.",f:["bl.seal"],o:BLI,n:"Add the seal number"});
+ }
+ const order={red:0,amb:1,grn:2};
+ return R.sort((x,y)=>order[x.lv]-order[y.lv]);
 }
-function field(path,label,val){return `<span class="f" data-p="${path}"><label for="f-${path}">${label}</label><input id="f-${path}" data-p="${path}" value="${esc(val)}" inputmode="${/gross|net|packages|total|qty|price/.test(path)?"decimal":"text"}" autocomplete="off"></span>`}
-function renderDocs(){
- const s=DATA[cur],i=s.inv,p=s.pl,b=s.bl;
- $("#doc-sub").textContent=`${s.id} · ${s.mode}`;
- const inv=`<div class="doc"><h3>Commercial invoice <span>from the supplier</span></h3>
-  ${field("inv.no","Invoice number",i.no)}${field("inv.seller","Seller",i.seller)}${field("inv.consignee","Consignee",i.consignee)}${field("inv.eori","Importer EORI",i.eori)}${field("inv.origin","Country of origin",i.origin)}${field("inv.incoterm","Incoterm",i.incoterm)}
-  <div class="lines">${i.lines.map((l,k)=>`<div style="font-size:12px;font-weight:650;margin-top:6px">${esc(l.d)}</div>${field("inv.code"+k,"Commodity code",l.code)}<div class="ln">${field("inv.qty"+k,"Qty",l.qty)}${field("inv.price"+k,"Unit price",l.price)}</div>`).join("")}</div>
-  <div class="ln" style="display:grid;grid-template-columns:1fr 1.4fr;gap:6px">${field("inv.currency","Currency",i.currency)}${field("inv.total","Invoice total",i.total)}</div></div>`;
- const pl=`<div class="doc"><h3>Packing list <span>from the supplier</span></h3>
-  ${field("pl.ref","Invoice reference",p.ref)}${field("pl.packages","Packages",p.packages)}<div class="ln" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${field("pl.gross","Gross kg",p.gross)}${field("pl.net","Net kg",p.net)}</div>
-  <div class="lines">${p.codes.map((c,k)=>field("pl.code"+k,"Line "+(k+1)+" code",c)).join("")}</div></div>`;
- const sea=SEA(s);
- const bl=`<div class="doc"><h3>${sea?"Bill of lading":"Transport document"} <span>from the carrier</span></h3>
-  ${field("bl.no",sea?"B/L number":"Document number",b.no)}${field("bl.consignee","Consignee",b.consignee)}${sea?field("bl.container","Container number",b.container)+field("bl.seal","Seal number",b.seal):""}<div class="ln" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${field("bl.packages","Packages",b.packages)}${field("bl.gross","Gross kg",b.gross)}</div>${field("bl.port","Port of discharge",b.port)}</div>`;
- $("#docs").innerHTML=inv+pl+bl;
- $("#docs").querySelectorAll("input").forEach(inp=>inp.addEventListener("input",e=>{setVal(e.target.dataset.p,e.target.value);run(true)}));
+
+/* ======================= rendering ======================= */
+function statusOf(s){const r=run(s);const red=r.filter(x=>x.lv==="red").length,amb=r.filter(x=>x.lv==="amb").length;return {r,red,amb}}
+
+function renderRail(){
+ let need=0,ready=0;
+ $("#ships").innerHTML=DATA.map((s,k)=>{const st=statusOf(s);if(st.red||st.amb)need++;else ready++;
+  const pill=st.red?`<span class="pill red">${st.red} to fix</span>`:st.amb?`<span class="pill amb">${st.amb} to confirm</span>`:`<span class="pill grn">Ready for broker</span>`;
+  const d=daysTo(s.eta);
+  return `<li><button class="ship" type="button" data-k="${k}" aria-current="${k===cur}"><div class="ship-top"><b>${s.id}</b>${pill}</div><div class="ship-t">${esc(s.title)}</div><div class="ship-m">${esc(s.from.split(",")[0])} to ${esc(s.to.split(",")[0])} · arrives in ${d} days</div></button></li>`}).join("");
+ $("#rail-sum").textContent=`${DATA.length} shipments · ${need} need attention · ${ready} ready`;
 }
-function getVal(path){const s=DATA[cur]; const [d,k]=path.split("."); const o=s[d]; let m;
- if((m=k.match(/^(code|qty|price)(\d)$/))&&d==="inv") return o.lines[+m[2]][m[1]];
- if((m=k.match(/^code(\d)$/))&&d==="pl") return o.codes[+m[1]];
- return o[k]}
-function setVal(path,v){
- const s=DATA[cur]; const [d,k]=path.split("."); const o=s[d]; let m;
- if((m=k.match(/^(code|qty|price)(\d)$/))&&d==="inv") o.lines[+m[2]][m[1]]=v;
- else if((m=k.match(/^code(\d)$/))&&d==="pl") o.codes[+m[1]]=v;
- else o[k]=v;
+
+function renderHead(s,st){
+ $("#sh-title").textContent=`${s.id} · ${s.title}`;
+ $("#sh-route").textContent=`${s.from} to ${s.to}`;
+ $("#sh-meta").textContent=`${s.mode} · ${s.inv.seller} to ${s.inv.consignee}`;
+ const d=daysTo(s.eta), dp=dutyPlan(s);
+ const k1=st.red?`<div class="key red"><div class="v num">${st.red}</div><div class="l">${st.red===1?"problem":"problems"} to fix before the broker can file</div><div class="s">${st.amb?st.amb+" more to confirm":"Nothing else to confirm"}</div></div>`
+  :st.amb?`<div class="key amb"><div class="v num">${st.amb}</div><div class="l">${st.amb===1?"point":"points"} to confirm</div><div class="s">No blockers left</div></div>`
+  :`<div class="key grn"><div class="v">Ready</div><div class="l">for the broker to prepare the declaration</div><div class="s">All cross-document checks passed</div></div>`;
+ let k2;
+ if(dp&&dp.known&&dp.stake>1&&!dp.hasProof) k2=`<div class="key amb"><div class="v num">${gbp(dp.stake)}</div><div class="l">duty at stake</div><div class="s">${dp.okey==="IN"?"UK–India":"EU–UK"} rate is 0% with proof of origin</div></div>`;
+ else if(dp&&dp.known) k2=`<div class="key"><div class="v num">${gbp(dp.duty+dp.vat)}</div><div class="l">estimated duty and import VAT</div><div class="s">Duty ${gbp(dp.duty)} · VAT ${gbp(dp.vat)}</div></div>`;
+ else k2=`<div class="key"><div class="v">—</div><div class="l">duty can't be estimated yet</div><div class="s">Needs valid codes and a value</div></div>`;
+ const rate=delayRate[s.id];
+ const k3=`<div class="key"><div class="v num">${d} days</div><div class="l">until it arrives, ${fmtDate(s.eta)}</div><div class="s">${s.fcl?`Delay cost if held: £<input id="dr" inputmode="numeric" value="${esc(rate)}" aria-label="Daily delay cost in pounds">/day after free days`:`Storage if held: £<input id="dr" inputmode="numeric" value="${esc(rate)}" placeholder="?" aria-label="Daily storage cost in pounds">/day`}</div></div>`;
+ $("#keys").innerHTML=k1+k2+k3;
+ $("#dr").addEventListener("input",e=>{delayRate[s.id]=e.target.value.replace(/[^0-9.]/g,"")});
+ $("#steps").innerHTML=s.steps.map(([who,txt,state])=>{
+  let cls=state, t=txt;
+  if(state==="check"){ if(st.red){cls="held";t=`Held: ${st.red} to fix first`} else if(st.amb){cls="now";t=`${st.amb} to confirm`} else {cls="ready";t="Ready for the declaration"} }
+  return `<li class="step ${cls}"><span class="dot" aria-hidden="true"></span><b>${esc(who)}</b><span>${esc(t)}</span></li>`}).join("");
 }
-const counts=R=>({red:R.filter(r=>r.lv==="red").length,amb:R.filter(r=>r.lv==="amb").length,grn:R.filter(r=>r.lv==="grn").length});
-const status=R=>{const c=counts(R);return c.red?"red":c.amb?"amb":"grn"};
-function renderShips(){
- $("#ships").innerHTML=DATA.map((s,k)=>{const R=checks(s),c=counts(R),st=status(R);
-  const lab=st==="red"?`${c.red} to fix`:st==="amb"?`${c.amb} to confirm`:"Documents agree";
-  return `<button class="ship" type="button" aria-pressed="${k===cur}" data-k="${k}"><span class="row"><b>${s.id}</b><span class="pill p-${st}">${lab}</span></span><span class="rt">${esc(s.title)} · ${esc(s.route)}</span></button>`}).join("");
- $("#ships").querySelectorAll(".ship").forEach(b=>b.onclick=()=>{cur=+b.dataset.k;renderAll()});
+
+function cellState(key){let lv=null;lastRes.forEach(r=>{if(r.lv!=="grn"&&(r.f||[]).includes(key)){if(r.lv==="red")lv="bad";else if(!lv)lv="warn"}});return lv}
+function inp(s,key,opt={}){const v=getF(s,key);const stt=cellState(key);const cls=["cell"];if(opt.id)cls.push("id");if(stt)cls.push(stt);if(!String(v||"").trim())cls.push("empty");
+ return `<input class="${cls.join(" ")}" data-f="${key}" value="${esc(v)}" placeholder="${opt.ph||"missing"}" aria-label="${esc(opt.label||key)}" autocomplete="off" spellcheck="false">`}
+function rowStatus(keys){let lv="grn";lastRes.forEach(r=>{if(r.lv!=="grn"&&(r.f||[]).some(f=>keys.includes(f))){if(r.lv==="red")lv="red";else if(lv!=="red")lv="amb"}});
+ return lv==="red"?`<span class="ne red"><i aria-hidden="true">≠</i>Fix</span>`:lv==="amb"?`<span class="ne amb"><i aria-hidden="true">?</i>Confirm</span>`:`<span class="ne grn"><i aria-hidden="true">✓</i>OK</span>`}
+
+function renderCompare(s){
+ const i=s.inv,p=s.pl,b=s.bl, na=`<td class="na" title="Not on this document">—</td>`;
+ const v=valuation(s);
+ let h=`<thead><tr><th scope="col">Field</th><th scope="col">Commercial invoice<small>from ${esc(i.seller)}</small></th><th scope="col">Packing list<small>from the supplier</small></th><th scope="col">${esc(s.blName)}<small>${esc(s.blBy)}</small></th><th scope="col">Result</th></tr></thead><tbody>`;
+ const row=(label,a,bb,cc,keys)=>`<tr><td class="f">${label}</td>${a}${bb}${cc}<td class="st">${rowStatus(keys)}</td></tr>`;
+ const td=x=>`<td>${x}</td>`;
+ h+=`<tr class="grp"><td colspan="5">Parties and references</td></tr>`;
+ h+=row("Document number",td(inp(s,"inv.no",{id:1,label:"Invoice number"})),td(inp(s,"pl.ref",{id:1,label:"Packing list invoice reference"})),td(`<span class="cell id" style="border:0">${esc(b.no)}</span>`),["inv.no","pl.ref"]);
+ h+=row("Consignee",td(inp(s,"inv.consignee",{label:"Invoice consignee"})),na,td(inp(s,"bl.consignee",{label:"Bill of lading consignee"})),["inv.consignee","bl.consignee"]);
+ h+=row("Importer EORI",td(inp(s,"inv.eori",{id:1,label:"Importer EORI",ph:"missing"})),na,na,["inv.eori"]);
+ h+=`<tr class="grp"><td colspan="5">Cargo</td></tr>`;
+ h+=row("Packages",na,td(inp(s,"pl.packages",{label:"Packing list packages"})),td(inp(s,"bl.packages",{label:"Bill packages"})),["pl.packages","bl.packages"]);
+ h+=row("Gross weight, kg",na,td(inp(s,"pl.gross",{label:"Packing list gross kg"})),td(inp(s,"bl.gross",{label:"Bill gross kg"})),["pl.gross","bl.gross"]);
+ h+=row("Net weight, kg",na,td(inp(s,"pl.net",{label:"Packing list net kg"})),na,["pl.net"]);
+ h+=row("Container",na,na,td(inp(s,"bl.container",{id:1,label:"Container number"})),["bl.container"]);
+ h+=row("Seal",na,na,td(inp(s,"bl.seal",{id:1,label:"Seal number"})),["bl.seal"]);
+ h+=`<tr class="grp"><td colspan="5">Value, terms and origin</td></tr>`;
+ h+=row("Incoterm",td(inp(s,"inv.incoterm",{label:"Incoterm"})),na,na,["inv.incoterm"]);
+ h+=row(`Invoice total, ${esc(i.currency)}`,td(inp(s,"inv.total",{label:"Invoice total"})+(v.linesOK?`<span class="sum">Lines add up to ${money(v.lines,i.currency)}</span>`:"")),na,na,["inv.total"]);
+ h+=row("Country of origin",td(inp(s,"inv.origin",{label:"Country of origin"})),na,na,["inv.origin"]);
+ h+=row("Proof of origin",td(inp(s,"inv.proof",{label:"Proof of origin",ph:"none in documents"})),na,na,["inv.proof"]);
+ h+=`<tr class="grp"><td colspan="5">Goods and commodity codes</td></tr>`;
+ i.lines.forEach((l,k)=>{
+  const ti=tariffOf(l.code), tp=tariffOf(p.codes[k]);
+  const tl=t=>t===null?"":t.found?`<span class="tariff">${esc(t.d||"Found on UK Trade Tariff")} · duty ${t.tc}%</span>`:`<span class="tariff bad">Not on the UK Trade Tariff</span>`;
+  h+=row(`Line ${k+1}: ${esc(l.d)}`,
+   td(inp(s,"inv.code"+k,{id:1,label:`Invoice line ${k+1} code`})+tl(ti)),
+   td(inp(s,"pl.code"+k,{id:1,label:`Packing list line ${k+1} code`})+tl(tp)),
+   na,["inv.code"+k,"pl.code"+k]);
+  h+=row(`Quantity, unit price`,td(`<div style="display:flex;gap:6px">${inp(s,"inv.qty"+k,{label:`Line ${k+1} quantity`})}${inp(s,"inv.price"+k,{label:`Line ${k+1} unit price`})}</div>`),na,na,["inv.qty"+k,"inv.price"+k]);
+ });
+ h+="</tbody>";
+ $("#cmp").innerHTML=h;
 }
-function renderTL(R){
- const s=DATA[cur],st=status(R),c=counts(R);
- $("#tl-ref").textContent=`ETA ${s.eta}`;
- $("#tl").innerHTML=s.stages.map(([who,txt,state])=>{
-  let cls=state==="done"?"done":state==="now"?"now":"",own="";
-  if(state==="check"){ if(st==="red"){cls="held";txt=`Held: ${c.red} document issue${c.red>1?"s":""} to fix before the broker can prepare the declaration`;const ws=[...new Set(R.filter(r=>r.lv==="red").flatMap(r=>r.who.toLowerCase().split(" and ")))];own="Next: "+(ws.length>1?ws.slice(0,-1).join(", ")+" and "+ws[ws.length-1]:ws[0])+" to fix"} else if(st==="amb"){cls="now";txt=`${c.amb} point${c.amb>1?"s":""} to confirm, then over to the broker`;const wa=[...new Set(R.filter(r=>r.lv==="amb").flatMap(r=>r.who.toLowerCase().split(" and ")))];own="Next: "+wa.join(" and ")+" to confirm"} else {cls="done";txt="Documents agree. Ready for the broker to prepare the declaration";own="Next: broker"} }
-  return `<li class="${cls}"><span class="dot"></span><b>${who}</b><span>${esc(txt)}</span>${own?`<br><span class="own">${esc(own)}</span>`:""}</li>`}).join("");
+
+function mk(s,key,txt){const st=cellState(key);const v=txt!==undefined?txt:getF(s,key);if(!String(v||"").trim())return `<span class="mk miss">missing</span>`;return st?`<span class="mk ${st}">${esc(v)}</span>`:esc(v)}
+function renderPapers(s){
+ const i=s.inv,p=s.pl,b=s.bl;
+ const inv=`<article class="paper" aria-label="Commercial invoice"><h4>COMMERCIAL INVOICE</h4><div class="by">${esc(i.seller)}</div><dl>
+  <dt>Invoice</dt><dd class="id">${mk(s,"inv.no")}</dd><dt>Buyer</dt><dd>${mk(s,"inv.consignee")}</dd><dt>Importer EORI</dt><dd class="id">${mk(s,"inv.eori")}</dd><dt>Terms</dt><dd>${mk(s,"inv.incoterm")}</dd><dt>Origin</dt><dd>${mk(s,"inv.origin")}</dd></dl>
+  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}<br><span class="id">${mk(s,"inv.code"+k)}</span></span><span class="num">${mk(s,"inv.qty"+k)} × ${mk(s,"inv.price"+k)}</span></div>`).join("")}
+  <div class="ln" style="font-weight:600;margin-top:4px"><span>Total ${esc(i.currency)}</span><span class="num">${mk(s,"inv.total")}</span></div></div>
+  <div class="by" style="margin:10px 0 0">${(i.proof||"").trim()?esc(i.proof):"No origin declaration on this invoice"}</div></article>`;
+ const pl=`<article class="paper" aria-label="Packing list"><h4>PACKING LIST</h4><div class="by">${esc(i.seller)}</div><dl>
+  <dt>For invoice</dt><dd class="id">${mk(s,"pl.ref")}</dd><dt>Packages</dt><dd class="num">${mk(s,"pl.packages")}</dd><dt>Gross</dt><dd class="num">${mk(s,"pl.gross")} kg</dd><dt>Net</dt><dd class="num">${mk(s,"pl.net")} kg</dd></dl>
+  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}</span><span class="id">${mk(s,"pl.code"+k)}</span></div>`).join("")}</div></article>`;
+ const bl=`<article class="paper" aria-label="${esc(s.blName)}"><h4>${esc(s.blName.toUpperCase())}</h4><div class="by">${esc(s.blBy)}</div><dl>
+  <dt>Number</dt><dd class="id">${esc(b.no)}</dd><dt>Consignee</dt><dd>${mk(s,"bl.consignee")}</dd><dt>Container</dt><dd class="id">${mk(s,"bl.container")}</dd><dt>Seal</dt><dd class="id">${mk(s,"bl.seal")}</dd><dt>Packages</dt><dd class="num">${mk(s,"bl.packages")}</dd><dt>Gross</dt><dd class="num">${mk(s,"bl.gross")} kg</dd><dt>Discharge</dt><dd>${esc(b.port)}</dd></dl></article>`;
+ $("#papers").innerHTML=inv+pl+bl;
 }
-function card(r,fresh,prev){return `<li tabindex="0" role="button" data-f="${r.f.join(",")}" class="${fresh&&!prev.has(r.t+r.lv)?"fresh":""}"><span class="tag t-${r.lv}">${r.lv==="red"?"FIX":r.lv==="amb"?"CHECK":"OK"}</span><div><b>${esc(r.t)}</b><span>${esc(r.d)}</span>${r.why?`<span class="why-line">${esc(r.why)}</span>`:""}${r.who&&r.lv!=="grn"?`<span class="who">Who fixes it: ${esc(r.who)}</span>`:""}</div></li>`}
-function renderChecks(R,fresh){
- const c=counts(R),st=status(R),v=$("#verdict"),s=DATA[cur];
- v.className="verdict "+st;
- v.innerHTML=st==="red"?`<b>${c.red}</b><div class="vt"><strong>Not ready for the broker yet</strong>${c.red} to fix${c.amb?" · "+c.amb+" to confirm":""} · ${c.grn} passed</div>`:st==="amb"?`<b>${c.amb}</b><div class="vt"><strong>Nearly there</strong>${c.amb} to confirm · ${c.grn} passed</div>`:`<b>✓</b><div class="vt"><strong>Documents agree</strong>All ${R.length} checks passed. Over to the broker.</div>`;
- const prev=new Set(lastRun.map(r=>r.t+r.lv));
- const open=[...R.filter(r=>r.lv==="red"),...R.filter(r=>r.lv==="amb")], ok=R.filter(r=>r.lv==="grn");
- $("#ck").innerHTML=open.map(r=>card(r,fresh,prev)).join("");
- $("#ck-ok").innerHTML=ok.map(r=>card(r,false,prev)).join("");
- $("#passed-s").textContent=`${ok.length} check${ok.length===1?"":"s"} passed`;
- document.querySelectorAll("#ck li,#ck-ok li").forEach(li=>{const f=li.dataset.f.split(","),on=()=>glow(f,true),off=()=>glow([],false);li.onmouseenter=on;li.onfocus=on;li.onmouseleave=off;li.onblur=off;li.onclick=()=>jumpTo(f);li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jumpTo(f)}}});
- document.querySelectorAll(".f").forEach(f=>f.classList.remove("flag-red","flag-amb"));
- R.filter(r=>r.lv!=="grn").forEach(r=>r.f.forEach(p=>{ if(p==="inv.lines"){document.querySelectorAll('.f[data-p^="inv.qty"],.f[data-p^="inv.price"]').forEach(x=>x.classList.add("flag-"+r.lv));return}
-  const el=document.querySelector(`.f[data-p="${p}"]`); if(el&&!el.classList.contains("flag-red")) el.classList.add("flag-"+r.lv)}));
- $("#sim").hidden=!Object.keys(s.fix).length||Object.entries(s.fix).every(([p,v])=>getVal(p)===v);
- $("#jump-t").textContent=st==="red"?`${s.id}: ${c.red} to fix`:st==="amb"?`${s.id}: ${c.amb} to confirm`:`${s.id}: documents agree`;
- lastRun=R;
+
+function mailItems(res,who){return res.filter(r=>r.lv!=="grn"&&(who==="Supplier"?(r.o.startsWith("Supplier")||(r.o==="Customs broker"&&r.k==="codes")):(r.o==="Carrier"||/then carrier$/.test(r.o))))}
+function ownersOf(res){const m={};["Supplier","Carrier"].forEach(w=>{const n=mailItems(res,w).length;if(n)m[w]=n});return m}
+
+function renderFix(s,st){
+ const open=lastRes.filter(r=>r.lv!=="grn"), passed=lastRes.filter(r=>r.lv==="grn");
+ $("#c-fix").textContent=open.length; $("#c-fix").className="c"+(st.red?" red":"");
+ const v=$("#verdict");
+ if(st.red){v.className="verdict red";v.innerHTML=`<div><b>Not ready for the broker</b><span>${st.red} to fix${st.amb?`, ${st.amb} to confirm`:""}. ${daysTo(s.eta)} days until arrival, so there's time to fix it before anything is held.</span></div>`}
+ else if(st.amb){v.className="verdict amb";v.innerHTML=`<div><b>Nearly ready</b><span>No blockers. ${st.amb} ${st.amb===1?"point":"points"} for you or the broker to confirm.</span></div>`}
+ else {v.className="verdict grn";v.innerHTML=`<div><b>Ready for the broker</b><span>${passed.length} checks passed across the invoice, packing list and ${s.blName.toLowerCase()}.</span></div>`}
+ const own=ownersOf(lastRes);
+ const acts=[];
+ Object.keys(own).forEach(o=>{acts.push(`<button class="btn small${acts.length?"":" primary"}" type="button" data-mail="${esc(o)}">Draft email to ${esc(o.toLowerCase())} (${own[o]})</button>`)});
+ if(s.reply&&open.length) acts.push(`<button class="btn small" type="button" id="sim">Simulate the replies</button>`);
+ $("#acts").innerHTML=acts.join("");
+ $("#issues").innerHTML=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0" aria-label="${esc(r.t)}"><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("")
+  ||`<li class="why" style="padding:6px 2px">Nothing to fix on this shipment.</li>`;
+ $("#passed-s").textContent=`${passed.length} checks passed`;
+ $("#passed-l").innerHTML=passed.map(r=>`<li><i aria-hidden="true">✓</i><span><b style="font-weight:500">${esc(r.t)}</b> · ${esc(r.d)}</span></li>`).join("");
 }
-function glow(paths,on){document.querySelectorAll(".f.glow").forEach(f=>f.classList.remove("glow")); if(!on)return; paths.forEach(p=>{ if(p==="inv.lines"){document.querySelectorAll('.f[data-p^="inv.qty"],.f[data-p^="inv.price"]').forEach(x=>x.classList.add("glow"));return} const el=document.querySelector(`.f[data-p="${p}"]`); if(el) el.classList.add("glow")})}
-function jumpTo(paths){const p=paths[0]==="inv.lines"?"inv.total":paths[0];const inp=document.querySelector(`input[data-p="${p}"]`);if(!inp)return;inp.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});inp.classList.remove("pulse");void inp.offsetWidth;inp.classList.add("pulse");setTimeout(()=>inp.focus({preventScroll:true}),400)}
-function renderMail(R){
- const s=DATA[cur],bad=R.filter(r=>r.lv!=="grn"&&r.who&&/Supplier/.test(r.who));
- const other=R.filter(r=>r.lv!=="grn"&&!(r.who&&/Supplier/.test(r.who)));
- if(!bad.length){$("#mail").textContent=`Nothing to ask the supplier for ${s.id}.`+(other.length?`\n\nStill open, for others:\n`+other.map(r=>`· ${r.t} (${r.who})`).join("\n"):` All ${R.length} checks passed.`);return}
- const fix=bad.filter(r=>r.lv==="red"),conf=bad.filter(r=>r.lv==="amb");
- let t=`Subject: ${s.id} · ${s.inv.no}: documents to correct before customs\n\nHello ${s.inv.seller} team,\n\nBefore the import declaration for ${s.id} (${s.title}, ${s.route}) can be prepared, we compared the commercial invoice, packing list and ${SEA(s)?"bill of lading":"transport document"}.`;
- if(fix.length) t+=`\n\nPlease correct and resend:\n`+fix.map((r,k)=>`${k+1}. ${r.t}: ${r.d}`).join("\n");
- if(conf.length) t+=`\n\nPlease confirm:\n`+conf.map((r,k)=>`${k+1}. ${r.t}: ${r.d}`).join("\n");
- t+=`\n\nThe goods are due on ${s.eta}, so corrected documents by return will help avoid delays and storage charges.\n\nThank you,\nOperations team`;
- if(other.length) t+=`\n\n(Not for the supplier, handled separately: ${other.map(r=>r.t.toLowerCase()+" – "+r.who.toLowerCase()).join("; ")}.)`;
- $("#mail").textContent=t;
+
+function renderDuty(s){
+ const dp=dutyPlan(s), i=s.inv;
+ if(!dp){$("#duty").innerHTML=`<tr><td>Can't estimate: the invoice value is missing.</td><td></td></tr>`;$("#stake").innerHTML="";return}
+ const v=dp.v, r=(LIVE.rates&&LIVE.rates[v.curr])||RATES[v.curr];
+ const fin=`<input id="frt" inputmode="decimal" value="${esc(s.freight.amount)}" aria-label="Freight cost">`, iin=`<input id="ins" inputmode="decimal" value="${esc(s.freight.ins)}" aria-label="Insurance cost">`;
+ let rows=`<tr><td>Goods, per invoice lines<small>${v.linesOK?money(v.lines,v.curr):"incomplete"}</small></td><td>${v.linesOK?gbp(money2gbp(v.lines,v.curr)):"—"}</td></tr>`;
+ if(v.needF) rows+=`<tr><td>Freight to the UK border, ${esc(s.freight.cur)}<small>Your cost for this booking (sample figure)</small></td><td>${fin}</td></tr>`;
+ if(v.needI) rows+=`<tr><td>Insurance, ${esc(s.freight.cur)}<small>Sample figure</small></td><td>${iin}</td></tr>`;
+ rows+=`<tr><td>Customs value, estimated<small>${v.curr!=="GBP"?`At HMRC's ${RATE_MONTH} rate, ${r} ${v.curr} = £1`:""}</small></td><td>${gbp(v.cv)}</td></tr>`;
+ rows+=`<tr><td>Import duty<small>${dp.known?(dp.hasProof&&dp.stake>1?"Preferential rate, proof of origin on file":"Third-country rate from the UK Trade Tariff"):"Unknown until every code is valid"}</small></td><td>${dp.known?gbp(dp.duty):"—"}</td></tr>`;
+ rows+=`<tr><td>Import VAT at 20%<small>On customs value plus duty. UK delivery costs are added on the real declaration. Can be postponed to the VAT return: <a href="${LINK.pva}" target="_blank" rel="noopener">how</a></small></td><td>${dp.known?gbp(dp.vat):"—"}</td></tr>`;
+ rows+=`<tr class="tot"><td>Duty and VAT, estimated</td><td>${dp.known?gbp(dp.duty+dp.vat):"—"}</td></tr>`;
+ $("#duty").innerHTML=rows;
+ const key=dp.okey;
+ if(dp.known&&key&&dp.stake>1&&!dp.hasProof) $("#stake").innerHTML=`<div class="stake"><b>${gbp(dp.stake)} of duty depends on one document</b><p>These goods pay ${gbp(dp.tcDuty)} at the normal rate. With a valid proof of origin from ${esc(i.seller)}, the ${DEAL[key]} rate is 0%. <a href="${key==="IN"?LINK.india:LINK.eu}" target="_blank" rel="noopener">What counts as proof</a></p></div>`;
+ else if(dp.known&&key&&dp.stake>1) $("#stake").innerHTML=`<div class="stake ok"><b>Saving ${gbp(dp.stake)} with the preferential rate</b><p>Proof of origin is on file. The broker checks it before claiming.</p></div>`;
+ else $("#stake").innerHTML="";
+ $("#dsrc").innerHTML=`<span class="live${LIVE.ok?" on":""}"><i aria-hidden="true"></i>${LIVE.ok?"Rates checked live with HMRC":"HMRC rates from 21 Dec 2026"}</span> An estimate for planning, not customs advice. Codes on the tariff: ${[...new Set([...i.lines.map(l=>digits(l.code)),...s.pl.codes.map(digits)].filter(c=>{const t=tariffOf(c);return t&&t.found}))].map(c=>`<a href="${LINK.tariff+c}" target="_blank" rel="noopener" class="id">${c}</a>`).join(", ")}.`;
+ const f=$("#frt"),n=$("#ins");
+ if(f)f.addEventListener("change",e=>{s.freight.amount=e.target.value;log(s.id,`Freight cost set to ${e.target.value} ${s.freight.cur}`);render()});
+ if(n)n.addEventListener("change",e=>{s.freight.ins=e.target.value;log(s.id,`Insurance cost set to ${e.target.value} ${s.freight.cur}`);render()});
 }
-const CHIPS=["Where is my shipment?","When will it arrive?","Is the paperwork OK?","Can you clear it today?","How much duty will I pay?"];
-function answer(q){
- const s=DATA[cur],R=checks(s),st=status(R),c=counts(R),x=q.toLowerCase();
- const car=s.stages.find(z=>z[0]==="Carrier")[1];
- if(/duty|vat|tax|cost|price|how much|fee|charge/.test(x)) return {h:true,t:`I can't give duty or tax amounts. A customs specialist on the team will reply with the right figure. I've passed your question on for ${s.id}.`};
- if(/today|now|urgent|asap|guarantee|promise|clear it|release/.test(x)) return {h:true,t:`I can't promise a clearance time. ${st==="red"?`There are ${c.red} document issues to fix first.`:"The documents are with the team for the declaration."} A person will get back to you about timing.`};
- if(/paper|document|docs|invoice|problem|issue|hold/.test(x)) return {t: st==="red"?`${s.id} has ${c.red} document issue${c.red>1?"s":""} to fix before customs: ${R.filter(r=>r.lv==="red").map(r=>r.t.charAt(0).toLowerCase()+r.t.slice(1)).join("; ")}. We're on it with the supplier.`:st==="amb"?`${s.id}'s documents have no hard errors. ${c.amb} small point${c.amb>1?"s are":" is"} being confirmed.`:`${s.id}'s documents all agree. They're with the broker for the declaration.`};
- if(/when|arrive|eta|deliver|date|late/.test(x)) return {t:`${s.id} is estimated to arrive at ${s.bl.port} on ${s.eta}. Warehouse: ${s.stages.find(z=>z[0]==="Warehouse")[1]}.`};
- if(/where|track|status|ship|container|vessel/.test(x)) return {t:`${s.id} (${s.title}): ${car}. Route ${s.route}.`};
- if(/hello|hi\b|hey/.test(x)) return {t:`Hello. I can tell you where ${s.id} is, when it arrives and whether the paperwork is in order.`};
- return {h:true,t:`I don't have that in the shipment record, so I've passed it to a person on the team. They'll reply here.`};
+
+function mailFor(s,who){
+ const items=mailItems(lastRes,who);
+ const brand=($("#bn").value||"").trim()||"[Your company]";
+ if(!items.length) return null;
+ const to=who==="Supplier"?s.inv.seller:who==="Carrier"?"the carrier's documentation team":who;
+ const ref=who==="Carrier"?s.bl.no:s.inv.no;
+ const body=`Hello,\n\nWe're preparing the UK import for ${s.id} (${s.title}, ${who==="Carrier"?"B/L "+s.bl.no:"invoice "+s.inv.no}, arriving ${fmtDate(s.eta)}). Before our customs broker can file, we need the following:\n\n`+
+  items.map((r,k)=>`${k+1}. ${r.t}. ${r.d}${r.n?"\n   Please: "+r.n.replace(/^Supplier /,"").replace(/^Ask /,"ask ")+".":""}`).join("\n\n")+
+  `\n\nCorrected documents by ${fmtDate(new Date(DAY0.getTime()+3*864e5).toISOString().slice(0,10))} would keep the goods moving on arrival.\n\nThank you,\n${brand} operations`;
+ return {to,subj:`${s.id}: documents needed before UK customs (ref ${ref})`,body,n:items.length};
 }
-function say(text,who,hand){const m=document.createElement("div");m.className="msg "+who+(hand?" hand":"");m.textContent=text;if(hand){const sm=document.createElement("small");sm.textContent="Handed to a person";m.appendChild(sm)}$("#chat").appendChild(m);$("#chat").scrollTop=1e6}
-function ask(q){if(!q.trim())return;say(q,"out");const a=answer(q);setTimeout(()=>say(a.t,"in",a.h),350)}
-function renderChat(){$("#chat").innerHTML="";say(`Customer view for ${DATA[cur].id}. Ask a question, or tap one below.`,"in");$("#chips").innerHTML=CHIPS.map(c=>`<button class="chip" type="button">${c}</button>`).join("");$("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>ask(b.textContent))}
-$("#askf").onsubmit=e=>{e.preventDefault();ask($("#ask").value);$("#ask").value=""};
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>{x.setAttribute("aria-selected",x===t);$("#"+x.getAttribute("aria-controls")).hidden=x!==t})});
-$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#mail").textContent);$("#copied").textContent="Copied"}catch(e){$("#copied").textContent="Select the text to copy"}};
-$("#reset").onclick=()=>{DATA[cur]=JSON.parse(JSON.stringify(BASE[cur]));renderAll()};
-$("#sim").onclick=()=>{const s=DATA[cur];Object.entries(s.fix).forEach(([p,v])=>{setVal(p,v);const inp=document.querySelector(`input[data-p="${p}"]`);if(inp){inp.value=v;inp.classList.remove("pulse");void inp.offsetWidth;inp.classList.add("pulse")}});run(true);say(`Update: the supplier sent corrected documents for ${s.id}.`,"in")};
-function run(fresh){const t0=performance.now();const R=checks(DATA[cur]);renderChecks(R,fresh);renderTL(R);renderMail(R);renderShips();const ms=performance.now()-t0;$("#ck-meta").textContent=`${R.length} checks in ${ms<1?"under 1":Math.round(ms)} ms, in your browser · tap a result to jump to its field`;return R}
-function renderAll(){lastRun=[];renderDocs();run(false);renderChat()}
-function mode(){document.body.classList.toggle("clean",location.hash==="#clean")}
-addEventListener("hashchange",mode);mode();
-renderAll();
+function renderMsg(s){
+ const own=ownersOf(lastRes);
+ const kinds=["Supplier"]; if(own["Carrier"])kinds.push("Carrier"); kinds.push("Customer chat");
+ if(!kinds.includes(msgKind))msgKind=kinds[0];
+ $("#msgseg").innerHTML=kinds.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===msgKind}">${k==="Customer chat"?k:"Email to "+k.toLowerCase()}</button>`).join("");
+ if(msgKind==="Customer chat"){renderChat(s);return}
+ const m=mailFor(s,msgKind);
+ if(!m){$("#msgbody").innerHTML=`<p class="rule">Nothing to ask the ${msgKind.toLowerCase()} on this shipment.</p>`;return}
+ $("#msgbody").innerHTML=`<div class="mail"><div class="h">To: <b>${esc(m.to)}</b><br>Subject: <b>${esc(m.subj)}</b></div><div class="b" id="mailb">${esc(m.body)}</div></div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn small primary" id="copy" type="button">Copy email</button><span class="rule" style="margin:0">Written from the open issues only. A person reviews and sends it.</span></div>`;
+ $("#copy").addEventListener("click",()=>{const t=`Subject: ${m.subj}\n\n${m.body}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Email copied")).catch(()=>toast("Select the text to copy it"));log(s.id,`Email to ${msgKind.toLowerCase()} copied (${m.n} ${m.n===1?"item":"items"})`)});
 }
+
+/* customer chat: answers only from the shipment record */
+const CHAT={};
+function answer(s,q){
+ q=q.toLowerCase(); const st=statusOf(s); const d=daysTo(s.eta);
+ if(/where|eta|arriv|when/.test(q)) return `${s.id} is due at ${s.to.split(",")[0]} on ${fmtDate(s.eta)}, ${d} days from now. ${s.steps.find(x=>x[2]==="now")[1]}.`;
+ if(/deliver|warehouse/.test(q)) return `${s.steps[4][1]}. That depends on customs releasing the goods after arrival.`;
+ if(/document|paper|missing|problem|issue|hold|held|ready/.test(q)) return st.red?`We're waiting for ${st.red} corrected ${st.red===1?"document detail":"document details"} before your customs entry can be prepared. We've already asked for them, and there's still time before arrival.`:st.amb?`Your documents are nearly ready. We're confirming ${st.amb} ${st.amb===1?"detail":"details"} with the supplier and broker.`:`Your documents are complete and ready for the customs declaration.`;
+ if(/duty|vat|tax|cost|price|pay|charge/.test(q)) return `I can't confirm duty or charges in this chat. I've passed your question to the team, who'll reply by email. (In this demo, nothing is actually sent.)`;
+ return `I can answer questions about arrival, delivery and documents for ${s.id}. For anything else I'll pass you to the team. (In this demo, nothing is actually sent.)`;
+}
+function renderChat(s){
+ if(!CHAT[s.id])CHAT[s.id]=[{me:false,t:`Hi, this is ${(($("#bn").value||"").trim()||"the")} shipment assistant for ${s.inv.consignee}. Ask me about ${s.id}.`}];
+ $("#msgbody").innerHTML=`<div class="chat" id="chat" aria-live="polite">${CHAT[s.id].map(m=>`<div class="bub ${m.me?"me":"bot"}">${esc(m.t)}${m.me?"":`<small>Answered from the shipment record</small>`}</div>`).join("")}</div>
+  <div class="chips">${["When does it arrive?","Are the documents ready?","When will it be delivered?","How much duty will I pay?"].map(c=>`<button class="chip" type="button">${c}</button>`).join("")}</div>
+  <form class="ask" id="askf"><input id="ask" placeholder="Ask as the customer would" aria-label="Customer question" autocomplete="off"><button class="btn small primary" type="submit">Send</button></form>
+  <p class="rule">Answers come only from the shipment record. Questions about money or promises go to a person.</p>`;
+ const ch=$("#chat");ch.scrollTop=ch.scrollHeight;
+ const ask=t=>{if(!t.trim())return;CHAT[s.id].push({me:true,t});CHAT[s.id].push({me:false,t:answer(s,t)});log(s.id,`Customer asked: "${t}"`,"Customer");renderChat(s)};
+ document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
+ $("#askf").addEventListener("submit",e=>{e.preventDefault();ask($("#ask").value)});
+}
+
+function renderLog(){
+ const s=DATA[cur];
+ const items=LOG.filter(x=>x.id===s.id||x.id==="*");
+ $("#log").innerHTML=items.map(x=>`<li><time>${x.time}</time><div>${esc(x.text)}<div class="w">${esc(x.who)}</div></div></li>`).join("");
+}
+
+function renderPrintHead(s,st){
+ const brand=($("#bn").value||"").trim();
+ $("#printhead").innerHTML=`<h1 style="font-size:18px;margin:0">Pre-arrival report · ${esc(s.id)}</h1><p style="margin:4px 0 0;color:#555">${brand?esc(brand)+" · ":""}Prepared ${fmtDate("2026-12-21")} · ${st.red} to fix, ${st.amb} to confirm</p>`;
+}
+
+function render(){
+ const s=DATA[cur];
+ lastRes=run(s);
+ const st={r:lastRes,red:lastRes.filter(x=>x.lv==="red").length,amb:lastRes.filter(x=>x.lv==="amb").length};
+ renderRail(); renderHead(s,st);
+ const ae=document.activeElement, af=ae&&ae.dataset&&ae.dataset.f, pos=af?ae.selectionStart:null;
+ if(view==="cmp")renderCompare(s); else renderPapers(s);
+ if(af){const el=document.querySelector(`.cell[data-f="${af}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+ renderFix(s,st); renderDuty(s); if(tab==="msg")renderMsg(s); if(tab==="log")renderLog(); renderPrintHead(s,st);
+}
+
+/* ======================= interactions ======================= */
+let editTimer=null, editStart={};
+document.addEventListener("input",e=>{
+ const el=e.target; if(!el.classList.contains("cell"))return;
+ const s=DATA[cur], k=el.dataset.f; if(!(k in editStart))editStart[k]=getF(s,k);
+ setF(s,k,el.value); selIssue=-1; render();
+ clearTimeout(editTimer); editTimer=setTimeout(()=>{Object.keys(editStart).forEach(f=>{const was=editStart[f],now=getF(s,f);if(was!==now)log(s.id,`${labelOf(f)} changed: ${was||"blank"} → ${now||"blank"}`)});editStart={};const st=statusOf(s);log(s.id,`Checks re-run: ${st.red} to fix, ${st.amb} to confirm`,"Shipment Desk")},900);
+});
+function labelOf(f){const el=document.querySelector(`.cell[data-f="${f}"]`);return el?el.getAttribute("aria-label"):f}
+
+$("#ships").addEventListener("click",e=>{const b=e.target.closest(".ship");if(b)select(+b.dataset.k)});
+function select(k){cur=k;selIssue=-1;render();if(innerWidth<980)$("#sh-title").scrollIntoView({block:"start",behavior:"smooth"})}
+
+$("#issues").addEventListener("click",e=>{const li=e.target.closest(".issue");if(!li||e.target.closest("a"))return;focusIssue(+li.dataset.i)});
+$("#issues").addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest(".issue");if(li)focusIssue(+li.dataset.i)}});
+function focusIssue(k){
+ const open=lastRes.filter(r=>r.lv!=="grn"); const r=open[k]; if(!r)return; selIssue=k;
+ document.querySelectorAll(".issue").forEach((x,j)=>x.classList.toggle("sel",j===k));
+ if(view!=="cmp"){setView("cmp")}
+ if(innerWidth<=640)setM("docs");
+ const first=(r.f||[]).map(f=>document.querySelector(`.cell[data-f="${f}"]`)).filter(Boolean);
+ if(first[0]){first[0].scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});first.forEach(x=>{x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse")})}
+}
+$("#acts").addEventListener("click",e=>{
+ const m=e.target.closest("[data-mail]"); if(m){msgKind=m.dataset.mail;setTab("msg");return}
+ if(e.target.id==="sim")simulate();
+});
+function simulate(){
+ const s=DATA[cur]; const before=statusOf(s);
+ [s.reply,s.reply2,s.reply3].filter(Boolean).forEach((rp,n)=>{Object.entries(rp.fields).forEach(([f,v])=>setF(s,f,v));log(s.id,rp.note,rp.who)});
+ s.replied=true; render();
+ const after=statusOf(s);
+ log(s.id,`Checks re-run: ${after.red} to fix, ${after.amb} to confirm`,"Shipment Desk");
+ toast(`Replies applied: ${before.red+before.amb-after.red-after.amb} issues closed`);
+ const v=$("#verdict");v.classList.add("fixed-flash");
+}
+$("#reset").addEventListener("click",()=>{const s=DATA[cur];DATA[cur]=JSON.parse(JSON.stringify(BASE[cur]));delete CHAT[s.id];log(s.id,"Shipment reset to the documents as received");selIssue=-1;render()});
+
+function setView(v){view=v;$("#v-cmp").setAttribute("aria-pressed",v==="cmp");$("#v-pap").setAttribute("aria-pressed",v==="pap");$("#cmpview").hidden=v!=="cmp";$("#papview").hidden=v!=="pap";render()}
+$("#v-cmp").addEventListener("click",()=>setView("cmp"));
+$("#v-pap").addEventListener("click",()=>setView("pap"));
+
+const TABS=["fix","duty","msg","log"];
+function setTab(t){tab=t;TABS.forEach(x=>{const b=$("#t-"+x);b.setAttribute("aria-selected",x===t);b.tabIndex=x===t?0:-1;$("#p-"+x).hidden=x!==t});if(innerWidth<=640)setM("issues");render()}
+TABS.forEach(x=>$("#t-"+x).addEventListener("click",()=>setTab(x)));
+document.querySelector(".tabs").addEventListener("keydown",e=>{const i=TABS.indexOf(tab);if(e.key==="ArrowRight"){setTab(TABS[(i+1)%4]);$("#t-"+tab).focus()}if(e.key==="ArrowLeft"){setTab(TABS[(i+3)%4]);$("#t-"+tab).focus()}});
+$("#msgseg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){msgKind=b.dataset.k;renderMsg(DATA[cur])}});
+
+function setM(m){$("#work").className="work m-"+m;document.querySelectorAll("#mtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
+$("#mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setM(b.dataset.m)});
+
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(/^[1-3]$/.test(e.key)){select(+e.key-1)}
+ const open=lastRes.filter(r=>r.lv!=="grn").length;
+ if(e.key==="j"&&open){setTab("fix");focusIssue(Math.min(open-1,selIssue+1))}
+ if(e.key==="k"&&open){setTab("fix");focusIssue(Math.max(0,selIssue-1))}
+ if(e.key==="p"){doPrint()}
+});
+function doPrint(){const s=DATA[cur];log(s.id,"Pre-arrival report printed");const prev=tab;setTab("fix");TABS.forEach(x=>{if(x==="duty")$("#p-duty").hidden=false});window.print();setTab(prev)}
+$("#printbtn").addEventListener("click",doPrint);
+
+/* white-label */
+const COLORS=["#0B4DA2","#0F6B5C","#7A1F3D","#1F2937","#B45309"];
+function applyBrand(name,color,silent){
+ name=(name||"").trim().slice(0,40);
+ document.documentElement.style.setProperty("--brand",color);
+ const soft=color+"1A"; document.documentElement.style.setProperty("--brand-soft",soft);
+ $("#logo").textContent=(name||"Shipment Desk").trim()[0].toUpperCase();
+ $("#bname").textContent=name?name:"Shipment Desk";
+ $("#bfor").textContent=name?"Shipment Desk":"sample workspace";
+ document.body.classList.toggle("clean",!!name||location.hash==="#clean");
+ $("#sw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===color));
+ if(!silent&&name)log("*",`Workspace shown as ${name}`);
+}
+$("#sw").innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="false"></button>`).join("");
+let brandColor=COLORS[0];
+$("#sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;brandColor=b.dataset.c;applyBrand($("#bn").value,brandColor)});
+$("#bn").addEventListener("input",()=>applyBrand($("#bn").value,brandColor,true));
+$("#bn").addEventListener("change",()=>{applyBrand($("#bn").value,brandColor);render()});
+$("#brandbtn").addEventListener("click",()=>{const p=$("#pop");p.hidden=!p.hidden;$("#brandbtn").setAttribute("aria-expanded",!p.hidden);if(!p.hidden)$("#bn").focus()});
+$("#breset").addEventListener("click",()=>{$("#bn").value="";brandColor=COLORS[0];applyBrand("",brandColor);render()});
+$("#bcopy").addEventListener("click",()=>{const u=new URL(location.href);u.search="";u.hash="";const n=($("#bn").value||"").trim();if(n)u.searchParams.set("for",n);if(brandColor!==COLORS[0])u.searchParams.set("c",brandColor.slice(1));(navigator.clipboard?navigator.clipboard.writeText(u.toString()):Promise.reject()).then(()=>toast("Branded link copied")).catch(()=>toast(u.toString()))});
+document.addEventListener("click",e=>{const p=$("#pop");if(!p.hidden&&!e.target.closest("#pop")&&!e.target.closest("#brandbtn")){p.hidden=true;$("#brandbtn").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#pop").hidden){$("#pop").hidden=true;$("#brandbtn").focus()}});
+
+/* ======================= live HMRC data ======================= */
+async function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))])}
+async function liveTariff(code){
+ const r=await withTimeout(fetch("https://www.trade-tariff.service.gov.uk/api/v2/commodities/"+code),5000);
+ if(r.status===404)return {found:false,src:"live"};
+ if(!r.ok)throw new Error("http "+r.status);
+ const j=await r.json(); const inc=j.included||[]; const by=(t,id)=>inc.find(x=>x.type===t&&x.id===id);
+ const rate=(mt,ga)=>{const m=inc.find(x=>x.type==="measure"&&x.attributes.import&&x.relationships.measure_type?.data?.id===mt&&x.relationships.geographical_area?.data?.id===ga);if(!m)return null;const de=by("duty_expression",m.relationships.duty_expression?.data?.id);const n=de?parseFloat(String(de.attributes.base||"").replace(/<[^>]+>/g,"")):NaN;return isNaN(n)?null:n};
+ const tc=rate("103","1011"); if(tc===null)throw new Error("no rate");
+ const snap=TARIFF[code]||{};
+ return {found:true,src:"live",d:snap.d||String(j.data.attributes.formatted_description||"").replace(/<[^>]+>/g,""),tc,pref:{IN:rate("142","IN")??tc,EU:rate("142","1013")??tc}};
+}
+async function goLive(){
+ if(LIVE.tried)return; LIVE.tried=true;
+ const codes=new Set(); DATA.forEach(s=>{s.inv.lines.forEach(l=>codes.add(digits(l.code)));s.pl.codes.forEach(c=>codes.add(digits(c)))}); Object.keys(TARIFF).forEach(c=>codes.add(c));
+ try{
+  const res=await Promise.all([...codes].filter(c=>c.length===10).map(async c=>[c,await liveTariff(c)]));
+  res.forEach(([c,t])=>LIVE.tariff[c]=t);
+  try{const t=await withTimeout(fetch("https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/files/monthly_csv_2026-12.csv"),5000);if(t.ok){const csv=await t.text();const R={GBP:1};csv.split("\n").forEach(l=>{const p=l.split(",");if(p[2]&&/^(USD|EUR)$/.test(p[2]))R[p[2]]=parseFloat(p[3])});if(R.USD&&R.EUR)LIVE.rates=R}}catch(e){}
+  LIVE.ok=true; log("*","Commodity codes and duty rates re-checked live with HMRC's UK Trade Tariff","Shipment Desk"); render();
+ }catch(e){LIVE.tariff={};LIVE.ok=false;render()}
+}
+
+/* ======================= boot ======================= */
+const q=new URLSearchParams(location.search);
+const qn=q.get("for"), qc=q.get("c");
+if(qc&&/^[0-9a-fA-F]{6}$/.test(qc))brandColor="#"+qc;
+if(qn)$("#bn").value=qn;
+applyBrand(qn||"",brandColor,true);
+window.addEventListener("hashchange",()=>applyBrand($("#bn").value,brandColor,true));
+LOG.push({id:"BD-2422",time:"09:05",text:"3 documents received by email and read: invoice SS/26/0877, packing list, bill of lading HLCU2412018401",who:"Shipment Desk"});
+LOG.push({id:"BD-2417",time:"09:06",text:"3 documents received by email and read: invoice KT/EX/2026/1142, packing list, bill of lading MAEU241893012",who:"Shipment Desk"});
+LOG.push({id:"BD-2430",time:"09:07",text:"3 documents received by email and read: invoice VH-2026-1184, packing list, house bill FRT-HBL-26-0415",who:"Shipment Desk"});
+DATA.forEach(s=>{const st=statusOf(s);LOG.unshift({id:s.id,time:"09:08",text:`Checks run: ${st.red} to fix, ${st.amb} to confirm`,who:"Shipment Desk"})});
+render();
+if("fetch" in window) setTimeout(goLive,300);
+window.__SD={DATA,run:()=>run(DATA[cur]),select,simulate,tariffOf,dutyPlan:()=>dutyPlan(DATA[cur]),LIVE,setTab,setView};
+})();
 </script>
 </body>
 </html>
