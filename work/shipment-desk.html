@@ -13,10 +13,10 @@
 :root{
  --canvas:#EDF0F3; --desk:#D8DDE3; --stencil:"Big Shoulders Stencil Display","IBM Plex Sans",sans-serif; --surface:#FFFFFF; --paper:#FCFCFA; --ink:#121821; --ink2:#384150; --muted:#5D6776; --faint:#8A93A1;
  --line:#DCE1E8; --line2:#E9EDF2;
- --brand:#0B4DA2; --brand-ink:#FFFFFF; --brand-soft:#E6EEF9;
- --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B1;
- --amb:#8A5300; --amb-soft:#FFF4DB; --amb-line:#F2CF7F;
- --grn:#17663F; --grn-soft:#E7F5EC; --grn-line:#A9D8BC;
+ --brand:#0F2942; --brand-ink:#FFFFFF; --brand-soft:#E6EEF9;
+ --red:#B91C1C; --red-soft:#FEF2F2; --red-line:#FECACA;
+ --amb:#B45309; --amb-soft:#FFFBEB; --amb-line:#FDE68A;
+ --grn:#15803D; --grn-soft:#F0FDF4; --grn-line:#BBF7D0;
  --r:10px; --r-sm:7px;
  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 1px rgba(16,24,40,.04);
  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -198,7 +198,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
 .sticky{display:grid;gap:3px;margin-top:22px;margin-left:18px;padding:12px 14px 14px;background:#FFF6BF;box-shadow:0 10px 18px -12px rgba(16,24,40,.45);transform:rotate(1.4deg);font-size:12.5px;color:#3B3410;max-width:240px}
 .sticky b{font-size:12px;font-variant:small-caps;letter-spacing:.05em}
 .sticky .mk{font-family:var(--mono)}
-.desk-note{position:absolute;z-index:1;top:24px;left:22px;right:230px;margin:0;font-size:13px;color:#3E4755}
+.desk-note{position:absolute;z-index:1;top:26px;left:28px;right:250px;margin:0;font-size:13px;color:#3E4755}
 .mk.miss{background:#FBD3CF;color:var(--red);font-style:italic}
 
 /* side panel */
@@ -375,6 +375,90 @@ body.clean .credit{display:none}
  .fine{padding:0}
 }
 .printhead{display:none}
+/* ===== v4.1 design pass ===== */
+.intro{padding:16px 20px 12px;align-items:center}
+.intro h1{font-size:clamp(22px,2.1vw,28px)}
+.intro p{font-size:15px;margin-top:4px}
+.intro .note{font-size:12.5px}
+.rail{grid-template-columns:200px minmax(0,1fr)}
+.rail .rail-h{padding:10px 16px}
+.rail .rail-h p{font-size:12.5px}
+.ship{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.ship-main{flex:1;min-width:0;line-height:1.3}
+.ship-main b{font-size:14px}
+.ship-t{display:inline;font-size:14px;color:var(--ink2);margin:0}
+.ship-m{display:block;font-size:12px;margin:1px 0 0}
+.ship[aria-current="true"]{background:#F3F5F8;border-color:#D5DBE3;box-shadow:inset 0 -2px 0 var(--brand)}
+.sd{width:8px;height:8px;border-radius:50%;flex:none}
+.sd.red{background:var(--red)} .sd.amb{background:#D97706} .sd.grn{background:var(--grn)}
+.keys{gap:0;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.key,.key.red,.key.amb,.key.grn{border:0;border-right:1px solid var(--line2);border-radius:0;padding:14px 18px 15px;background:#fff}
+.key:last-child{border-right:0}
+.key .v{font-size:34px}
+.token{width:52px!important;display:inline-block;padding:0 4px!important;font-family:var(--mono);font-size:12.5px!important;color:var(--brand);background:#F1F4F8!important;border:1px solid transparent!important;border-bottom:1.5px dashed #64748B!important;border-radius:3px!important;text-align:right;margin:0 3px}
+.token:focus{border:1px solid var(--brand)!important;background:#fff!important;outline:none}
+.step:before{background:none!important;height:0;border-top:2px dashed #CBD5E1;top:8px}
+.step.done:before{border-top:3px solid var(--brand);top:7px}
+.step.done .dot{background:var(--brand);border-color:var(--brand)}
+.step.now .dot{animation:beacon 2.4s ease-out infinite}
+@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(15,41,66,.35)}70%{box-shadow:0 0 0 9px rgba(15,41,66,0)}100%{box-shadow:0 0 0 0 rgba(15,41,66,0)}}
+.desk{background:#E6E1D7;background-image:radial-gradient(rgba(28,25,23,.11) 1px,transparent 1px);background-size:20px 20px;box-shadow:inset 0 2px 10px rgba(28,25,23,.08),inset 0 0 0 1px rgba(28,25,23,.06);padding:70px 28px 32px}
+.papers{gap:28px}
+.paper{border-radius:2px;box-shadow:0 1px 2px rgba(28,25,23,.08),0 10px 24px -6px rgba(28,25,23,.10),0 20px 36px -14px rgba(28,25,23,.08);transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s,filter .2s}
+.papers>.paper:nth-child(1){background:#FFFDF8;border-top:3px solid #1C1917;transform:rotate(-.6deg)}
+.papers>.paper:nth-child(2){background:#FAF9F4;transform:rotate(.45deg);margin-top:14px}
+.papers>div>.paper{background:#F4F7FA;transform:rotate(-.35deg)}
+.papers>div>.paper .ph-top{background:#0F2942;border-bottom:0}
+.papers>div>.paper .ph-top h4,.papers>div>.paper .ph-top .by{color:#F8FAFC}
+.fb>div,.fb{border-color:#E2DDD5}
+.fb{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.fb.one{grid-template-columns:1fr}
+.fb .fv{white-space:nowrap}
+.fl{font-variant:normal;text-transform:uppercase;font-size:10px;font-weight:600;letter-spacing:.08em;color:#57534E}
+.desk.focus .paper,.desk.focus .sticky{opacity:.62;filter:saturate(.5)}
+.desk.focus .paper.lift,.desk.focus .sticky.lift{opacity:1;filter:none}
+.paper.lift{transform:translateY(-3px) rotate(0deg)!important}
+.nb{position:static;display:inline-block;vertical-align:1px;margin-left:5px;width:17px;height:17px;box-shadow:none;font-family:var(--font)}
+.mk.bad{background:rgba(185,28,28,.09);box-shadow:inset 0 -1.5px 0 #B91C1C}
+.mk.warn{background:rgba(180,83,9,.10);box-shadow:inset 0 -1.5px 0 #B45309}
+.threads path.halo{stroke:#FFFDF8;stroke-width:5;opacity:.9;stroke-dasharray:none}
+.threads path.halo.dim{opacity:.15}
+.threads path.red{stroke:#B91C1C;stroke-width:1.75} .threads path.amb{stroke:#B45309;stroke-width:1.75}
+.threads path.dim{opacity:.2} .threads path.on{stroke-width:2.4;opacity:1}
+.stamp{top:12px;right:30px;mix-blend-mode:multiply;background:transparent;font-size:26px;letter-spacing:.14em;border-width:2.5px;border-radius:3px;outline:1px solid currentColor;outline-offset:2px;padding:6px 14px 5px;filter:url(#ink);opacity:.86;transform:rotate(-7.5deg)}
+.stamp.red{color:#B91C1C} .stamp.amb{color:#B45309} .stamp.grn{color:#15803D}
+.stamp.thump{animation:thump .3s cubic-bezier(.16,1,.3,1) 1}
+@keyframes thump{0%{transform:rotate(-7.5deg) scale(1.3);opacity:0}100%{transform:rotate(-7.5deg) scale(1);opacity:.86}}
+.sticky{position:relative;background:linear-gradient(170deg,#FEF5B0 0%,#FDE68A 100%);color:#451A03;border-radius:1px;box-shadow:0 1px 2px rgba(28,25,23,.08),0 10px 18px -6px rgba(28,25,23,.16);transition:opacity .2s,filter .2s,transform .24s}
+.sticky:before{content:"";position:absolute;top:-6px;left:50%;width:34px;height:12px;background:rgba(255,255,255,.55);border:1px solid rgba(28,25,23,.06);transform:translateX(-50%) rotate(-2deg)}
+.sticky .mk.bad{background:none;box-shadow:none;text-decoration:underline wavy #B91C1C;text-underline-offset:3px;color:#7F1D1D}
+.issue.sel{border-color:var(--line);box-shadow:none;background:#FEF2F2;border-left:3px solid var(--red)}
+.issue.amb.sel{background:#FFFBEB;border-left-color:#B45309}
+.dock{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:4px;background:#18181B;color:#FAFAFA;border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;box-shadow:0 10px 25px rgba(0,0,0,.22)}
+.dock .dk-dot{width:6px;height:6px;border-radius:50%;background:#22C55E}
+.dock .dk-l{color:#A1A1AA;margin:0 6px 0 4px}
+.dock button{border:0;background:transparent;color:#FAFAFA;font:500 12.5px var(--font);padding:6px 10px;border-radius:999px;cursor:pointer}
+.dock button:hover{background:#27272A}
+.dock button:disabled{color:#71717A;cursor:default;background:none}
+.pop{position:fixed;top:auto;bottom:64px;right:18px}
+.toast{bottom:74px}
+@media (max-width:640px){
+ .dock{left:10px;right:10px;bottom:10px;justify-content:center;padding:5px 6px}
+ .dock .dk-l{display:none}
+ .dock button{padding:6px 8px;font-size:12px}
+ .keys{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .keys .key:first-child{grid-column:auto}
+ .key{padding:10px 10px 11px}
+ .key .v{font-size:21px}
+ .key .l{font-size:11.5px;line-height:1.3}
+ .key .s{display:none}
+ .ship{min-width:0;flex:none;width:auto;white-space:nowrap}
+ .ship-m{display:none}
+ .ship-t{display:none}
+ .rail .ships{padding:8px;gap:6px}
+ .fine{padding-bottom:70px}
+}
+@media print{.dock{display:none!important}}
 .stepmore{display:none;margin-top:10px}
 .btn.demo{border-style:dashed;color:var(--ink2);background:#FAFBFC}
 .issue .why{display:none}
@@ -402,7 +486,6 @@ select.cell{appearance:auto;padding:5px 4px}
   <div class="mark"><span class="logo" id="logo" aria-hidden="true">S</span><b id="bname">Shipment Desk</b><span class="for" id="bfor">sample workspace</span></div>
   <div class="today">Today in this demo: <b>Mon 21 Dec 2026</b></div>
   <div class="bar-act">
-   <button class="btn hide-s" id="brandbtn" type="button" aria-expanded="false" aria-controls="pop">Show as your company</button>
    <button class="btn hide-s" id="printbtn" type="button">Pre-arrival report</button>
    <a class="btn primary credit" href="#pilot">Try it on real shipments</a>
   </div>
@@ -458,7 +541,7 @@ select.cell{appearance:auto;padding:5px 4px}
     </div>
     <div id="cmpview" hidden><div class="cmp-wrap"><table class="cmp" id="cmp"></table></div></div>
     <div id="papview"><div class="desk" id="desk"><div class="papers" id="papers"></div><svg class="threads" id="threads" aria-hidden="true"></svg><div class="stamp" id="stamp" aria-hidden="true"></div><p class="desk-note" id="desknote"></p></div></div>
-    <div class="cmp-foot"><span id="foothint">Switch to Field by field to edit any value. The checks re-run as you type.</span><button class="btn small" id="reset" type="button">Reset this shipment</button></div>
+    <div class="cmp-foot"><span id="foothint">Switch to Field by field to edit any value. The checks re-run as you type.</span></div>
    </section>
 
    <section class="card" id="side" aria-label="Results">
@@ -516,9 +599,11 @@ select.cell{appearance:auto;padding:5px 4px}
 
 <footer class="fine">
  <p>All companies, people, shipments, freight costs and document numbers on this page are invented, and the activity is simulated. Commodity codes, duty rates and the UK–India and EU–UK preference rates come from HMRC's UK Trade Tariff (snapshot 21 Dec 2026, re-checked live when the page can reach it). Exchange rates are HMRC's monthly rates. A preferential rate applies only if the goods meet the agreement's origin rules and the evidence is valid; the broker decides. Estimates on this page are for planning only and are not customs advice.</p>
- <p>Version 4.0 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
+ <p>Version 4.1 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
 </footer>
 
+<div class="dock" role="group" aria-label="Demo controls"><span class="dk-dot" aria-hidden="true"></span><span class="dk-l">Demo</span><button type="button" id="sim">Simulate the replies</button><button type="button" id="reset">Reset</button><button type="button" id="brandbtn" aria-expanded="false" aria-controls="pop">Show as your company</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter></svg>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -778,7 +863,9 @@ function renderRail(){
  $("#ships").innerHTML=DATA.map((s,k)=>{const st=statusOf(s);if(st.red||st.amb)need++;else ready++;
   const dp=dutyPlan(s); if(dp&&dp.known&&!dp.hasProof)save+=dp.stake;
   const pill=st.red?`<span class="pill red">${st.red} to fix</span>`:st.amb?`<span class="pill amb">${st.amb} to confirm</span>`:`<span class="pill grn">Ready for broker</span>`;
-  return `<li><button class="ship" type="button" data-k="${k}" aria-current="${k===cur}"><div class="ship-top"><b>${s.id}</b>${pill}</div><div class="ship-t">${esc(s.title)}</div><div class="ship-m">${esc(s.from.split(",")[0])} to ${esc(s.to.split(",")[0])} · arrives in ${daysTo(s.eta)} days</div></button></li>`}).join("");
+  const lv=st.red?"red":st.amb?"amb":"grn";
+  return `<li><button class="ship" type="button" data-k="${k}" aria-current="${k===cur}"><span class="sd ${lv}" aria-hidden="true"></span><span class="ship-main"><b>${s.id}</b> <span class="ship-t">${esc(s.title)}</span><span class="ship-m">${esc(s.from.split(",")[0])} to ${esc(s.to.split(",")[0])} · ${daysTo(s.eta)} days</span></span>${pill}</button></li>`}).join("");
+ const a=document.querySelector('.ship[aria-current="true"]'); if(a&&innerWidth<980)a.scrollIntoView({inline:"center",block:"nearest"});
  $("#rail-sum").textContent=`${DATA.length} shipments · ${need} need attention · ${ready} ready`+(save>1?` · ≈${gbp(save)} duty could be saved`:"");
 }
 
@@ -796,7 +883,7 @@ function renderHead(s,st){
  else if(dp&&dp.known&&dp.stake>1) k2=`<div class="key grn"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">potential duty saving</div><div class="s">Evidence on file · broker confirms the claim${prov}</div></div>`;
  else if(dp&&dp.known) k2=`<div class="key"><div class="v num">${gbp(dp.cash)}</div><div class="l">${s.imp.pva?"cash due at the border (duty)":"duty and import VAT at the border"}</div><div class="s">${s.imp.pva?`Import VAT ${gbp(dp.vat)} via postponed accounting`:`Duty ${gbp(dp.duty)} · VAT ${gbp(dp.vat)}`}${prov}</div></div>`;
  else k2=`<div class="key"><div class="v">—</div><div class="l">duty can't be estimated yet</div><div class="s">${dp?"A line has no valid UK commodity code":"The invoice value is missing"}</div></div>`;
- const k3=`<div class="key"><div class="v num">${d} days</div><div class="l">until it arrives, ${fmtDate(s.eta)}</div><div class="s">${s.fcl?`Daily charge if held: £<input id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" aria-label="Daily charge if held, pounds"> after free days (example carrier tariff)`:`Daily storage if held: £<input id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" placeholder="?" aria-label="Daily storage if held, pounds">`}</div></div>`;
+ const k3=`<div class="key"><div class="v num">${d} days</div><div class="l">until it arrives, ${fmtDate(s.eta)}</div><div class="s">${s.fcl?`Daily charge if held £<input class="token" id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" aria-label="Daily charge if held, pounds"> after free days (example carrier tariff)`:`Daily storage if held £<input class="token" id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" placeholder="?" aria-label="Daily storage if held, pounds">`}</div></div>`;
  $("#keys").innerHTML=k1+k2+k3;
  $("#dr").addEventListener("input",e=>{delayRate[s.id]=e.target.value.replace(/[^0-9.]/g,"")});
  $("#steps").innerHTML=s.steps.map(([who,txt,state])=>{
@@ -874,11 +961,13 @@ function renderPapers(s){
  $("#papers").innerHTML=inv+pl+bl;
 }
 
-let lastStamp={};
+let lastStamp={}, hoverIssue=-1;
 function drawThreads(){
  const desk=$("#desk"), svg=$("#threads"); if(!desk||!svg)return; svg.innerHTML=""; svg.classList.remove("cut");
  desk.querySelectorAll(".nb").forEach(x=>x.remove()); desk.querySelectorAll(".mk.on").forEach(x=>x.classList.remove("on"));
+ desk.querySelectorAll(".lift").forEach(x=>x.classList.remove("lift"));
  if(view!=="pap"||!desk.offsetParent)return;
+ const focusN=hoverIssue>=0?hoverIssue:selIssue; desk.classList.toggle("focus",focusN>=0);
  const dr=desk.getBoundingClientRect(); svg.setAttribute("viewBox",`0 0 ${dr.width} ${dr.height}`); svg.setAttribute("width",dr.width); svg.setAttribute("height",dr.height);
  const open=lastRes.filter(r=>r.lv!=="grn"); let paths="";
  open.forEach((r,n)=>{
@@ -886,12 +975,14 @@ function drawThreads(){
   const els=[...new Set(fe.filter(Boolean))];
   if(!els.length)return;
   const first=els[0]; if(!first.querySelector(".nb")){const nb=document.createElement("i");nb.className="nb"+(r.lv==="amb"?" amb":"");nb.textContent=n+1;first.appendChild(nb)}
-  if(n===selIssue)els.forEach(e=>e.classList.add("on"));
+  if(n===focusN){els.forEach(e=>{e.classList.add("on");const pp=e.closest(".paper,.sticky");if(pp)pp.classList.add("lift")})}
   for(let j=0;j+1<fe.length;j+=2){
    const e1=fe[j],e2=fe[j+1]; if(!e1||!e2||e1===e2||e1.closest(".paper")===e2.closest(".paper"))continue;
    let a=e1.getBoundingClientRect(),b=e2.getBoundingClientRect(); if(a.left>b.left){const t=a;a=b;b=t}
    const x1=a.right-dr.left+3,y1=a.top+a.height/2-dr.top,x2=b.left-dr.left-3,y2=b.top+b.height/2-dr.top,dx=Math.max(30,(x2-x1)/2);
-   const cls=(r.lv==="red"?"red":"amb")+(selIssue<0?"":n===selIssue?" on":" dim");
+   const cls=(r.lv==="red"?"red":"amb")+(focusN<0?"":n===focusN?" on":" dim");
+   const dpath=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
+   paths=`<path class="halo${focusN<0||n===focusN?"":" dim"}" d="${dpath}"/>`+paths;
    paths+=`<path class="${cls}" d="M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}" pathLength="400" stroke-dasharray="${r.lv==="amb"?"5 4":"400"}"/><circle cx="${x1}" cy="${y1}" r="3" stroke="${r.lv==="red"?"#C8341F":"#D99A1E"}"/><circle cx="${x2}" cy="${y2}" r="3" stroke="${r.lv==="red"?"#C8341F":"#D99A1E"}"/>`;
   }
  });
@@ -933,7 +1024,7 @@ function renderFix(s,st){
  else {v.className="verdict grn";v.innerHTML=`<div><b>Ready for the broker</b><span>${passed.length} checks passed across the invoice, packing list and ${s.blName.toLowerCase()}.</span></div>`}
  const acts=[];
  PARTIES.forEach(w=>{const n=mailItems(lastRes,w).length;if(n)acts.push(`<button class="btn small${acts.length?"":" primary"}" type="button" data-mail="${w}">Email to ${w.toLowerCase()} (${n})</button>`)});
- if(s.replies.length&&open.length) acts.push(`<button class="btn small demo" type="button" id="sim">Demo: simulate the replies</button>`);
+ $("#sim").disabled=!(s.replies.length&&open.length);
  $("#acts").innerHTML=acts.join("");
  let html=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0"><span class="n0" aria-hidden="true">${k+1}</span><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("");
  if(!open.length&&dp&&dp.known){
@@ -1048,6 +1139,8 @@ $("#ships").addEventListener("click",e=>{const b=e.target.closest(".ship");if(b)
 function select(k,scroll){cur=k;selIssue=-1;render();if(scroll!==false&&innerWidth<980)$("#sh-title").scrollIntoView({block:"start",behavior:"smooth"})}
 
 $("#issues").addEventListener("click",e=>{const li=e.target.closest(".issue");if(!li||e.target.closest("a"))return;focusIssue(+li.dataset.i)});
+$("#issues").addEventListener("mouseover",e=>{const li=e.target.closest(".issue");const n=li?+li.dataset.i:-1;if(n!==hoverIssue){hoverIssue=n;if(view==="pap")drawThreads()}});
+$("#issues").addEventListener("mouseleave",()=>{hoverIssue=-1;if(view==="pap")drawThreads()});
 $("#issues").addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest(".issue");if(li)focusIssue(+li.dataset.i)}});
 function focusIssue(k){
  const open=lastRes.filter(r=>r.lv!=="grn"); const r=open[k]; if(!r)return; selIssue=(selIssue===k&&view==="pap")?-1:k;
@@ -1057,6 +1150,7 @@ function focusIssue(k){
  const els=(r.f||[]).map(f=>document.querySelector(`.cell[data-f="${f}"]`)).filter(Boolean);
  if(els[0]&&innerWidth>640){els[0].scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});els.forEach(x=>{x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse")})}
 }
+$("#sim").addEventListener("click",()=>simulate());
 $("#acts").addEventListener("click",e=>{
  const m=e.target.closest("[data-mail]"); if(m){msgKind=m.dataset.mail;setTab("msg");return}
  if(e.target.id==="sim")simulate();
@@ -1100,7 +1194,7 @@ function doPrint(){const s=DATA[cur];log(s.id,"Pre-arrival report printed");cons
 $("#printbtn").addEventListener("click",doPrint);
 
 /* white-label */
-const COLORS=["#0B4DA2","#0F6B5C","#7A1F3D","#1F2937","#B45309"];
+const COLORS=["#0F2942","#0F6B5C","#7A1F3D","#1F2937","#B45309"];
 let brandColor=COLORS[0];
 function applyBrand(name,color,silent){
  name=(name||"").trim().slice(0,40);
