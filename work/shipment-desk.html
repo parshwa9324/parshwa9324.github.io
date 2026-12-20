@@ -8,10 +8,10 @@
 <meta name="claude:search" content="Shipment Desk demo for UK freight forwarders">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --canvas:#EEF1F5; --surface:#FFFFFF; --paper:#FCFCFA; --ink:#121821; --ink2:#384150; --muted:#5D6776; --faint:#8A93A1;
+ --canvas:#EDF0F3; --desk:#D8DDE3; --stencil:"Big Shoulders Stencil Display","IBM Plex Sans",sans-serif; --surface:#FFFFFF; --paper:#FCFCFA; --ink:#121821; --ink2:#384150; --muted:#5D6776; --faint:#8A93A1;
  --line:#DCE1E8; --line2:#E9EDF2;
  --brand:#0B4DA2; --brand-ink:#FFFFFF; --brand-soft:#E6EEF9;
  --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B1;
@@ -51,17 +51,20 @@ a{color:var(--brand)}
 .btn.link{border:0;background:none;padding:0;min-height:0;color:var(--brand);font-weight:500}
 
 /* ---------- intro ---------- */
-.intro{max-width:1480px;margin:0 auto;padding:26px 20px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.intro h1{margin:0;font-size:clamp(26px,3.1vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:20ch}
-.intro p{margin:10px 0 0;color:var(--ink2);font-size:16px;max-width:68ch}
+.intro{max-width:1480px;margin:0 auto;padding:22px 20px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.intro h1{margin:0;font-size:clamp(24px,2.5vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+.intro p{margin:8px 0 0;color:var(--ink2);font-size:15.5px;max-width:82ch}
 .intro .note{font-size:13px;color:var(--muted);max-width:34ch;text-align:right}
 
 /* ---------- app frame ---------- */
-.app{max-width:1480px;margin:0 auto;padding:0 20px 28px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:16px;align-items:start}
+.app{max-width:1480px;margin:0 auto;padding:0 20px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 
 /* rail */
-.rail{position:sticky;top:66px}
+.rail{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center}
+.rail .ships{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rail .rail-h{border-bottom:0;border-right:1px solid var(--line2);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.rail .rail-f{display:none}
 .rail-h{padding:14px 16px 10px;border-bottom:1px solid var(--line2)}
 .rail-h h2{margin:0;font-size:15px;font-weight:600}
 .rail-h p{margin:2px 0 0;color:var(--muted);font-size:13px}
@@ -88,13 +91,13 @@ a{color:var(--brand)}
 .head .route{color:var(--ink2);font-size:15px}
 .head .meta{color:var(--muted);font-size:13.5px;margin-top:3px}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.key{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:#FBFCFD}
-.key .v{font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
-.key .l{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.key{border:1px solid var(--line);border-top:3px solid #C9D0D9;border-radius:var(--r-sm);padding:12px 14px 13px;background:#fff}
+.key .v{font-size:32px;font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;color:var(--ink2);margin-top:4px}
 .key .s{font-size:12.5px;color:var(--muted);margin-top:2px}
-.key.red{border-color:var(--red-line);background:var(--red-soft)} .key.red .v{color:var(--red)}
-.key.amb{border-color:var(--amb-line);background:var(--amb-soft)} .key.amb .v{color:var(--amb)}
-.key.grn{border-color:var(--grn-line);background:var(--grn-soft)} .key.grn .v{color:var(--grn)}
+.key.red{border-top-color:var(--red)} .key.red .v{color:var(--red)}
+.key.amb{border-top-color:#D99A1E} .key.amb .v{color:var(--amb)}
+.key.grn{border-top-color:var(--grn)} .key.grn .v{color:var(--grn)}
 .key input{width:64px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;background:#fff}
 
 /* stepper */
@@ -153,19 +156,49 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
 .cmp-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 
 /* paper docs */
-.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px 16px;background:#F4F6F8}
-.paper{background:var(--paper);border:1px solid #E2E4E0;border-radius:4px;box-shadow:0 1px 0 #E2E4E0,0 8px 18px -12px rgba(16,24,40,.25);padding:14px 14px 16px;font-size:12.5px;min-width:0}
-.paper h4{margin:0;font-size:11.5px;letter-spacing:.08em;font-weight:700;color:var(--ink2)}
-.paper .by{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
-.paper dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
-.paper dt{color:var(--muted)}
-.paper dd{margin:0;text-align:right;overflow-wrap:anywhere}
-.paper dd.id{font-size:11.5px;overflow-wrap:normal;white-space:nowrap}
-.paper .lines{margin-top:10px;border-top:1px dashed #D5D8D2;padding-top:8px}
-.paper .ln{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
-.mk{border-radius:3px;padding:0 3px}
-.mk.bad{background:#FBD3CF;box-shadow:inset 0 -2px 0 var(--red)}
-.mk.warn{background:#FFE7AE;box-shadow:inset 0 -2px 0 #D89A12}
+.desk{position:relative;padding:66px 20px 26px;background:var(--desk);background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:14px 14px}
+.papers{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;align-items:start;position:relative;z-index:1}
+.paper{background:#FFFEFA;border-radius:2px;box-shadow:0 1px 1px rgba(16,24,40,.08),0 12px 24px -14px rgba(16,24,40,.45);padding:0;font-size:12.5px;min-width:0;color:#1D2430}
+.paper:nth-child(1){transform:rotate(-.5deg)} .paper:nth-child(2){transform:rotate(.35deg) translateY(10px)} .paper:nth-child(3){transform:rotate(-.25deg) translateY(4px)}
+.ph-top{padding:12px 14px 10px;border-bottom:2px solid #1D2430}
+.paper h4{margin:0;font-size:12.5px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:#1D2430}
+.paper .by{color:#5F6774;font-size:11.5px;margin-top:2px}
+.fb{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #D9D6CC}
+.fb>div{padding:6px 10px 7px 14px;border-right:1px solid #D9D6CC;min-width:0}
+.fb>div:last-child{border-right:0}
+.fb.one{grid-template-columns:1fr}
+.fl{display:block;font-size:10.5px;color:#7A7F88;font-variant:small-caps;letter-spacing:.04em}
+.fv{display:block;font-family:var(--mono);font-size:12.5px;margin-top:1px;overflow-wrap:anywhere}
+.items{padding:6px 14px 10px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;border-bottom:1px dotted #D9D6CC}
+.it:last-child{border-bottom:0}
+.it .dsc{font-size:12px}
+.it .fv{margin:0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:8px 14px 10px;border-top:2px solid #1D2430;font-weight:600}
+.foot{padding:7px 14px 10px;font-size:11px;color:#6B717B;border-top:1px solid #D9D6CC}
+.mk{border-radius:2px;padding:0 3px;position:relative}
+.mk.bad{background:rgba(200,52,31,.12);box-shadow:inset 0 -2px 0 #C8341F}
+.mk.warn{background:rgba(217,154,30,.16);box-shadow:inset 0 -2px 0 #D99A1E}
+.mk.on{outline:2px solid #C8341F;outline-offset:2px}
+.mk.warn.on{outline-color:#D99A1E}
+.nb{position:absolute;top:-9px;right:-11px;width:17px;height:17px;border-radius:50%;background:#C8341F;color:#fff;font:600 10.5px/17px var(--font);text-align:center;font-style:normal;box-shadow:0 0 0 2px #FFFEFA}
+.nb.amb{background:#C98A12}
+.threads{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.threads path{fill:none;stroke-width:1.8;stroke-linecap:round;opacity:.85;transition:opacity .3s,stroke-width .2s}
+.threads path.red{stroke:#C8341F} .threads path.amb{stroke:#D99A1E;stroke-dasharray:5 4}
+.threads path.dim{opacity:.18} .threads path.on{stroke-width:3;opacity:1}
+.threads circle{fill:#fff;stroke-width:2}
+.threads.cut path{animation:cut .6s ease-in forwards}
+@keyframes cut{to{stroke-dashoffset:-400;opacity:0}}
+.stamp{position:absolute;z-index:3;right:24px;top:10px;font-family:var(--stencil);font-weight:800;font-size:22px;letter-spacing:.06em;line-height:1;padding:7px 12px 6px;border:3px solid currentColor;border-radius:6px;transform:rotate(-7deg);background:rgba(255,254,250,.82);pointer-events:none;text-align:center}
+.stamp small{display:block;font-family:var(--font);font-weight:600;font-size:10.5px;letter-spacing:.08em;margin-top:2px}
+.stamp.red{color:#C8341F} .stamp.amb{color:#B7791F} .stamp.grn{color:#1C7C4E}
+.stamp.thump{animation:thump .45s cubic-bezier(.2,1.6,.4,1) 1}
+@keyframes thump{0%{transform:rotate(-7deg) scale(1.6);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+.sticky{display:grid;gap:3px;margin-top:22px;margin-left:18px;padding:12px 14px 14px;background:#FFF6BF;box-shadow:0 10px 18px -12px rgba(16,24,40,.45);transform:rotate(1.4deg);font-size:12.5px;color:#3B3410;max-width:240px}
+.sticky b{font-size:12px;font-variant:small-caps;letter-spacing:.05em}
+.sticky .mk{font-family:var(--mono)}
+.desk-note{position:absolute;z-index:1;top:24px;left:22px;right:230px;margin:0;font-size:13px;color:#3E4755}
 .mk.miss{background:#FBD3CF;color:var(--red);font-style:italic}
 
 /* side panel */
@@ -183,10 +216,14 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
 .verdict span{font-size:13.5px;color:var(--ink2)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .issues{list-style:none;margin:10px 0 0;padding:0}
-.issue{border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;margin-top:8px;cursor:pointer;background:#fff;transition:border-color .15s}
+.issue{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px 10px 40px;margin-top:8px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s;position:relative}
+.issue .n0{position:absolute;left:12px;top:11px;width:19px;height:19px;border-radius:50%;background:#C8341F;color:#fff;font:600 11px/19px var(--font);text-align:center}
+.issue.amb .n0{background:#C98A12}
+.issue p{display:none}
+.issue.sel p{display:block}
 .issue:hover{border-color:#B9C2CF}
 .issue.sel{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-.issue.red{border-left:3px solid var(--red)} .issue.amb{border-left:3px solid #E5A11A}
+
 .issue-t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
 .issue-t b{font-size:14.5px;font-weight:600;line-height:1.3}
 .issue p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
@@ -266,10 +303,12 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
 /* mobile switcher */
 .mtabs{display:none}
 
-@media (max-width:1240px){ .work{grid-template-columns:minmax(0,1fr)} .papers{grid-template-columns:1fr 1fr} }
+@media (max-width:1240px){ .work{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:980px){
  .app{grid-template-columns:minmax(0,1fr)}
- .rail{position:static}
+ .rail{display:block}
+ .rail .rail-h{border-right:0;border-bottom:1px solid var(--line2)}
+ .rail .ships{display:flex}
  .ships{display:flex;gap:8px;overflow-x:auto;padding:8px}
  .ship{min-width:230px;border-color:var(--line)}
  .rail-f{display:none}
@@ -298,6 +337,12 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
  .step:first-child:before{left:7px}
  .dot{top:2px}
  .papers{grid-template-columns:1fr}
+ .paper{transform:none!important}
+ .threads{display:none}
+ .stamp{font-size:18px;right:12px;top:8px}
+ .desk{padding-top:84px}
+ .desk-note{right:12px;top:auto;bottom:auto;position:static;margin:0 0 12px}
+ .desk{padding:16px 12px 18px}
  .steps.collapsed .step:not(.now):not(.held):not(.ready){display:none}
  .steps.collapsed .step{padding-bottom:0}
  .steps.collapsed .step:before{display:none}
@@ -408,12 +453,12 @@ select.cell{appearance:auto;padding:5px 4px}
   <div class="work m-issues" id="work">
    <section class="card" id="docsec" aria-labelledby="docs-h">
     <div class="sec-h">
-     <h3 id="docs-h">Documents, field by field</h3>
-     <div class="seg" role="group" aria-label="Document view"><button type="button" id="v-cmp" aria-pressed="true">Compare</button><button type="button" id="v-pap" aria-pressed="false">As received</button></div>
+     <h3 id="docs-h">The paperwork</h3>
+     <div class="seg" role="group" aria-label="Document view"><button type="button" id="v-pap" aria-pressed="true">As received</button><button type="button" id="v-cmp" aria-pressed="false">Field by field</button></div>
     </div>
-    <div id="cmpview"><div class="cmp-wrap"><table class="cmp" id="cmp"></table></div></div>
-    <div id="papview" hidden><div class="papers" id="papers"></div></div>
-    <div class="cmp-foot"><span>Every value is editable. Change a weight, clear a code or fix a total and the checks re-run as you type.</span><button class="btn small" id="reset" type="button">Reset this shipment</button></div>
+    <div id="cmpview" hidden><div class="cmp-wrap"><table class="cmp" id="cmp"></table></div></div>
+    <div id="papview"><div class="desk" id="desk"><div class="papers" id="papers"></div><svg class="threads" id="threads" aria-hidden="true"></svg><div class="stamp" id="stamp" aria-hidden="true"></div><p class="desk-note" id="desknote"></p></div></div>
+    <div class="cmp-foot"><span id="foothint">Switch to Field by field to edit any value. The checks re-run as you type.</span><button class="btn small" id="reset" type="button">Reset this shipment</button></div>
    </section>
 
    <section class="card" id="side" aria-label="Results">
@@ -471,7 +516,7 @@ select.cell{appearance:auto;padding:5px 4px}
 
 <footer class="fine">
  <p>All companies, people, shipments, freight costs and document numbers on this page are invented, and the activity is simulated. Commodity codes, duty rates and the UK–India and EU–UK preference rates come from HMRC's UK Trade Tariff (snapshot 21 Dec 2026, re-checked live when the page can reach it). Exchange rates are HMRC's monthly rates. A preferential rate applies only if the goods meet the agreement's origin rules and the evidence is valid; the broker decides. Estimates on this page are for planning only and are not customs advice.</p>
- <p>Version 3.1 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
+ <p>Version 4.0 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
 </footer>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -544,7 +589,7 @@ const BASE=[
 
 /* ======================= state ======================= */
 let DATA=JSON.parse(JSON.stringify(BASE));
-let cur=0, view="cmp", tab="fix", msgKind="Supplier", selIssue=-1, lastRes=[];
+let cur=0, view="pap", tab="fix", msgKind="Supplier", selIssue=-1, lastRes=[];
 const LIVE={tariff:{},rates:null,ok:false,at:"",pending:{}};
 const delayRate={"BD-2430":"","BD-2417":"60","BD-2422":"100"};
 const LOG=[], CHAT={};
@@ -800,20 +845,65 @@ function renderCompare(s){
  $("#cmp").innerHTML=h;
 }
 
-function mk(s,key,txt){const st=cellState(key);const v=txt!==undefined?txt:getF(s,key);if(!String(v||"").trim())return `<span class="mk miss">not shown</span>`;return st?`<span class="mk ${st}">${esc(v)}</span>`:esc(v)}
+function mk(s,key,txt,suffix){const st=cellState(key);const v=txt!==undefined?txt:getF(s,key);
+ if(!String(v||"").trim())return `<span class="mk bad" data-mk="${key}" style="font-style:italic;font-family:var(--font)">not shown</span>`;
+ return `<span class="mk${st?" "+st:""}" data-mk="${key}">${esc(v)}${suffix||""}</span>`}
+function fb(cells){return `<div class="fb${cells.length===1?" one":""}">${cells.map(([l,v])=>`<div><span class="fl">${l}</span><span class="fv">${v}</span></div>`).join("")}</div>`}
 function renderPapers(s){
  const i=s.inv,p=s.pl,b=s.bl;
- const inv=`<article class="paper" aria-label="Commercial invoice"><h4>COMMERCIAL INVOICE</h4><div class="by">${esc(i.seller)}</div><dl>
-  <dt>Invoice</dt><dd class="id">${mk(s,"inv.no")}</dd><dt>Buyer</dt><dd>${mk(s,"inv.consignee")}</dd><dt>Terms</dt><dd>${mk(s,"inv.incoterm")}</dd><dt>Origin</dt><dd>${mk(s,"inv.origin")}</dd></dl>
-  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}<br><span class="id">${mk(s,"inv.code"+k)}</span></span><span class="num">${esc(l.qty)} × ${esc(l.price)}</span></div>`).join("")}
-  <div class="ln" style="font-weight:600;margin-top:4px"><span>Total ${esc(i.currency)}</span><span class="num">${mk(s,"inv.total")}</span></div></div>
-  <div class="by" style="margin:10px 0 0">${i.proof==="decl"?"Origin declaration printed on the invoice":"No origin declaration on this invoice"}</div></article>`;
- const pl=`<article class="paper" aria-label="Packing list"><h4>PACKING LIST</h4><div class="by">${esc(i.seller)}</div><dl>
-  <dt>For invoice</dt><dd class="id">${mk(s,"pl.ref")}</dd><dt>Packages</dt><dd class="num">${mk(s,"pl.packages")}</dd><dt>Gross</dt><dd class="num">${mk(s,"pl.gross")} kg</dd><dt>Net</dt><dd class="num">${mk(s,"pl.net")} kg</dd></dl>
-  <div class="lines">${i.lines.map((l,k)=>`<div class="ln"><span>${esc(l.d)}<br><span class="id">${mk(s,"pl.code"+k)}</span></span><span class="num">${mk(s,"pl.lnet"+k)} kg</span></div>`).join("")}</div></article>`;
- const bl=`<article class="paper" aria-label="${esc(s.blName)}"><h4>${esc(s.blName.toUpperCase())}</h4><div class="by">${esc(s.blBy)}</div><dl>
-  <dt>Number</dt><dd class="id">${esc(b.no)}</dd><dt>Consignee</dt><dd>${mk(s,"bl.consignee")}</dd><dt>Container</dt><dd class="id">${mk(s,"bl.container")}</dd><dt>Seal</dt><dd class="id">${mk(s,"bl.seal")}</dd><dt>Packages</dt><dd class="num">${mk(s,"bl.packages")}</dd><dt>Gross</dt><dd class="num">${mk(s,"bl.gross")} kg</dd><dt>Discharge</dt><dd>${esc(b.port)}</dd></dl></article>`;
+ const inv=`<article class="paper" aria-label="Commercial invoice"><div class="ph-top"><h4>Commercial invoice</h4><div class="by">${esc(i.seller)}</div></div>
+  ${fb([["Invoice no.",mk(s,"inv.no")],["Terms",mk(s,"inv.incoterm")]])}
+  ${fb([["Buyer / consignee",mk(s,"inv.consignee")]])}
+  ${fb([["Country of origin",mk(s,"inv.origin")],["Currency",esc(i.currency)]])}
+  <div class="items">${i.lines.map((l,k)=>`<div class="it"><span class="dsc">${esc(l.d)}<br><span class="fv">${mk(s,"inv.code"+k)}</span></span><span class="fv num">${esc(l.qty)} × ${esc(l.price)}</span></div>`).join("")}</div>
+  <div class="tot"><span>Total ${esc(i.currency)}</span><span class="fv num">${mk(s,"inv.total")}</span></div>
+  <div class="foot"><span data-mk="inv.proof" class="mk${cellState("inv.proof")?" "+cellState("inv.proof"):""}">${i.proof==="decl"?"Origin declaration printed on the invoice":i.proof?esc(PROOF[i.proof])+" on file":"No origin declaration on this invoice"}</span></div></article>`;
+ const pl=`<article class="paper" aria-label="Packing list"><div class="ph-top"><h4>Packing list</h4><div class="by">${esc(i.seller)}</div></div>
+  ${fb([["For invoice",mk(s,"pl.ref")],["Packages",mk(s,"pl.packages")]])}
+  ${fb([["Gross weight",mk(s,"pl.gross",undefined," kg")],["Net weight",mk(s,"pl.net",undefined," kg")]])}
+  <div class="items">${i.lines.map((l,k)=>`<div class="it"><span class="dsc">${esc(l.d)}<br><span class="fv">${mk(s,"pl.code"+k)}</span></span><span class="fv num">${mk(s,"pl.lnet"+k,undefined,String(p.lnet[k]||"").trim()?" kg":"")}</span></div>`).join("")}</div>
+  <div class="foot">Net weight per item, kg</div></article>`;
+ const bl=`<div><article class="paper" aria-label="${esc(s.blName)}"><div class="ph-top"><h4>${esc(s.blName)}</h4><div class="by">${esc(s.blBy)}</div></div>
+  ${fb([["Number",esc(b.no)]])}
+  ${fb([["Consignee",mk(s,"bl.consignee")]])}
+  ${fb([["Container",mk(s,"bl.container")],["Seal",mk(s,"bl.seal")]])}
+  ${fb([["Packages",mk(s,"bl.packages")],["Gross weight",mk(s,"bl.gross",undefined," kg")]])}
+  ${fb([["Discharge",esc(b.port)],["Due",fmtDate(s.eta).replace(/^\w+, /,"")]])}
+  </article>
+  <div class="sticky" aria-label="Client record"><b>Client record</b><span>${esc(s.imp.name)}</span><span>EORI ${mk(s,"imp.eori",s.imp.eori||"",)}</span><span>${s.imp.pva?"Uses postponed VAT accounting":"Pays import VAT at the border"}</span></div></div>`;
  $("#papers").innerHTML=inv+pl+bl;
+}
+
+let lastStamp={};
+function drawThreads(){
+ const desk=$("#desk"), svg=$("#threads"); if(!desk||!svg)return; svg.innerHTML=""; svg.classList.remove("cut");
+ desk.querySelectorAll(".nb").forEach(x=>x.remove()); desk.querySelectorAll(".mk.on").forEach(x=>x.classList.remove("on"));
+ if(view!=="pap"||!desk.offsetParent)return;
+ const dr=desk.getBoundingClientRect(); svg.setAttribute("viewBox",`0 0 ${dr.width} ${dr.height}`); svg.setAttribute("width",dr.width); svg.setAttribute("height",dr.height);
+ const open=lastRes.filter(r=>r.lv!=="grn"); let paths="";
+ open.forEach((r,n)=>{
+  const fe=(r.f||[]).map(f=>desk.querySelector(`[data-mk="${f}"]`));
+  const els=[...new Set(fe.filter(Boolean))];
+  if(!els.length)return;
+  const first=els[0]; if(!first.querySelector(".nb")){const nb=document.createElement("i");nb.className="nb"+(r.lv==="amb"?" amb":"");nb.textContent=n+1;first.appendChild(nb)}
+  if(n===selIssue)els.forEach(e=>e.classList.add("on"));
+  for(let j=0;j+1<fe.length;j+=2){
+   const e1=fe[j],e2=fe[j+1]; if(!e1||!e2||e1===e2||e1.closest(".paper")===e2.closest(".paper"))continue;
+   let a=e1.getBoundingClientRect(),b=e2.getBoundingClientRect(); if(a.left>b.left){const t=a;a=b;b=t}
+   const x1=a.right-dr.left+3,y1=a.top+a.height/2-dr.top,x2=b.left-dr.left-3,y2=b.top+b.height/2-dr.top,dx=Math.max(30,(x2-x1)/2);
+   const cls=(r.lv==="red"?"red":"amb")+(selIssue<0?"":n===selIssue?" on":" dim");
+   paths+=`<path class="${cls}" d="M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}" pathLength="400" stroke-dasharray="${r.lv==="amb"?"5 4":"400"}"/><circle cx="${x1}" cy="${y1}" r="3" stroke="${r.lv==="red"?"#C8341F":"#D99A1E"}"/><circle cx="${x2}" cy="${y2}" r="3" stroke="${r.lv==="red"?"#C8341F":"#D99A1E"}"/>`;
+  }
+ });
+ svg.innerHTML=paths;
+}
+function renderStamp(s,st){
+ const el=$("#stamp"); if(!el)return;
+ const state=st.red?"red":st.amb?"amb":"grn";
+ el.className="stamp "+state;
+ el.innerHTML=st.red?`HELD<small>${st.red} to fix before filing</small>`:st.amb?`QUERY<small>${st.amb} to confirm</small>`:`CLEARED<small>for the broker</small>`;
+ const key=s.id+state; if(lastStamp[s.id]&&lastStamp[s.id]!==key){el.classList.remove("thump");void el.offsetWidth;el.classList.add("thump")} lastStamp[s.id]=key;
+ $("#desknote").textContent=st.red||st.amb?"Lines join values that disagree between documents. The numbers match the list of issues.":"Every value agrees across the three documents.";
 }
 
 const PARTIES=["Supplier","Carrier","Importer"];
@@ -845,7 +935,7 @@ function renderFix(s,st){
  PARTIES.forEach(w=>{const n=mailItems(lastRes,w).length;if(n)acts.push(`<button class="btn small${acts.length?"":" primary"}" type="button" data-mail="${w}">Email to ${w.toLowerCase()} (${n})</button>`)});
  if(s.replies.length&&open.length) acts.push(`<button class="btn small demo" type="button" id="sim">Demo: simulate the replies</button>`);
  $("#acts").innerHTML=acts.join("");
- let html=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0"><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("");
+ let html=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0"><span class="n0" aria-hidden="true">${k+1}</span><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("");
  if(!open.length&&dp&&dp.known){
   const saved=dp.hasProof&&dp.stake>1?`<p><b style="font-size:14px">Potential duty saving: ${gbp(dp.stake)}</b>, if the broker confirms the ${DEAL_SHORT[dp.okey]} claim.</p>`:"";
   html=`<li class="pack"><b>Broker pack ready</b><p>Everything the broker needs, from documents that now agree.</p>${saved}<pre id="packtxt">${esc(brokerPack(s))}</pre><button class="btn small primary" type="button" id="copypack">Copy broker pack</button></li>`;
@@ -939,6 +1029,7 @@ function render(){
  if(view==="cmp")renderCompare(s); else renderPapers(s);
  if(af){const el=document.querySelector(`.cell[data-f="${af}"]`);if(el){el.focus();if(pos!==null)try{el.setSelectionRange(pos,pos)}catch(e){}}}
  renderFix(s,st); renderDuty(s); if(tab==="msg")renderMsg(s); if(tab==="log")renderLog(); renderPrintHead(s,st);
+ renderStamp(s,st); requestAnimationFrame(drawThreads);
 }
 
 /* ======================= interactions ======================= */
@@ -959,10 +1050,10 @@ function select(k,scroll){cur=k;selIssue=-1;render();if(scroll!==false&&innerWid
 $("#issues").addEventListener("click",e=>{const li=e.target.closest(".issue");if(!li||e.target.closest("a"))return;focusIssue(+li.dataset.i)});
 $("#issues").addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest(".issue");if(li)focusIssue(+li.dataset.i)}});
 function focusIssue(k){
- const open=lastRes.filter(r=>r.lv!=="grn"); const r=open[k]; if(!r)return; selIssue=k;
- document.querySelectorAll(".issue").forEach((x,j)=>x.classList.toggle("sel",j===k));
- if(innerWidth<=640){if(selIssue===k)return}
- if(view!=="cmp")setView("cmp");
+ const open=lastRes.filter(r=>r.lv!=="grn"); const r=open[k]; if(!r)return; selIssue=(selIssue===k&&view==="pap")?-1:k;
+ document.querySelectorAll(".issue").forEach((x,j)=>x.classList.toggle("sel",j===selIssue));
+ if(view==="pap"){drawThreads();const el=(r.f||[]).map(f=>document.querySelector(`#desk [data-mk="${f}"]`)).find(Boolean);if(el&&innerWidth>640&&selIssue>=0){const rc=el.getBoundingClientRect();if(rc.top<70||rc.bottom>innerHeight)el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}return}
+ if(innerWidth<=640)return;
  const els=(r.f||[]).map(f=>document.querySelector(`.cell[data-f="${f}"]`)).filter(Boolean);
  if(els[0]&&innerWidth>640){els[0].scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});els.forEach(x=>{x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse")})}
 }
@@ -971,7 +1062,10 @@ $("#acts").addEventListener("click",e=>{
  if(e.target.id==="sim")simulate();
 });
 function simulate(){
- const s=DATA[cur]; const before=statusOf(s);
+ if(view==="pap"&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&$("#threads").childElementCount){$("#threads").classList.add("cut");setTimeout(applyReplies,620)}else applyReplies();
+}
+function applyReplies(){
+ const s=DATA[cur]; const before=statusOf(s); selIssue=-1;
  s.replies.forEach(rp=>{Object.entries(rp.fields).forEach(([f,v])=>setF(s,f,v));log(s.id,rp.note,rp.who)});
  render(); const after=statusOf(s);
  log(s.id,`Checks re-run: ${after.red} to fix, ${after.amb} to confirm`,"Shipment Desk");
@@ -980,7 +1074,7 @@ function simulate(){
 }
 $("#reset").addEventListener("click",()=>{const s=DATA[cur];DATA[cur]=JSON.parse(JSON.stringify(BASE[cur]));delete CHAT[s.id];log(s.id,"Shipment reset to the documents as received");selIssue=-1;render()});
 
-function setView(v){view=v;$("#v-cmp").setAttribute("aria-pressed",v==="cmp");$("#v-pap").setAttribute("aria-pressed",v==="pap");$("#cmpview").hidden=v!=="cmp";$("#papview").hidden=v!=="pap";render()}
+function setView(v){view=v;$("#v-cmp").setAttribute("aria-pressed",v==="cmp");$("#v-pap").setAttribute("aria-pressed",v==="pap");$("#cmpview").hidden=v!=="cmp";$("#papview").hidden=v!=="pap";$("#foothint").textContent=v==="pap"?"Switch to Field by field to edit any value. The checks re-run as you type.":"Every value is editable. Change a weight, clear a code or fix a total and the checks re-run as you type.";render()}
 $("#v-cmp").addEventListener("click",()=>setView("cmp"));
 $("#v-pap").addEventListener("click",()=>setView("pap"));
 
@@ -1069,6 +1163,9 @@ LOG.push({id:"BD-2417",time:"09:06",text:"Sample: invoice KT/EX/2026/1142, packi
 LOG.push({id:"BD-2430",time:"09:07",text:"Sample: invoice VH-2026-1184, packing list and house bill FRT-HBL-26-0415 added to the shipment",who:"Shipment Desk"});
 DATA.forEach(s=>{const st=statusOf(s);LOG.unshift({id:s.id,time:"09:08",text:`Checks run: ${st.red} to fix, ${st.amb} to confirm`,who:"Shipment Desk"})});
 render();
+let rz=0; const redraw=()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(drawThreads)};
+if("ResizeObserver" in window)new ResizeObserver(redraw).observe($("#desk")); addEventListener("resize",redraw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
 if("fetch" in window)setTimeout(goLive,300);
 window.__SD={DATA,run:()=>run(DATA[cur]),select:k=>select(k,false),simulate,tariffOf,dutyPlan:()=>dutyPlan(DATA[cur]),LIVE,setTab,setView,num,brokerPack:()=>brokerPack(DATA[cur])};
 })();
