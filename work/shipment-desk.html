@@ -60,7 +60,7 @@ a{color:var(--brand)}
 /* ---------- intro ---------- */
 .intro{max-width:1480px;margin:0 auto;padding:22px 20px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .intro h1{margin:0;font-size:clamp(24px,2.5vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:600}
-.intro p{margin:8px 0 0;color:var(--ink2);font-size:15.5px;max-width:82ch}
+.intro p{margin:12px 0 0;color:var(--ink2);font-size:15.5px;max-width:82ch}
 .intro .note{font-size:13px;color:var(--muted);max-width:34ch;text-align:right}
 
 /* ---------- app frame ---------- */
@@ -483,6 +483,107 @@ body.clean .credit{display:none}
 .pack p{margin:4px 0 10px;font-size:13.5px;color:var(--ink2)}
 .pack pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:220px;overflow:auto;margin:0 0 10px}
 select.cell{appearance:auto;padding:5px 4px}
+/* ===== v5: voyage chart ===== */
+.voy{display:grid;grid-template-columns:minmax(200px,1.05fr) minmax(0,2.5fr) minmax(180px,.9fr) minmax(160px,.8fr);gap:0;margin-top:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;overflow:hidden}
+.vy-end{padding:12px 14px 13px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted);line-height:1.35;min-width:0}
+.vy-end b{font-size:15px;color:var(--ink);font-weight:600;margin-bottom:2px;letter-spacing:-.005em}
+.vy-end i{font-style:normal;color:var(--ink2);font-weight:600}
+.vy-o{border-right:1px solid var(--line2)}
+.vy-w{border-left:1px solid var(--line2);background:#FAFBFC}
+.vy-gate{display:inline-block;align-self:flex-start;font-weight:600;font-size:12px;border-radius:6px;padding:2px 9px;margin:2px 0 3px}
+.vy-d.held .vy-gate{background:var(--red-soft);color:var(--red);box-shadow:inset 0 0 0 1px var(--red-line)}
+.vy-d.amb .vy-gate{background:var(--amb-soft);color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb-line)}
+.vy-d.ok .vy-gate{background:var(--grn-soft);color:var(--grn);box-shadow:inset 0 0 0 1px var(--grn-line)}
+.vy-sea{position:relative;background:#F2F6FA;min-height:100px;display:flex;flex-direction:column;justify-content:center;padding:0 26px}
+.vy-chart{position:absolute;inset:0;width:100%;height:100%}
+.vy-line{position:relative;height:0;border-top:2px dashed #9FB0C3;margin:14px 0 0}
+.vy-line:before,.vy-line:after{content:"";position:absolute;top:-7px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+.vy-line:before{left:-6px;background:var(--brand)}
+.vy-line:after{right:-6px}
+.vy-line.held:after{border-color:var(--red);background:var(--red);box-shadow:0 0 0 4px rgba(185,28,28,.14)}
+.vy-line.amb:after{border-color:#C98A12;background:#FFF7E0}
+.vy-line.ok:after{border-color:var(--grn);background:var(--grn)}
+.vy-done{position:absolute;left:0;top:-2.5px;height:3px;width:var(--p);background:var(--brand);border-radius:2px}
+.vy-ship{position:absolute;left:max(var(--p),40px);top:-11px;transform:translateX(-44px);display:block;width:80px;height:21px}
+.vy-boat{display:block;overflow:visible;width:80px;height:21px}
+.vy-ship em{position:absolute;bottom:26px;left:46px;transform:translateX(-50%);white-space:nowrap;font:600 11.5px/1 var(--font);font-style:normal;color:var(--brand);background:#fff;border:1px solid #D5DEE8;border-radius:99px;padding:3px 8px}
+.vy-cap{position:relative;margin:18px auto 0;text-align:center;font-size:12.5px;color:var(--ink2);background:#F2F6FA;padding:1px 10px;border-radius:99px;width:max-content;max-width:100%}
+.vy-cap.held{color:var(--red);font-weight:600}
+.voy.go .vy-ship{animation:sail 1.5s .15s cubic-bezier(.33,.72,.2,1) both}
+.voy.go .vy-done{animation:sailw 1.5s .15s cubic-bezier(.33,.72,.2,1) both}
+@keyframes sail{from{left:0}}
+@keyframes sailw{from{width:0}}
+@media (max-width:980px){.voy{grid-template-columns:1fr 1fr 1fr}.vy-sea{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line2)}.vy-o{border-right:1px solid var(--line2)}}
+@media (max-width:640px){.voy{grid-template-columns:1fr 1fr}.vy-w{grid-column:1/-1;border-left:0;border-top:1px solid var(--line2)}.vy-sea{padding:0 22px}.vy-end{padding:10px 12px}}
+
+/* ===== v5: papers and desk ===== */
+.desk{overflow:hidden}
+.desk:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(110% 80% at 15% -15%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),radial-gradient(80% 70% at 90% 125%,rgba(28,25,23,.12),rgba(28,25,23,0) 60%)}
+.paper{position:relative}
+.paper:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;border-radius:inherit}
+.paper{box-shadow:0 1px 1px rgba(28,25,23,.10),0 3px 6px -2px rgba(28,25,23,.10),0 22px 34px -16px rgba(28,25,23,.42)}
+.inv-it{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.inv-it .q{color:#57534E;font-size:11.5px;margin-top:2px}
+.inv-it .code{text-align:right}
+.papers>:nth-child(1){--i:0}.papers>:nth-child(2){--i:1}.papers>:nth-child(3){--i:2}
+
+/* ===== v5: inspection run ===== */
+.beam{position:absolute;top:0;bottom:0;left:0;width:150px;pointer-events:none;z-index:4;opacity:0;background:linear-gradient(90deg,rgba(29,78,216,0),rgba(29,78,216,.06) 70%,rgba(29,78,216,.16) 97%,rgba(29,78,216,0))}
+.beam:after{content:"";position:absolute;right:3px;top:0;bottom:0;width:2px;background:rgba(29,78,216,.8);box-shadow:0 0 14px 3px rgba(59,130,246,.45)}
+.desk.scanning .beam{animation:beam var(--beamDur) var(--beamAt) cubic-bezier(.45,.05,.45,1) both}
+@keyframes beam{0%{opacity:0;transform:translateX(-150px)}6%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateX(var(--dw))}}
+.desk.land.scanning .papers>*{animation:land .65s calc(var(--i)*130ms) cubic-bezier(.2,.8,.2,1) both}
+@keyframes land{from{opacity:0;translate:0 -34px;scale:1.025}}
+.desk.scanning .mk.bad,.desk.scanning .mk.warn,.desk.scanning .mk.miss{animation:mkin .4s var(--d) ease-out both}
+@keyframes mkin{from{background-color:transparent;box-shadow:inset 0 -1.5px 0 transparent;text-decoration-color:transparent}}
+.desk.scanning .nb{animation:nbin .35s calc(var(--d) + 140ms) cubic-bezier(.2,1.6,.4,1) both}
+@keyframes nbin{from{transform:scale(0);opacity:0}}
+.desk.scanning .threads path.red,.desk.scanning .threads path.halo{stroke-dasharray:400;animation:draw .8s calc(var(--th) + var(--k)*150ms) cubic-bezier(.4,0,.2,1) both}
+.desk.scanning .threads path.amb,.desk.scanning .threads circle{animation:fadein .45s calc(var(--th) + var(--k)*150ms + 250ms) both}
+@keyframes draw{from{stroke-dashoffset:400}}
+@keyframes fadein{from{opacity:0}}
+.desk.scanning .stamp{animation:thump .34s var(--stampAt) cubic-bezier(.16,1,.3,1) both}
+#side.scanning .issue{animation:rise .45s calc(var(--th) + var(--k)*120ms) cubic-bezier(.2,.8,.2,1) both}
+#side.scanning .verdict{animation:fadein .4s var(--th) both}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+.scanmsg{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:#1E3A8A}
+.scanmsg:before{content:"";width:8px;height:8px;border-radius:50%;background:#1D4ED8;box-shadow:0 0 0 0 rgba(29,78,216,.5);animation:beacon2 1s ease-out infinite}
+@keyframes beacon2{70%{box-shadow:0 0 0 7px rgba(29,78,216,0)}100%{box-shadow:0 0 0 0 rgba(29,78,216,0)}}
+.rerun{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ===== v5: headline ===== */
+.intro h1{font-family:var(--stencil);font-weight:800;font-size:clamp(34px,3.5vw,52px);line-height:1;letter-spacing:.004em;color:#0F2942}
+@media (prefers-reduced-motion:reduce){.beam{display:none}}
+
+
+/* ===== v5.1: Gemini review ===== */
+.delta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-family:var(--mono);font-size:12px}
+.delta span{background:#F4F5F7;border:1px solid var(--line);border-radius:5px;padding:1px 7px;color:var(--ink)}
+.delta i{font-style:normal;color:var(--red);font-weight:700;font-family:var(--font)}
+.issue.amb .delta i{color:var(--amb)}
+.simrow{list-style:none;margin-top:14px;padding:14px 0 2px;border-top:1px dashed var(--line);display:grid;gap:6px}
+.simrow .btn{justify-self:start}
+.simrow span{font-size:12.5px;color:var(--muted)}
+.pack pre b{font-weight:600;color:var(--ink)}
+.intro{padding:16px 20px 12px}
+.intro h1{font-size:clamp(32px,3.1vw,46px)}
+.intro p{margin-top:8px;font-size:15px}
+.head{padding:14px 20px 14px}
+.keys{margin-top:12px}
+.key{padding:10px 14px 11px}
+.key .v{font-size:28px}
+.key.money .v{font-size:38px}
+#side.scanning .simrow{animation:fadein .4s calc(var(--th) + 700ms) both}
+.voy{margin-top:12px}
+.vy-sea{min-height:88px}
+.vy-end{padding:10px 14px 11px}
+.beam{background:linear-gradient(90deg,rgba(15,41,66,0),rgba(15,41,66,.035) 75%,rgba(15,41,66,.09) 97%,rgba(15,41,66,0))}
+.beam:after{width:1.5px;background:rgba(15,41,66,.7);box-shadow:0 0 0 1px rgba(255,253,248,.5),0 0 10px rgba(15,41,66,.18)}
+.scanmsg{color:#0F2942}.scanmsg:before{background:#0F2942}
+.paper{box-shadow:0 0 0 1px rgba(28,25,23,.07),0 1px 2px rgba(28,25,23,.10),0 14px 22px -14px rgba(28,25,23,.30)}
+
+@media print{*,*:before,*:after{animation:none!important;transition:none!important}.beam{display:none}}
+
 @media (min-width:1241px){#side{position:sticky;top:66px;max-height:calc(100vh - 80px);overflow:auto}}
 </style>
 </head>
@@ -531,8 +632,7 @@ select.cell{appearance:auto;padding:5px 4px}
    <div class="head-row"><h2 id="sh-title"></h2><span class="route" id="sh-route"></span></div>
    <div class="meta" id="sh-meta"></div>
    <div class="keys" id="keys"></div>
-   <ol class="steps collapsed" id="steps" aria-label="Hand-offs"></ol>
-   <button class="btn small stepmore" id="stepmore" type="button" aria-controls="steps" aria-expanded="false">Show all hand-offs</button>
+   <div class="voy" id="steps" role="group" aria-label="Voyage and hand-offs"></div>
   </section>
 
   <div class="mtabs" id="mtabs" role="group" aria-label="View">
@@ -547,7 +647,7 @@ select.cell{appearance:auto;padding:5px 4px}
      <div class="seg" role="group" aria-label="Document view"><button type="button" id="v-pap" aria-pressed="true">As received</button><button type="button" id="v-cmp" aria-pressed="false">Field by field</button></div>
     </div>
     <div id="cmpview" hidden><div class="cmp-wrap"><table class="cmp" id="cmp"></table></div></div>
-    <div id="papview"><div class="desk" id="desk"><div class="papers" id="papers"></div><svg class="threads" id="threads" aria-hidden="true"></svg><div class="stamp" id="stamp" aria-hidden="true"></div><p class="desk-note" id="desknote"></p></div></div>
+    <div id="papview"><div class="desk" id="desk"><div class="papers" id="papers"></div><svg class="threads" id="threads" aria-hidden="true"></svg><div class="stamp" id="stamp" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div><p class="desk-note" id="desknote"></p></div></div>
     <div class="cmp-foot"><span id="foothint">Switch to Field by field to edit any value. The checks re-run as you type.</span></div>
    </section>
 
@@ -606,7 +706,7 @@ select.cell{appearance:auto;padding:5px 4px}
 
 <footer class="fine">
  <p>All companies, people, shipments, freight costs and document numbers on this page are invented, and the activity is simulated. Commodity codes, duty rates and the UK–India and EU–UK preference rates come from HMRC's UK Trade Tariff (snapshot 21 Dec 2026, re-checked live when the page can reach it). Exchange rates are HMRC's monthly rates. A preferential rate applies only if the goods meet the agreement's origin rules and the evidence is valid; the broker decides. Estimates on this page are for planning only and are not customs advice.</p>
- <p>Version 4.1 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
+ <p>Version 5 · 21 Dec 2026<span class="credit"> · Built by Parshwa Panchiwala, AI and web build partner, Ahmedabad, India · <a href="https://parshwa9324.github.io/">parshwa9324.github.io</a></span></p>
 </footer>
 
 <div class="dock" role="group" aria-label="Demo controls"><span class="dk-dot" aria-hidden="true"></span><span class="dk-l">Demo</span><button type="button" id="sim">Simulate the replies</button><button type="button" id="reset">Reset</button><button type="button" id="brandbtn" aria-expanded="false" aria-controls="pop">Show as your company</button></div>
@@ -645,7 +745,7 @@ const MONTHS=["January","February","March","April","May","June","July","August",
 
 /* ======================= shipments (invented) ======================= */
 const BASE=[
- {id:"BD-2430",title:"Pump spare parts",from:"Rotterdam, Netherlands",to:"Grangemouth, UK",mode:"Short sea · groupage in a shared 20ft container",eta:"2026-12-29",blIssuer:"Your team",blName:"House bill of lading",blBy:"issued by your team",fcl:false,
+ {id:"BD-2430",title:"Pump spare parts",from:"Rotterdam, Netherlands",to:"Grangemouth, UK",mode:"Short sea · groupage in a shared 20ft container",eta:"2026-12-29",sail:"2026-12-27",blIssuer:"Your team",blName:"House bill of lading",blBy:"issued by your team",fcl:false,
   steps:[["Supplier","Documents received Fri 18 Dec 2026","done"],["Your team","Booked on feeder, sails Sun 27 Dec","now"],["Carrier","Rotterdam to Grangemouth, arrives Tue 29 Dec","wait"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Wed 30 Dec, Falkirk","wait"]],
   imp:{name:"Forth Pump Services Ltd",eori:"GB918273645520",pva:true},
   inv:{no:"VH-2026-1184",seller:"Van Hoek Pompen B.V.",consignee:"Forth Pump Services Ltd",origin:"",incoterm:"",currency:"EUR",total:"7,410.00",proof:"",
@@ -656,7 +756,7 @@ const BASE=[
   replies:[
    {who:"Supplier",fields:{"inv.origin":"Netherlands","inv.incoterm":"FCA Rotterdam","pl.ref":"VH-2026-1184","pl.lnet0":"680","pl.lnet1":"380"},note:"Van Hoek sent a corrected invoice and packing list: made in the Netherlands, FCA Rotterdam, the right invoice reference and net weight per item. They confirmed 16 packages."},
    {who:"Your team",fields:{"bl.packages":"16"},note:"You checked the cargo receipt (16 packages) and amended your house bill of lading."}]},
- {id:"BD-2417",title:"Cotton bed linen",from:"Nhava Sheva, India",to:"Felixstowe, UK",mode:"Sea · full 20ft container",eta:"2027-01-06",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
+ {id:"BD-2417",title:"Cotton bed linen",from:"Nhava Sheva, India",to:"Felixstowe, UK",mode:"Sea · full 20ft container",eta:"2027-01-06",sail:"2026-12-04",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
   steps:[["Supplier","Documents received Tue 1 Dec 2026","done"],["Your team","Booked, sailed Fri 4 Dec","done"],["Carrier","At sea, arrives Felixstowe Wed 6 Jan 2027","now"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Mon 11 Jan, Dundee","wait"]],
   imp:{name:"Tay Linen Co. Ltd",eori:"",pva:true},
   inv:{no:"KT/EX/2026/1142",seller:"Kaveri Textiles Pvt Ltd",consignee:"Tay Linen Co. Ltd",origin:"India",incoterm:"FOB Nhava Sheva",currency:"USD",total:"73,290.00",proof:"",
@@ -669,7 +769,7 @@ const BASE=[
    {who:"Customs broker",fields:{"inv.code0":"6302310000","inv.code1":"6302310000"},note:"The broker confirmed 6302310000 for both lines from the product details. The supplier's reissued invoice shows it."},
    {who:"Your team",fields:{"bl.gross":"8,540"},note:"You checked the VGM declared at loading (8,540 kg). The carrier amended the bill of lading to match."},
    {who:"Importer",fields:{"imp.eori":"GB561209837004"},note:"Tay Linen sent their EORI number and asked you to claim the UK–India rate if the broker agrees."}]},
- {id:"BD-2422",title:"Stainless kitchenware",from:"Mundra, India",to:"Southampton, UK",mode:"Sea · full 40ft container",eta:"2027-01-14",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
+ {id:"BD-2422",title:"Stainless kitchenware",from:"Mundra, India",to:"Southampton, UK",mode:"Sea · full 40ft container",eta:"2027-01-14",sail:"2026-12-10",blIssuer:"Carrier",blName:"Bill of lading",blBy:"from the carrier",fcl:true,
   steps:[["Supplier","Documents received Mon 7 Dec 2026","done"],["Your team","Booked, sailed Thu 10 Dec","done"],["Carrier","At sea, arrives Southampton Thu 14 Jan 2027","now"],["Customs","Pre-arrival check","check"],["Warehouse","Delivery Mon 18 Jan, Glasgow","wait"]],
   imp:{name:"Clyde Kitchen Supplies Ltd",eori:"GB283746510294",pva:true},
   inv:{no:"SS/26/0877",seller:"Shree Steelcraft LLP",consignee:"Clyde Kitchen Supplies Ltd",origin:"India",incoterm:"CIF Southampton",currency:"USD",total:"25,000.00",proof:"",
@@ -886,17 +986,33 @@ function renderHead(s,st){
   :`<div class="key grn"><div class="v">Ready</div><div class="l">for the broker to prepare the declaration</div><div class="s">All cross-document checks passed</div></div>`;
  let k2;
  const prov=dp&&dp.state==="prov"?" · provisional":"";
- if(dp&&dp.known&&dp.stake>1&&!dp.hasProof) k2=`<div class="key amb"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">duty that could be saved</div><div class="s">${DEAL_SHORT[dp.okey]} rate 0% with origin evidence${prov}</div></div>`;
- else if(dp&&dp.known&&dp.stake>1) k2=`<div class="key grn"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">potential duty saving</div><div class="s">Evidence on file · broker confirms the claim${prov}</div></div>`;
+ if(dp&&dp.known&&dp.stake>1&&!dp.hasProof) k2=`<div class="key amb money"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">duty that could be saved</div><div class="s">${DEAL_SHORT[dp.okey]} rate 0% with origin evidence${prov}</div></div>`;
+ else if(dp&&dp.known&&dp.stake>1) k2=`<div class="key grn money"><div class="v num">≈${gbp(dp.stake)}</div><div class="l">potential duty saving</div><div class="s">Evidence on file · broker confirms the claim${prov}</div></div>`;
  else if(dp&&dp.known) k2=`<div class="key"><div class="v num">${gbp(dp.cash)}</div><div class="l">${s.imp.pva?"cash due at the border (duty)":"duty and import VAT at the border"}</div><div class="s">${s.imp.pva?`Import VAT ${gbp(dp.vat)} via postponed accounting`:`Duty ${gbp(dp.duty)} · VAT ${gbp(dp.vat)}`}${prov}</div></div>`;
  else k2=`<div class="key"><div class="v">—</div><div class="l">duty can't be estimated yet</div><div class="s">${dp?"A line has no valid UK commodity code":"The invoice value is missing"}</div></div>`;
  const k3=`<div class="key"><div class="v num">${d} days</div><div class="l">until it arrives, ${fmtDate(s.eta)}</div><div class="s">${s.fcl?`Daily charge if held £<input class="token" id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" aria-label="Daily charge if held, pounds"> after free days (example carrier tariff)`:`Daily storage if held £<input class="token" id="dr" inputmode="numeric" value="${esc(delayRate[s.id])}" placeholder="?" aria-label="Daily storage if held, pounds">`}</div></div>`;
  $("#keys").innerHTML=k1+k2+k3;
  $("#dr").addEventListener("input",e=>{delayRate[s.id]=e.target.value.replace(/[^0-9.]/g,"")});
- $("#steps").innerHTML=s.steps.map(([who,txt,state])=>{
-  let cls=state, t=txt;
-  if(state==="check"){ if(st.red){cls="held";t=`Blocked before arrival: ${st.red} to fix`} else if(st.amb){cls="now";t=`${st.amb} to confirm`} else {cls="ready";t="Ready for the declaration"} }
-  return `<li class="step ${cls}"><span class="dot" aria-hidden="true"></span><b>${esc(who)}</b><span>${esc(t)}</span></li>`}).join("");
+ $("#steps").innerHTML=voyage(s,st);
+}
+
+const VSHIP=`<svg class="vy-boat" viewBox="-18 0 62 16" width="62" height="16" aria-hidden="true"><path d="M2 5.5 L-16 1.5 M2 10.5 L-16 14.5" stroke="#8FA3B8" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/><path d="M2 3h30l10 5-10 5H2z" fill="#0F2942"/><rect x="3.5" y="4.6" width="3" height="6.8" rx=".6" fill="#F8FAFC"/><rect x="8.5" y="4.6" width="5" height="3" rx=".4" fill="#B91C1C"/><rect x="8.5" y="8.4" width="5" height="3" rx=".4" fill="#CBD5E1"/><rect x="14.5" y="4.6" width="5" height="3" rx=".4" fill="#E5A11A"/><rect x="14.5" y="8.4" width="5" height="3" rx=".4" fill="#15803D"/><rect x="20.5" y="4.6" width="5" height="3" rx=".4" fill="#CBD5E1"/><rect x="20.5" y="8.4" width="5" height="3" rx=".4" fill="#B91C1C"/><rect x="26.5" y="4.6" width="4" height="3" rx=".4" fill="#E5A11A"/><rect x="26.5" y="8.4" width="4" height="3" rx=".4" fill="#CBD5E1"/></svg>`;
+const VSEA=`<svg class="vy-chart" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#CBD6E2" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 14 C90 4 160 26 250 16 S420 2 600 15"/><path d="M0 30 C110 22 170 42 280 31 S440 20 600 33" opacity=".8"/><path d="M0 58 C80 50 190 70 300 57 S470 46 600 60" opacity=".8"/><path d="M0 74 C120 66 200 84 330 73 S480 64 600 77"/></g><g fill="#A9B7C7" font-family="IBM Plex Mono,monospace" font-size="9"><text x="92" y="23">42</text><text x="560" y="72">57</text><text x="508" y="26">38</text></g></svg>`;
+const lc1=t=>t?(t.charAt(0).toLowerCase()+t.slice(1)).replace(/ 2026$/,""):t;
+function voyage(s,st){
+ const st0=s.steps, sail=new Date(s.sail+"T00:00:00Z"), eta=new Date(s.eta+"T00:00:00Z");
+ const tot=Math.max(1,Math.round((eta-sail)/864e5)), gone=Math.round((DAY0-sail)/864e5), d=daysTo(s.eta);
+ const p=Math.max(0,Math.min(1,gone/tot)), pc=(p*100).toFixed(1)+"%";
+ const port=t=>t.split(",")[0];
+ const top=gone>=0?`Day ${gone} of ${tot} at sea`:`Sails in ${-gone} ${-gone===1?"day":"days"}`;
+ const lv=st.red?"held":st.amb?"amb":"ok";
+ const cap=st.red?`${d} days to fix the paperwork before it docks`:st.amb?`${d} days to confirm ${st.amb===1?"one point":st.amb+" points"} before it docks`:`Paperwork ready, ${d} days before it docks`;
+ const gate=st.red?`Customs: blocked, ${st.red} to fix`:st.amb?`Customs: ${st.amb} to confirm`:`Customs: ready to declare`;
+ const wh=st0[4]?st0[4][1]:"";
+ return `<div class="vy-end vy-o"><b>${esc(port(s.from))}</b><span><i>${esc(st0[0][0])}:</i> ${esc(lc1(st0[0][1]))}</span><span><i>${esc(st0[1][0])}:</i> ${esc(lc1(st0[1][1]))}</span></div>
+ <div class="vy-sea">${VSEA}<div class="vy-line ${lv}" style="--p:${pc}"><i class="vy-done"></i><span class="vy-ship"><em>${top}</em>${VSHIP}</span></div><div class="vy-cap ${lv}">${cap}</div></div>
+ <div class="vy-end vy-d ${lv}"><b>${esc(port(s.to))}</b><span class="vy-gate">${gate}</span><span>Arrives ${esc(fmtDate(s.eta))}</span></div>
+ <div class="vy-end vy-w"><b>${esc(st0[4]?st0[4][0]:"Warehouse")}</b><span>${esc(wh)}</span></div>`;
 }
 
 function cellState(key){let lv=null;lastRes.forEach(r=>{if(r.lv!=="grn"&&(r.f||[]).includes(key)){if(r.lv==="red")lv="bad";else if(!lv)lv="warn"}});return lv}
@@ -946,22 +1062,23 @@ function fb(cells){return `<div class="fb${cells.length===1?" one":""}">${cells.
 function renderPapers(s){
  const i=s.inv,p=s.pl,b=s.bl;
  const inv=`<article class="paper" aria-label="Commercial invoice"><div class="ph-top"><h4>Commercial invoice</h4><div class="by">${esc(i.seller)}</div></div>
-  ${fb([["Invoice no.",mk(s,"inv.no")],["Terms",mk(s,"inv.incoterm")]])}
+  ${fb([["Terms",mk(s,"inv.incoterm")],["Invoice no.",mk(s,"inv.no")]])}
   ${fb([["Buyer / consignee",mk(s,"inv.consignee")]])}
   ${fb([["Country of origin",mk(s,"inv.origin")],["Currency",esc(i.currency)]])}
-  <div class="items">${i.lines.map((l,k)=>`<div class="it"><span class="dsc">${esc(l.d)}<br><span class="fv">${mk(s,"inv.code"+k)}</span></span><span class="fv num">${esc(l.qty)} × ${esc(l.price)}</span></div>`).join("")}</div>
+  <div class="items">${i.lines.map((l,k)=>`<div class="it inv-it"><span class="dsc">${esc(l.d)}<br><span class="fv num q">${esc(l.qty)} × ${esc(l.price)}</span></span><span class="fv code">${mk(s,"inv.code"+k)}</span></div>`).join("")}</div>
   <div class="tot"><span>Total ${esc(i.currency)}</span><span class="fv num">${mk(s,"inv.total")}</span></div>
   <div class="foot"><span data-mk="inv.proof" class="mk${cellState("inv.proof")?" "+cellState("inv.proof"):""}">${i.proof==="decl"?"Origin declaration printed on the invoice":i.proof?esc(PROOF[i.proof])+" on file":"No origin declaration on this invoice"}</span></div></article>`;
  const pl=`<article class="paper" aria-label="Packing list"><div class="ph-top"><h4>Packing list</h4><div class="by">${esc(i.seller)}</div></div>
   ${fb([["For invoice",mk(s,"pl.ref")],["Packages",mk(s,"pl.packages")]])}
-  ${fb([["Gross weight",mk(s,"pl.gross",undefined," kg")],["Net weight",mk(s,"pl.net",undefined," kg")]])}
+  ${fb([["Net weight",mk(s,"pl.net",undefined," kg")],["Gross weight",mk(s,"pl.gross",undefined," kg")]])}
   <div class="items">${i.lines.map((l,k)=>`<div class="it"><span class="dsc">${esc(l.d)}<br><span class="fv">${mk(s,"pl.code"+k)}</span></span><span class="fv num">${mk(s,"pl.lnet"+k,undefined,String(p.lnet[k]||"").trim()?" kg":"")}</span></div>`).join("")}</div>
   <div class="foot">Net weight per item, kg</div></article>`;
  const bl=`<div><article class="paper" aria-label="${esc(s.blName)}"><div class="ph-top"><h4>${esc(s.blName)}</h4><div class="by">${esc(s.blBy)}</div></div>
   ${fb([["Number",esc(b.no)]])}
   ${fb([["Consignee",mk(s,"bl.consignee")]])}
   ${fb([["Container",mk(s,"bl.container")],["Seal",mk(s,"bl.seal")]])}
-  ${fb([["Packages",mk(s,"bl.packages")],["Gross weight",mk(s,"bl.gross",undefined," kg")]])}
+  ${fb([["Gross weight",mk(s,"bl.gross",undefined," kg")]])}
+  ${fb([["Packages",mk(s,"bl.packages")]])}
   ${fb([["Discharge",esc(b.port)],["Due",fmtDate(s.eta).replace(/^\w+, /,"")]])}
   </article>
   <div class="sticky" aria-label="Client record"><b>Client record</b><span>${esc(s.imp.name)}</span><span>EORI ${mk(s,"imp.eori",s.imp.eori||"",)}</span><span>${s.imp.pva?"Uses postponed VAT accounting":"Pays import VAT at the border"}</span></div></div>`;
@@ -969,14 +1086,16 @@ function renderPapers(s){
 }
 
 let lastStamp={}, hoverIssue=-1;
-function drawThreads(){
+let scanning=false,pendingDraw=false,scanT=[];
+function drawThreads(force){
+ if(scanning&&force!==true){pendingDraw=true;return}
  const desk=$("#desk"), svg=$("#threads"); if(!desk||!svg)return; svg.innerHTML=""; svg.classList.remove("cut");
  desk.querySelectorAll(".nb").forEach(x=>x.remove()); desk.querySelectorAll(".mk.on").forEach(x=>x.classList.remove("on"));
  desk.querySelectorAll(".lift").forEach(x=>x.classList.remove("lift"));
  if(view!=="pap"||!desk.offsetParent)return;
  const focusN=hoverIssue>=0?hoverIssue:selIssue; desk.classList.toggle("focus",focusN>=0);
  const dr=desk.getBoundingClientRect(); svg.setAttribute("viewBox",`0 0 ${dr.width} ${dr.height}`); svg.setAttribute("width",dr.width); svg.setAttribute("height",dr.height);
- const open=lastRes.filter(r=>r.lv!=="grn"); let paths="";
+ const open=lastRes.filter(r=>r.lv!=="grn"); let paths="", tk=0;
  open.forEach((r,n)=>{
   const fe=(r.f||[]).map(f=>desk.querySelector(`[data-mk="${f}"]`));
   const els=[...new Set(fe.filter(Boolean))];
@@ -985,12 +1104,13 @@ function drawThreads(){
   if(n===focusN){els.forEach(e=>{e.classList.add("on");const pp=e.closest(".paper,.sticky");if(pp)pp.classList.add("lift")})}
   for(let j=0;j+1<fe.length;j+=2){
    const e1=fe[j],e2=fe[j+1]; if(!e1||!e2||e1===e2||e1.closest(".paper")===e2.closest(".paper"))continue;
-   let a=e1.getBoundingClientRect(),b=e2.getBoundingClientRect(); if(a.left>b.left){const t=a;a=b;b=t}
-   const x1=a.right-dr.left+3,y1=a.top+a.height/2-dr.top,x2=b.left-dr.left-3,y2=b.top+b.height/2-dr.top,dx=Math.max(30,(x2-x1)/2);
+   let a=e1.getBoundingClientRect(),b=e2.getBoundingClientRect(),eb=e2,ea=e1; if(a.left>b.left){const t=a;a=b;b=t;eb=e1;ea=e2}
+   const x1=a.right-dr.left+3,y1=a.top+a.height/2-dr.top,x2=b.left-dr.left-3,y2=b.top+b.height/2-dr.top;
+   const pa=ea.closest(".paper,.sticky"), pb=eb.closest(".paper,.sticky"), xs=pa?Math.max(x1,pa.getBoundingClientRect().right-dr.left+2):x1, xe=pb?Math.min(x2,pb.getBoundingClientRect().left-dr.left-2):x2, dx=Math.max(12,(xe-xs)/2);
    const cls=(r.lv==="red"?"red":"amb")+(focusN<0?"":n===focusN?" on":" dim");
-   const dpath=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
-   paths=`<path class="halo${focusN<0||n===focusN?"":" dim"}" d="${dpath}"/>`+paths;
-   paths+=`<path class="${cls}" d="M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}" pathLength="400" stroke-dasharray="${r.lv==="amb"?"5 4":"400"}"/><circle cx="${x1}" cy="${y1}" r="3" stroke="${r.lv==="red"?"#C8341F":"#D99A1E"}"/><circle cx="${x2}" cy="${y2}" r="3" stroke="${r.lv==="red"?"#C8341F":"#D99A1E"}"/>`;
+   const dpath=`M${x1},${y1}`+(xs>x1?` L${xs},${y1}`:"")+` C${xs+dx},${y1} ${xe-dx},${y2} ${xe},${y2}`+(xe<x2?` L${x2},${y2}`:"");
+   paths=`<path class="halo${focusN<0||n===focusN?"":" dim"}" d="${dpath}" pathLength="400" style="--k:${tk}"/>`+paths;
+   paths+=`<path class="${cls}" d="${dpath}" pathLength="400" stroke-dasharray="${r.lv==="amb"?"5 4":"400"}" style="--k:${tk}"/><circle cx="${x1}" cy="${y1}" r="3" stroke="${r.lv==="red"?"#B91C1C":"#B45309"}" style="--k:${tk}"/><circle cx="${x2}" cy="${y2}" r="3" stroke="${r.lv==="red"?"#B91C1C":"#B45309"}" style="--k:${tk}"/>`; tk++;
   }
  });
  svg.innerHTML=paths;
@@ -1001,9 +1121,38 @@ function renderStamp(s,st){
  el.className="stamp "+state;
  el.innerHTML=st.red?`HELD<small>${st.red} to fix before filing</small>`:st.amb?`QUERY<small>${st.amb} to confirm</small>`:`CLEARED<small>for the broker</small>`;
  const key=s.id+state; if(lastStamp[s.id]&&lastStamp[s.id]!==key){el.classList.remove("thump");void el.offsetWidth;el.classList.add("thump")} lastStamp[s.id]=key;
- $("#desknote").innerHTML=st.red||st.amb?`Lines join values that disagree. <b>Try it:</b> point at an issue on the right to see its documents, then press <b>Simulate the replies</b> at the bottom.`:"Every value now agrees across the three documents. The broker pack is ready on the right.";
+ $("#desknote").innerHTML=st.red||st.amb?`Lines join values that disagree. <b>Try it:</b> point at an issue on the right to see its documents, then press <b>Simulate the replies</b> at the bottom.${RM.matches?"":` <button class="rerun" type="button">Run the check again</button>`}`:"Every value now agrees across the three documents. The broker pack is ready on the right.";
 }
 
+const RM=matchMedia("(prefers-reduced-motion:reduce)");
+function endScan(){scanT.forEach(clearTimeout);scanT=[];if(!scanning)return;scanning=false;const d=$("#desk");d.classList.remove("scanning","land","quick");$("#side").classList.remove("scanning");if(d.dataset.note){$("#desknote").innerHTML=d.dataset.note;d.dataset.note=""}if(pendingDraw){pendingDraw=false;drawThreads(true)}}
+function inspect(quick){
+ const desk=$("#desk"); if(RM.matches||view!=="pap"||!desk||!desk.offsetParent)return false;
+ endScan(); drawThreads(true); scanning=true;
+ const W=desk.clientWidth, dr=desk.getBoundingClientRect();
+ const t=quick?{beam:150,dur:700,th:900,stamp:1350,end:2100}:{beam:620,dur:1250,th:1900,stamp:2700,end:3500};
+ desk.style.setProperty("--dw",W+"px");desk.style.setProperty("--beamAt",t.beam+"ms");desk.style.setProperty("--beamDur",t.dur+"ms");desk.style.setProperty("--th",t.th+"ms");desk.style.setProperty("--stampAt",t.stamp+"ms");
+ const side=$("#side"); side.style.setProperty("--th",t.th+"ms");
+ desk.querySelectorAll(".mk").forEach(m=>{const x=m.getBoundingClientRect().left-dr.left;m.style.setProperty("--d",Math.round(t.beam+(x+150)/(W+150)*t.dur)+"ms")});
+ document.querySelectorAll("#issues .issue").forEach((li,i)=>li.style.setProperty("--k",i));
+ const nf=desk.querySelectorAll(".paper .fv,.sticky span").length, nd=desk.querySelectorAll(".paper").length;
+ desk.dataset.note=$("#desknote").innerHTML;
+ $("#desknote").innerHTML=`<span class="scanmsg">Checking ${nd} documents: ${nf} values compared with each other and the UK tariff</span>`;
+ desk.classList.toggle("land",!quick); desk.classList.remove("scanning"); side.classList.remove("scanning"); void desk.offsetWidth;
+ desk.classList.add("scanning"); side.classList.add("scanning");
+ scanT.push(setTimeout(()=>{if(desk.dataset.note){$("#desknote").innerHTML=desk.dataset.note;desk.dataset.note=""}},t.th+400));
+ scanT.push(setTimeout(endScan,t.end));
+ return true;
+}
+function countUp(){
+ if(RM.matches)return; const gen=++countUp.gen;
+ document.querySelectorAll("#keys .v.num").forEach(el=>{const raw=el.textContent;el.dataset.final=raw;const m=raw.match(/[\d,]+/);if(!m)return;const to=+m[0].replace(/,/g,"");if(!(to>0))return;
+  const pre=raw.slice(0,m.index),post=raw.slice(m.index+m[0].length),t0=performance.now(),D=to>100?1100:700;
+  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);if(gen!==countUp.gen)return;el.textContent=pre+Math.round(to*e).toLocaleString("en-GB")+post;if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ const v=$("#steps"); v.classList.remove("go"); void v.offsetWidth; v.classList.add("go");
+}
+countUp.gen=0;
+addEventListener("beforeprint",()=>{countUp.gen++;document.querySelectorAll("#keys .v.num").forEach(el=>{if(el.dataset.final)el.textContent=el.dataset.final});endScan()});
 const PARTIES=["Supplier","Carrier","Importer"];
 function mailItems(res,who){return res.filter(r=>r.lv!=="grn"&&r.ask&&r.ask[who])}
 
@@ -1021,6 +1170,9 @@ function brokerPack(s){
  return L.join("\n");
 }
 
+function deltaOf(s,r){const f=r.f||[];if(f.length<2)return "";const kind=f.map(x=>x.split(".")[1].replace(/\d+$/,""));if(kind.some(k=>k!==kind[0]))return "";
+ const u=/^(gross|net|lnet)$/.test(kind[0])?" kg":"";const vals=[...new Set(f.map(x=>String(getF(s,x)||"").trim()).filter(Boolean))];if(vals.length<2)return "";
+ return `<div class="delta">${vals.slice(0,2).map(v=>`<span>${esc(v)}${u}</span>`).join('<i aria-label="does not match">≠</i>')}</div>`}
 function renderFix(s,st){
  const open=lastRes.filter(r=>r.lv!=="grn"), passed=lastRes.filter(r=>r.lv==="grn");
  $("#c-fix").innerHTML=st.red||st.amb?`${st.red?`<span style="color:var(--red)">${st.red}</span>`:""}${st.red&&st.amb?" · ":""}${st.amb?`<span style="color:var(--amb)">${st.amb}</span>`:""}`:"0";
@@ -1033,12 +1185,14 @@ function renderFix(s,st){
  PARTIES.forEach(w=>{const n=mailItems(lastRes,w).length;if(n)acts.push(`<button class="btn small${acts.length?"":" primary"}" type="button" data-mail="${w}">Email to ${w.toLowerCase()} (${n})</button>`)});
  $("#sim").disabled=!(s.replies.length&&open.length);
  $("#acts").innerHTML=acts.join("");
- let html=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0"><span class="n0" aria-hidden="true">${k+1}</span><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div><p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("");
+ let html=open.map((r,k)=>`<li class="issue ${r.lv}${k===selIssue?" sel":""}" data-i="${k}" tabindex="0"><span class="n0" aria-hidden="true">${k+1}</span><div class="issue-t"><b>${esc(r.t)}</b><span class="pill ${r.lv}">${r.lv==="red"?"Fix":"Confirm"}</span></div>${deltaOf(s,r)}<p>${esc(r.d)}</p><div class="who"><span class="o">${esc(r.o)}</span><span class="n">Next: ${esc(r.n||"")}</span></div>${r.w||r.link?`<div class="why">${r.w?esc(r.w)+" ":""}${r.link?`<a href="${r.link}" target="_blank" rel="noopener">HMRC guidance</a>`:""}</div>`:""}</li>`).join("");
  if(!open.length&&dp&&dp.known){
   const saved=dp.hasProof&&dp.stake>1?`<p><b style="font-size:14px">Potential duty saving: ${gbp(dp.stake)}</b>, if the broker confirms the ${DEAL_SHORT[dp.okey]} claim.</p>`:"";
-  html=`<li class="pack"><b>Broker pack ready</b><p>Everything the broker needs, from documents that now agree.</p>${saved}<pre id="packtxt">${esc(brokerPack(s))}</pre><button class="btn small primary" type="button" id="copypack">Copy broker pack</button></li>`;
+  html=`<li class="pack"><b>Broker pack ready</b><p>Everything the broker needs, from documents that now agree.</p>${saved}<pre id="packtxt">${esc(brokerPack(s)).replace(/^([A-Za-z][A-Za-z ]{1,24}):/gm,"<b>$1:</b>")}</pre><button class="btn small primary" type="button" id="copypack">Copy broker pack</button></li>`;
  }
+ if(open.length&&s.replies.length)html+=`<li class="simrow"><button class="btn primary" type="button" id="sim2">Simulate the replies</button><span>See the documents clear when the supplier, carrier and importer answer.</span></li>`;
  $("#issues").innerHTML=html;
+ const s2=$("#sim2"); if(s2)s2.addEventListener("click",()=>simulate());
  const cp=$("#copypack"); if(cp)cp.addEventListener("click",()=>{(navigator.clipboard?navigator.clipboard.writeText(brokerPack(s)):Promise.reject()).then(()=>toast("Broker pack copied")).catch(()=>toast("Select the text to copy it"));log(s.id,"Broker pack copied for the customs broker")});
  $("#passed-s").textContent=`${passed.length} checks passed`;
  $("#passed-l").innerHTML=passed.map(r=>`<li><i aria-hidden="true">✓</i><span><b style="font-weight:500">${esc(r.t)}</b> · ${esc(r.d)}</span></li>`).join("");
@@ -1143,7 +1297,7 @@ document.addEventListener("input",onEdit);
 function labelOf(f){const el=document.querySelector(`.cell[data-f="${f}"]`);return el?el.getAttribute("aria-label"):f}
 
 $("#ships").addEventListener("click",e=>{const b=e.target.closest(".ship");if(b)select(+b.dataset.k)});
-function select(k,scroll){cur=k;selIssue=-1;render();if(scroll!==false&&innerWidth<980)$("#sh-title").scrollIntoView({block:"start",behavior:"smooth"})}
+function select(k,scroll){endScan();cur=k;selIssue=-1;render();countUp();requestAnimationFrame(()=>requestAnimationFrame(()=>{const d=$("#desk").getBoundingClientRect();if(d.top<innerHeight-120&&d.bottom>80)inspect(true)}));if(scroll!==false&&innerWidth<980)$("#sh-title").scrollIntoView({block:"start",behavior:"smooth"})}
 
 $("#issues").addEventListener("click",e=>{const li=e.target.closest(".issue");if(!li||e.target.closest("a"))return;focusIssue(+li.dataset.i)});
 $("#issues").addEventListener("mouseover",e=>{const li=e.target.closest(".issue");const n=li?+li.dataset.i:-1;if(n!==hoverIssue){hoverIssue=n;if(view==="pap")drawThreads()}});
@@ -1158,11 +1312,13 @@ function focusIssue(k){
  if(els[0]&&innerWidth>640){els[0].scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});els.forEach(x=>{x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse")})}
 }
 $("#sim").addEventListener("click",()=>simulate());
+$("#desk").addEventListener("click",e=>{if(e.target.closest(".rerun")){selIssue=-1;hoverIssue=-1;document.querySelectorAll(".issue.sel").forEach(x=>x.classList.remove("sel"));inspect(false)}});
 $("#acts").addEventListener("click",e=>{
  const m=e.target.closest("[data-mail]"); if(m){msgKind=m.dataset.mail;setTab("msg");return}
  if(e.target.id==="sim")simulate();
 });
 function simulate(){
+ endScan();
  if(view==="pap"&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&$("#threads").childElementCount){$("#threads").classList.add("cut");setTimeout(applyReplies,620)}else applyReplies();
 }
 function applyReplies(){
@@ -1187,7 +1343,7 @@ $("#msgseg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 
 function setM(m){$("#work").className="work m-"+m;document.querySelectorAll("#mtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
 $("#mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setM(b.dataset.m)});
-$("#stepmore").addEventListener("click",()=>{const c=$("#steps").classList.toggle("collapsed");$("#stepmore").textContent=c?"Show all hand-offs":"Show fewer";$("#stepmore").setAttribute("aria-expanded",!c)});
+
 
 document.addEventListener("keydown",e=>{
  if(e.target.matches("input,textarea,select")||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -1268,7 +1424,9 @@ let rz=0; const redraw=()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(dr
 if("ResizeObserver" in window)new ResizeObserver(redraw).observe($("#desk")); addEventListener("resize",redraw);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
 if("fetch" in window)setTimeout(goLive,300);
-window.__SD={DATA,run:()=>run(DATA[cur]),select:k=>select(k,false),simulate,tariffOf,dutyPlan:()=>dutyPlan(DATA[cur]),LIVE,setTab,setView,num,brokerPack:()=>brokerPack(DATA[cur])};
+countUp();
+if("IntersectionObserver" in window&&!RM.matches){let done=false;const io=new IntersectionObserver(es=>{if(done)return;if(es.some(e=>e.isIntersecting)){done=true;io.disconnect();setTimeout(()=>inspect(false),250)}},{threshold:.35});io.observe($("#desk"))}
+window.__SD={inspect,endScan,DATA,run:()=>run(DATA[cur]),select:k=>select(k,false),simulate,tariffOf,dutyPlan:()=>dutyPlan(DATA[cur]),LIVE,setTab,setView,num,brokerPack:()=>brokerPack(DATA[cur])};
 })();
 </script>
 </body>
