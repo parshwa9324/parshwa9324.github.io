@@ -6,6 +6,13 @@
 <title>Shipment Desk: catch paperwork problems before the ship docks</title>
 <meta name="description" content="A working demo: invoice, packing list and bill of lading checked against each other and against the UK Trade Tariff, with who fixes what and the duty at stake.">
 <meta name="claude:search" content="Shipment Desk demo for UK freight forwarders">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shipment Desk: catch paperwork problems before the ship docks">
+<meta property="og:description" content="Invoice, packing list and bill of lading checked against each other and against HMRC's UK Trade Tariff. Who fixes what, and the duty at stake, while the goods are still at sea.">
+<meta property="og:image" content="https://parshwa9324.github.io/work/shipment-desk-og.png">
+<meta property="og:url" content="https://parshwa9324.github.io/work/shipment-desk.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2942'/%3E%3Cpath d='M9 10h11l3 3v9H9z' fill='%23FFFDF8'/%3E%3Cpath d='M12 17l3 3 5-6' stroke='%2315803D' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -994,7 +1001,7 @@ function renderStamp(s,st){
  el.className="stamp "+state;
  el.innerHTML=st.red?`HELD<small>${st.red} to fix before filing</small>`:st.amb?`QUERY<small>${st.amb} to confirm</small>`:`CLEARED<small>for the broker</small>`;
  const key=s.id+state; if(lastStamp[s.id]&&lastStamp[s.id]!==key){el.classList.remove("thump");void el.offsetWidth;el.classList.add("thump")} lastStamp[s.id]=key;
- $("#desknote").textContent=st.red||st.amb?"Lines join values that disagree between documents. The numbers match the list of issues.":"Every value agrees across the three documents.";
+ $("#desknote").innerHTML=st.red||st.amb?`Lines join values that disagree. <b>Try it:</b> point at an issue on the right to see its documents, then press <b>Simulate the replies</b> at the bottom.`:"Every value now agrees across the three documents. The broker pack is ready on the right.";
 }
 
 const PARTIES=["Supplier","Carrier","Importer"];
