@@ -1,5 +1,5 @@
-/* Parshwa Panchiwala, portfolio: page behaviour. No cookies. Kept in the browser: one local flag (set in intro.js) that remembers the
-   opening was seen. Visits are counted without names by count.js, loaded at the end of this file. */
+/* Parshwa Panchiwala, portfolio: page behaviour. No cookies. Kept in the browser: the time the site was last open here (below and in intro.js),
+   so the opening plays once per visit. Visits are counted without names by count.js, loaded at the end of this file. */
 import { mountPortrait } from './portrait.js?v=19';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 
 /* v19: the styles of the home page below the first screen (the two drawings, the doors, the face at Contact) are added here, after the
    first paint, so they never hold it back; without scripts a <noscript> link at the end of index.html loads the same file */
-if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=20'; document.head.appendChild(l); }
+if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=21'; document.head.appendChild(l); }
 
 /* a note for engineers who open DevTools */
 if ($('#bench')) try {
@@ -62,7 +62,11 @@ if (menuBtn && menu) {
 
 /* hero: the 3D point-cloud face, tuned to read like the photo (natural colour, soft rim, every pixel a point) */
 const hero = $('#hero'), canvas = $('#portrait'), visual = $('#heroVisual');
-const introMode = document.documentElement.classList.contains('intro');   /* first visit: the cold open plays, then docks this same canvas */
+const introMode = document.documentElement.classList.contains('intro');   /* once per visit: the cold open plays, then docks this same canvas */
+/* v21: every page notes when the site was last open, so the opening waits for the next visit (30 minutes away); intro.js notes it when the opening ends */
+const seenNow = () => { try { localStorage.setItem('pp-intro', Date.now()); } catch (e) {} };
+if (!introMode) seenNow();
+addEventListener('pagehide', seenNow); document.addEventListener('visibilitychange', () => { if (document.hidden) seenNow(); });
 let portrait = null, faceDock = () => {};   /* v19: set below; called once the face exists */
 const ready = () => hero && hero.classList.add('ready');
 if (canvas && visual) {
@@ -84,7 +88,7 @@ if (canvas && visual) {
     } catch (e) { portrait = null; }
     if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
     faceDock();
-    if (introMode) import('./intro.js?v=18').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
+    if (introMode) import('./intro.js?v=21').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
       .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
   const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
@@ -165,10 +169,10 @@ if (canvas && visual) {
   const btn = $('#tourStart');
   if (btn) {
     btn.hidden = false;
-    const tour = () => import('./tour.js?v=20');
+    const tour = () => import('./tour.js?v=21');
     btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
-    /* after the first-visit opening, the avatar says hello once (silent unless sound was turned on there) */
-    document.addEventListener('intro-done', e => { if (!reduce) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
+    /* after the first opening in this browser, the avatar says hello once (silent unless sound was turned on there); on later visits the opening plays without the card */
+    document.addEventListener('intro-done', e => { if (!reduce && !(e.detail && e.detail.again)) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
     if (/[?&]tour=1/.test(location.search)) addEventListener('load', () => tour().then(m => m.greet({})), { once: true });
   }
 }
@@ -329,6 +333,6 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
 
 /* v20: the small form at Contact loads when the page is scrolled near it */
 if ($('#leave') && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); import('./hello.js?v=20').catch(() => {}); } }, { rootMargin: '900px' });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); import('./hello.js?v=21').catch(() => {}); } }, { rootMargin: '900px' });
   io.observe($('#contact'));
 }

@@ -9,6 +9,7 @@
 <meta property="og:description" content="Switch on a deliberate AI mistake and watch the price check stop it before the customer sees it.">
 <meta property="og:image" content="https://parshwa9324.github.io/work/uk-receptionist-demo-og.png">
 <meta property="og:url" content="https://parshwa9324.github.io/work/uk-receptionist-demo.html">
+<link rel="canonical" href="https://parshwa9324.github.io/work/uk-receptionist-demo.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBFBF9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23233F94%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 stroke=%22white%22 stroke-width=%227%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
@@ -296,6 +297,7 @@ html{overflow-x:clip}
     <a class="btn ghost" href="#own"><span class="lg">Get a free demo on your prices</span><span class="sm">Free demo</span></a>
   </header>
 
+  <main>
   <section class="hero">
     <div class="hero-h">
       <h1>Try to make it invent a price.</h1>
@@ -380,6 +382,7 @@ html{overflow-x:clip}
       <span class="alt">No typing? Just reply to my email with a photo of your price list.</span>
     </div>
   </section>
+  </main>
   <footer>Built by Parshwa Panchiwala, AI engineer, Ahmedabad, India. <a href="/">See more of my work</a>. Visits are counted without names. <a href="this-site.html#privacy">What is kept</a></footer>
 </div>
 
@@ -514,7 +517,7 @@ function renderSheet(){
   if(T.mine){ renderMine(); return; }
   sheetEl.innerHTML=T.rows.map(r=>{
     let val;
-    if(r.p) val='<button class="price" data-p="'+r.p+'" aria-label="Change price for '+esc(r.item)+'">'+fmt(P[r.p])+'</button>'+(r.suf?esc(r.suf):'')+(P[r.p]!==T.P[r.p]?'<span class="edited">changed</span>':'');
+    if(r.p) val='<button class="price" data-p="'+r.p+'" aria-label="'+fmt(P[r.p])+', change price for '+esc(r.item)+'">'+fmt(P[r.p])+'</button>'+(r.suf?esc(r.suf):'')+(P[r.p]!==T.P[r.p]?'<span class="edited">changed</span>':'');
     else if(r.none) val=esc(r.none);
     else val=esc(r.v);
     return '<li data-k="'+r.k+'"><span class="item">'+esc(r.item)+'</span><span class="val'+(r.none?' none':'')+'">'+val+'</span><span class="tick" aria-hidden="true">✓</span></li>';

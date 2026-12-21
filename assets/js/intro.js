@@ -1,4 +1,5 @@
-/* Parshwa Panchiwala, portfolio v13: the cold open. First visit only, about 8 seconds, skippable at any moment.
+/* Parshwa Panchiwala, portfolio v13: the cold open. Once per visit, about 8 seconds, skippable at any moment.
+   (A visit: the site was not open in this browser for the last 30 minutes. The time is kept in this browser only.)
    An AI-generated opening shot dissolves into points ("Most AI guesses."); a scan line then resolves the real,
    photo-based 3D face ("Mine has to prove it."), and the same canvas docks into the page's hero.
    No sound unless the visitor turns it on; the few sounds are synthesised here, no audio files. */
@@ -10,6 +11,7 @@ const span = (t, a, b) => clamp((t - a) / (b - a));
 export function runIntro({ portrait, visual, hero, onDock, early }) {
   const root = document.documentElement;
   const phone = matchMedia('(max-width: 860px)').matches;
+  const again = !!window.__introAgain;   /* seen before in this browser: one click skips, no holding */
   const el = document.createElement('div');
   el.className = 'intro'; el.id = 'intro'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Opening sequence');
   el.innerHTML = `
@@ -27,7 +29,7 @@ export function runIntro({ portrait, visual, hero, onDock, early }) {
     <div class="intro-brand" aria-hidden="true"><span class="brand-mark"><span>P</span></span><span>Parshwa Panchiwala</span></div>
     <p class="intro-tele" aria-hidden="true"></p>
     <button class="intro-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5c1.2 1 1.2 6 0 7M18.5 6c2.6 2.4 2.6 9.600 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sound off</span></button>
-    <button class="intro-skip" type="button" aria-label="Hold to skip the opening, or press Enter"><span>Hold to skip</span><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="t"/><circle cx="18" cy="18" r="15.5" class="f"/></svg></button>`;
+    <button class="intro-skip" type="button" aria-label="${again ? 'Skip the opening' : 'Hold to skip the opening, or press Enter'}"><span>${again ? 'Skip' : 'Hold to skip'}</span><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="t"/><circle cx="18" cy="18" r="15.5" class="f"/></svg></button>`;
   document.body.prepend(el);
   const q = s => el.querySelector(s);
   const stage = q('.intro-stage'), film = q('.intro-film'), line = q('.intro-line'), copyG = q('.ic.g'), copyP = q('.ic.p'),
@@ -107,7 +109,7 @@ export function runIntro({ portrait, visual, hero, onDock, early }) {
 
   function dock(fast) {
     if (finished) return; finished = true; cancelAnimationFrame(raf);
-    try { localStorage.setItem('pp-intro', '1'); } catch (e) {}
+    try { localStorage.setItem('pp-intro', Date.now()); } catch (e) {}
     cue('dock', a => tone(110, 48, a, .5, .12));
     el.classList.add('out'); root.classList.add('intro-out'); setTimeout(() => onDock && onDock(), fast ? 0 : 260);
     const r = slot.getBoundingClientRect();
@@ -126,7 +128,7 @@ export function runIntro({ portrait, visual, hero, onDock, early }) {
       try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {}
       el.remove(); root.classList.remove('intro', 'intro-out');
       if (ac) setTimeout(() => { try { ac.close(); } catch (e) {} }, 900);
-      document.dispatchEvent(new CustomEvent('intro-done', { detail: { skipped: !!fast, sound: soundOn } }));
+      document.dispatchEvent(new CustomEvent('intro-done', { detail: { skipped: !!fast, sound: soundOn, again } }));
     };
     requestAnimationFrame(step);
   }
@@ -137,7 +139,8 @@ export function runIntro({ portrait, visual, hero, onDock, early }) {
   const holdStep = () => { const k = clamp((performance.now() - holdT) / HOLD); ring.style.strokeDashoffset = String(97.4 * (1 - k)); if (k >= 1) return dock(true); holdRaf = requestAnimationFrame(holdStep); };
   const holdStart = e => { if (e.button) return; skip.setPointerCapture && e.pointerId != null && skip.setPointerCapture(e.pointerId); skip.classList.add('holding'); holdT = performance.now(); holdRaf = requestAnimationFrame(holdStep); };
   const holdEnd = () => { cancelAnimationFrame(holdRaf); skip.classList.remove('holding'); ring.style.strokeDashoffset = '97.4'; };
-  skip.addEventListener('pointerdown', holdStart); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(n => skip.addEventListener(n, holdEnd));
+  if (again) skip.addEventListener('click', () => dock(true));
+  else { skip.addEventListener('pointerdown', holdStart); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(n => skip.addEventListener(n, holdEnd)); }
   skip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dock(true); } });
   const esc = e => { if (e.key === 'Escape') dock(true); };
   const away = () => dock(true);

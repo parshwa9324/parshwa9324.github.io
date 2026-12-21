@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/img/favicon.svg?v=18" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=18">
 <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20">
+<link rel="stylesheet" href="../assets/css/site.css?v=21">
 <script>(function(){var d=document.documentElement;d.classList.add('js');if(top!==self){d.style.display='none';try{top.location=self.location}catch(e){}}})()</script>
 </head>
 <body class="project">
@@ -64,7 +64,7 @@
     <div><h3>The idea</h3><p>Most portfolios make claims. This one is built around proof: each claim sits next to something you can check, and the tour points at it while it is being said.</p></div>
     <div><h3>The 3D face</h3><p>A point cloud in raw WebGL2, with no 3D library. The surface angle of each point is worked out from the depth map, so the light moves across the face when you move the pointer. Shaders compile in the background, so the page is readable first.</p></div>
     <div><h3>The tour</h3><p>An AI avatar with an AI voice gives an 80-second tour in 7 chapters. As each claim is spoken, a frame moves to its proof, and the tour bar never covers that proof. Its code, voice and pictures load only when you ask for the tour.</p></div>
-    <div><h3>The opening</h3><p>On a first visit, an 8-second opening plays: an AI-made video, then a scan line that resolves the real 3D face. You can skip it, it plays once, and it does not play for people who ask for less motion.</p></div>
+    <div><h3>The opening</h3><p>When you arrive, an 8-second opening plays: an AI-made video, then a scan line that resolves the real 3D face. You can skip it, it plays once per visit, and it does not play for people who ask for less motion.</p></div>
   </div>
 </div></section>
 <section class="p-sec" aria-labelledby="h-gate"><div class="wrap">
@@ -85,7 +85,7 @@
     <div><h3>Links I send</h3><p>A link I send to someone can carry a label, such as <code>?ref=name</code>. It tells me that this link was opened and what was looked at next. The label leaves the address bar at once and is forgotten when you close the tab.</p></div>
     <div><h3>How to opt out</h3><p>Browsers that send Global Privacy Control or Do Not Track are not counted. Or use this link once: <a href="?me=1">do not count this browser</a>. <a href="?me=0">Count it again</a> undoes that.</p></div>
     <div><h3>If you leave your name</h3><p>The small form at Contact sends me only what you type there, with the date. It is kept apart from the visits, and I delete it if you ask.</p></div>
-    <div><h3>No cookies</h3><p>Your browser keeps one flag so the opening plays only once, and a second one only if you opt out here. They never leave your device.</p></div>
+    <div><h3>No cookies</h3><p>Your browser keeps the time of your last visit so the opening plays once per visit, and one flag only if you opt out here. They never leave your device.</p></div>
     <div><h3>A strict browser policy</h3><p>A content security policy lets the browser run only this site's own files and talk only to this site and the counter. The site refuses to be shown inside another site's frame. Two demo pages are exceptions: the receptionist demo and Shipment Desk load their fonts from Google, and Shipment Desk looks up customs codes, also one you type, at the UK government's tariff service.</p></div>
     <div><h3>Labelled AI</h3><p>The opening video, the tour's avatar and its voice are AI-generated, and the site says so in each place. The voice is a stock voice, not a copy of mine.</p></div>
   </div>
@@ -100,6 +100,6 @@
 <footer class="site-footer">
   <div class="shell footer-inner"><span>&copy; 2026 Parshwa Panchiwala. All rights reserved. Built and tested in Ahmedabad, India. Demo builds use invented projects or sample data. No cookies. Visits are counted without names. <a href="this-site.html#privacy">What is kept</a></span><div class="footer-links"><a href="https://www.linkedin.com/in/parshwa-panchiwala" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/parshwa9324" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:parshwapanchiwala@gmail.com">Email</a></div></div>
 </footer>
-<script type="module" src="../assets/js/app.js?v=20"></script>
+<script type="module" src="../assets/js/app.js?v=21"></script>
 </body>
 </html>
