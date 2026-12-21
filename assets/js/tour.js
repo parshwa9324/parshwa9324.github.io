@@ -77,7 +77,7 @@ export async function greet({ sound = false } = {}) {
 export async function start(from = 0) {
   await load();
   if ($('.tour')) return;
-  $('.t-greet')?.remove();
+  $('.t-greet')?.remove(); document.dispatchEvent(new CustomEvent('tour-start'));
   const chapters = data.chapters.filter(c => c.id !== 'greet'), n = chapters.length;
   const av = makeAvatar(), header = $('.site-header');
   const el = document.createElement('section'); el.className = 'tour'; el.setAttribute('aria-label', 'Guided tour');
@@ -189,7 +189,7 @@ export async function start(from = 0) {
     setPlayIcon();
   };
   const finish = () => {
-    done = true; el.classList.add('is-done'); av.mouth(0); av.speaking(false); bar.style.setProperty('--v', 0);
+    done = true; document.dispatchEvent(new CustomEvent('tour-end')); el.classList.add('is-done'); av.mouth(0); av.speaking(false); bar.style.setProperty('--v', 0);
     stops.forEach(b => { b.classList.add('done'); b.classList.remove('now'); });
     cap.textContent = 'That was the tour. The email is right here, and everything I pointed at is yours to check.';
     setPlayIcon(); $('[data-copy]', $('#contact'))?.focus({ preventScroll: true });

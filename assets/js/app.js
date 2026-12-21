@@ -1,5 +1,5 @@
-/* Parshwa Panchiwala, portfolio: page behaviour. No tracking, no cookies. The only thing kept is one local flag
-   (set in intro.js) that remembers the opening was seen; it never leaves the browser. */
+/* Parshwa Panchiwala, portfolio: page behaviour. No cookies. Kept in the browser: one local flag (set in intro.js) that remembers the
+   opening was seen. Visits are counted without names by count.js, loaded at the end of this file. */
 import { mountPortrait } from './portrait.js?v=19';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,11 +9,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 
 /* v19: the styles of the home page below the first screen (the two drawings, the doors, the face at Contact) are added here, after the
    first paint, so they never hold it back; without scripts a <noscript> link at the end of index.html loads the same file */
-if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=19'; document.head.appendChild(l); }
+if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=20'; document.head.appendChild(l); }
 
 /* a note for engineers who open DevTools */
 if ($('#bench')) try {
-  console.log('%cParshwa Panchiwala%c\nThe 3D face is a raw WebGL2 point cloud: photo + depth map, 3-pixel central-difference normals, no 3D libraries.\nThe bench runs a simplified browser copy of lra/guard.py from the demo build. No cookies, no trackers.',
+  console.log('%cParshwa Panchiwala%c\nThe 3D face is a raw WebGL2 point cloud: photo + depth map, 3-pixel central-difference normals, no 3D libraries.\nThe bench runs a simplified browser copy of lra/guard.py from the demo build. No cookies. Visits are counted without names.',
     'background:#d8b56e;color:#0a0a0b;font-weight:700;padding:3px 8px;border-radius:2px', 'color:#86847f;line-height:1.6');
 } catch (e) {}
 
@@ -165,7 +165,7 @@ if (canvas && visual) {
   const btn = $('#tourStart');
   if (btn) {
     btn.hidden = false;
-    const tour = () => import('./tour.js?v=18');
+    const tour = () => import('./tour.js?v=20');
     btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
     /* after the first-visit opening, the avatar says hello once (silent unless sound was turned on there) */
     document.addEventListener('intro-done', e => { if (!reduce) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
@@ -319,4 +319,16 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     };
     if (!fill()) new MutationObserver((m, o) => { if (fill()) o.disconnect(); }).observe(cats, { childList: true });
   }
+}
+
+/* v20: the visit counter comes last, once the page is loaded and the browser is idle. If it does not load or answer, nothing here notices */
+{
+  const go = () => { const f = () => import('./count.js?v=20').catch(() => {}); window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 200); };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+}
+
+/* v20: the small form at Contact loads when the page is scrolled near it */
+if ($('#leave') && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); import('./hello.js?v=20').catch(() => {}); } }, { rootMargin: '900px' });
+  io.observe($('#contact'));
 }

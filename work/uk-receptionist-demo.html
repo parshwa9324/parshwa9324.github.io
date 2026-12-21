@@ -352,7 +352,7 @@ html{overflow-x:clip}
         <div class="ph"><b>Price sheet <span class="sheetno">No. 0421</span></b><span id="ph-firm">Calder Plumbing &amp; Heating, Dundee</span></div>
         <ul class="rows" id="sheet"></ul>
       </div></div>
-      <p class="mine-note" id="mine-note">Your entries stay in this browser. Nothing is sent anywhere unless you choose to email them to me.</p>
+      <p class="mine-note" id="mine-note">Your entries stay in this browser. They are not sent anywhere unless you choose to email them to me.</p>
       <p class="honest" id="honest"></p>
     </div>
   </section>
@@ -380,7 +380,7 @@ html{overflow-x:clip}
       <span class="alt">No typing? Just reply to my email with a photo of your price list.</span>
     </div>
   </section>
-  <footer>Built by Parshwa Panchiwala, AI engineer, Ahmedabad, India. <a href="/">See more of my work</a>.</footer>
+  <footer>Built by Parshwa Panchiwala, AI engineer, Ahmedabad, India. <a href="/">See more of my work</a>. Visits are counted without names. <a href="this-site.html#privacy">What is kept</a></footer>
 </div>
 
 <script>
@@ -738,7 +738,7 @@ function setTrade(key,play){
   if(T.mine){ $('ph-firm').innerHTML='<input id="mine-firm" maxlength="40" placeholder="Your business name" aria-label="Your business name" value="'+esc(MINE.firm)+'">'; } else $('ph-firm').textContent=T.firm+', '+T.town;
   $('lede-a').textContent='A customer messages '+T.noun+' at 9:04 pm.';
   document.querySelector('.thead small').textContent=PRESET?'Private demo, built on your prices':T.mine?'Demo, using the prices you typed':'Demo firm, invented for this page';
-  if(PRESET){$('sheet-h').textContent='Your price sheet, as you sent it.';$('sheet-sub').innerHTML='This private demo answers only from these lines. <b>Change any price or add a job,</b> then ask the phone again.';$('mine-note').textContent='Changes you make here stay in this browser. Nothing is sent anywhere.';}
+  if(PRESET){$('sheet-h').textContent='Your price sheet, as you sent it.';$('sheet-sub').innerHTML='This private demo answers only from these lines. <b>Change any price or add a job,</b> then ask the phone again.';$('mine-note').textContent='Changes you make here stay in this browser. They are not sent anywhere.';}
   $('honest').textContent=PRESET?'Built for '+MINE.firm+' from the details they sent. The AI drafts are generated from those details, including the deliberate mistakes; the check that stops them is real code running in your browser.':T.mine?'The AI drafts here are built from your entries, including the deliberate mistakes. The check that stops them is real code running in your browser.':T.firm+', its prices and its '+T.regName+' are invented for this demo. The AI drafts are pre-written, including the deliberate mistakes. The check that stops them is real code running in your browser.';
   $('qs').innerHTML=T.chips.map(c=>'<button data-q="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
   $('wait').hidden=true;
@@ -786,5 +786,6 @@ else setTrade(U.get('trade')||'plumbing',false);
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>run(T.auto,true),reduce?0:500);}},{threshold:.25});
 io.observe(document.querySelector('.phone'));
 </script>
+<script type="module" src="../assets/js/count.js?v=20"></script>
 </body>
 </html>
