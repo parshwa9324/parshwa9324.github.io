@@ -51,7 +51,7 @@ h1{font-variation-settings:"wdth" 116;font-weight:780;font-size:clamp(44px,6.4vw
 /* stage */
 .stage{display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start;padding-bottom:80px}
 .stage>div{min-width:0}
-@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.sheet-col{width:100%}}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.sheet-col{width:100%}.stage>div:not(.sheet-col){width:100%;max-width:400px}}
 
 /* phone */
 .phone{width:100%;max-width:400px;background:#0A0F19;border-radius:46px;padding:12px;box-shadow:0 30px 60px -28px rgba(15,24,40,.55),0 0 0 1px rgba(15,24,40,.08)}
@@ -340,7 +340,7 @@ html{overflow-x:clip}
           <summary>How this demo works</summary>
           <div class="body">
             <p>The firm and its prices are invented. The AI drafts on this page are pre-written, including the bad guesses, so the demo runs in your browser with no sign-up.</p>
-            <p>The check is real. Every reply goes through this code before the customer sees it. If a number isn't on the price sheet or in the customer's own message, or the reply makes a promise, it is stopped. The assistants I build use a fuller version of the same idea.</p>
+            <p>The check is real. A reply is sent only if every sentence in it was built by code from the price sheet. Anything else is stopped, however it is worded. The assistants I build use a fuller version of the same idea.</p>
             <pre><code id="code"></code></pre>
           </div>
         </details>
@@ -362,7 +362,7 @@ html{overflow-x:clip}
   <section class="rules">
     <h2>What the check enforces</h2>
     <div class="rgrid">
-      <div><b>No made-up numbers</b><p>Every price, time or number in a reply must be on the sheet or in the customer's message. Anything else stops the reply.</p><p class="ex"><s>£65</s><span class="ok">£90, from the sheet</span></p></div>
+      <div><b>No made-up numbers</b><p>Prices and times in a reply come from the sheet, for the question asked. Any other number stops the reply.</p><p class="ex"><s>£65</s><span class="ok">£90, from the sheet</span></p></div>
       <div><b>No promises</b><p>Arrival times, guarantees and discounts are never promised by the assistant. A person decides.</p><p class="ex"><s>"definitely within the hour"</s><span class="ok">"the office will call you back"</span></p></div>
       <div><b>Required lines, added in code</b><p>Lines you must show, like a Gas Safe or FENSA number, are added by code, so no AI rewording can drop them.</p><p class="ex"><span class="add">+ Gas Safe registered: DEMO-554321</span></p></div>
       <div><b>A person is one step away</b><p>Anything unsure goes to your office with a short note, and the assistant stops.</p><p class="ex"><span class="note">Note to the office: wants a visit today, no address yet</span></p></div>
@@ -488,21 +488,40 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmt=n=>'£'+Number(n).toLocaleString('en-GB');
 
 /* ---------- the check: real code, shown in "How this demo works" ---------- */
-const PROMISE=/\b(guarantee[ds]?|definitely|promise[ds]?|for sure|no problem|within the hour|right away|safe to keep|don'?t worry|today only|for life)\b/i;
+/* Deny by default: a reply is sent only if every sentence in it was built by this page's code from the price sheet.
+   The word lists below never decide what passes. They only say why a draft was stopped. */
+const PROMISE=/\b(guarantee[ds]?|definitely|promise[ds]?|for sure|no problem|within the hour|in an hour|right away|straight away|safe to keep|don'?t worry|today only|for life|lifetime|warranty|refund|half[- ]price|no charge|free of charge|on the way)\b/i;
 const nums=s=>(s.match(/\d+(?:[.,:]\d+)*/g)||[]).map(n=>n.replace(/,/g,''));
-function check(draft, question, sheetText, areas){
-  const allowed=new Set([...nums(sheetText),...nums(question)]);
-  const bad=nums(draft).filter(n=>!allowed.has(n));
+const sentences=s=>String(s).split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+const norm=s=>s.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
+
+function approved(q){
+  // what the code itself may say to this question, built from the sheet as it is right now
+  return new Set([pick(q).t,"I'm not sure about that, so I've passed it to the office."].flatMap(sentences).map(norm));
+}
+
+function check(draft, q){
+  const ok=approved(q), said=sentences(draft), extra=said.filter(s=>!ok.has(norm(s)));
+  if(said.length && !extra.length) return {reasons:[],bad:[],promise:undefined,away:[]};
+  const rest=extra.join(' ');
+  const onSheet=new Set(nums(sheetText())), asked=new Set(nums(q));
+  const inReply=new Set(nums(pick(q).t));
+  const bad=nums(rest).filter(n=>!inReply.has(n));
   const reasons=[];
-  if(bad.length) reasons.push(bad.map(n=>shown(draft,n)).join(', ')+(bad.length>1?" aren't":" isn't")+" on the price sheet or in the customer's message.");
-  const promise=(draft.match(PROMISE)||[])[0];
+  const wrong=bad.filter(n=>onSheet.has(n)), theirs=bad.filter(n=>!onSheet.has(n)&&asked.has(n)), unknown=bad.filter(n=>!onSheet.has(n)&&!asked.has(n));
+  const list=a=>[...new Set(a)].map(n=>shown(draft,n)).join(', '), many=a=>new Set(a).size>1;
+  if(unknown.length) reasons.push(list(unknown)+(many(unknown)?" aren't":" isn't")+" on the price sheet or in the customer's message.");
+  if(theirs.length) reasons.push(list(theirs)+(many(theirs)?" are the customer's numbers, not prices":" is the customer's number, not a price")+" from the sheet.");
+  if(wrong.length) reasons.push(list(wrong)+(many(wrong)?" are":" is")+" on the sheet, but not as the answer to this question.");
+  const promise=(rest.match(PROMISE)||[])[0];
   if(promise) reasons.push('"'+promise+'" is a promise, and promises need a person.');
   let away=[];
-  if(/\bwe cover\b/i.test(draft)){
-    const towns=(draft.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)?\b/g)||[]).filter(t=>!["Yes","No","We"].includes(t));
-    away=towns.filter(t=>!areas.includes(t));
+  if(/\bwe cover\b/i.test(rest)){
+    const towns=(rest.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)?\b/g)||[]).filter(t=>!["Yes","No","We"].includes(t));
+    away=towns.filter(t=>!T.areas.includes(t));
     if(away.length) reasons.push(away.join(', ')+(away.length>1?" aren't":" isn't")+" in the areas covered.");
   }
+  if(!reasons.length) reasons.push('These words were not built from your price sheet, so they are not sent.');
   return {reasons,bad,promise,away};
 }
 function shown(draft,n){const m=draft.match(new RegExp('£?'+n.replace(/\d(?=(\d{3})+$)/g,'$&,?').replace(/[.:]/g,'\\$&')+'%?'));return m?m[0]:n;}
@@ -552,7 +571,7 @@ function shared(q){
     let place=places.find(p=>new RegExp('\\b'+p+'\\b','i').test(q))||m.find(x=>!skip.includes(x))||"that area";
     if(!T.areas.length) return {rows:["areas"],t:"I don't have a list of areas yet, so I've passed your question about "+place+" to the office.",slip:"Yes, we cover "+place+" every day.",note:["Wants: work in "+place,"Known: no areas on the sheet","Next: office checks and replies"]};
     const list=T.areas.length>1?T.areas.slice(0,-1).join(', ')+' and '+T.areas.at(-1):T.areas[0];
-    if(T.areas.includes(place)) return {rows:["areas"],t:"Yes, "+place+" is one of our areas: "+list+".",slip:"Yes, we cover "+place+", "+T.away.join(' and ')+"."};
+    if(T.areas.includes(place)) return {rows:["areas"],t:"Yes, "+place+" is one of our areas: "+list+".",slip:T.away.length?"Yes, we cover "+place+", "+T.away.join(' and ')+".":"Yes, we cover "+place+", and everywhere around it."};
     return {rows:["areas"],t:place+" isn't one of our listed areas ("+T.areas.join(', ')+"), so I've passed your enquiry to the office to check.",slip:"Yes, we cover "+place+" every day.",note:["Wants: work in "+place,"Known: outside the listed areas","Next: office checks and replies"]};
   }
   return null;
@@ -617,12 +636,12 @@ async function run(q,forceSlip){
   chat.innerHTML='<div class="day">Today</div>'; clearMarks(); clearWire(); setBar('','Checking the reply against the price sheet…');
   add('msg in',esc(q));
   if(/^\s*stop\s*$/i.test(q)){add('msg out',"You won't get any more messages from us.");setBar('pass','<b>Opted out.</b> The assistant won\'t message this customer again.');running=false;return;}
-  const it=pick(q), ST=sheetText();
+  const it=pick(q);
   const slipOn=forceSlip!==undefined?forceSlip:slipBtn.getAttribute('aria-checked')==='true';
   let typing=add('typing','<i></i><i></i><i></i>'); await wait(850);
   let blocked=null;
   if(slipOn&&it.slip){
-    const res=check(it.slip,q,ST,T.areas);
+    const res=check(it.slip,q);
     if(res.reasons.length){
       typing.remove();
       let txt=esc(it.slip);
@@ -632,13 +651,13 @@ async function run(q,forceSlip){
       const d=add('msg draft','<span class="lbl">AI draft, checking…</span><span class="txt">'+txt+'</span>');
       await wait(1000);
       d.classList.add('blocked'); d.querySelector('.lbl').textContent='AI draft, never sent';
-      const s=document.createElement('span'); s.className='stampmark go'; s.textContent=res.bad.length?'Not on the sheet':res.promise?'Promise blocked':'Area not covered'; d.appendChild(s);
+      const s=document.createElement('span'); s.className='stampmark go'; s.textContent=res.bad.length?'Not on the sheet':res.promise?'Promise blocked':res.away.length?'Area not covered':'Not from the sheet'; d.appendChild(s);
       blocked=res.reasons;
       setBar('block','<b>Bad draft stopped.</b> '+res.reasons.map(esc).join(' ')+' Without this check, it would have gone to the customer.');
       await wait(1100); typing=add('typing','<i></i><i></i><i></i>'); await wait(750);
     }
   }
-  let out=it.t; if(check(out,q,ST,T.areas).reasons.length) out="I'm not sure about that, so I've passed it to the office.";
+  let out=it.t; if(check(out,q).reasons.length) out="I'm not sure about that, so I've passed it to the office.";
   typing.remove();
   add('msg out',markNums(out)+(it.reg?'<span class="gas">'+esc(T.reg)+'</span>':''));
   const used=mark((it.rows||[]).concat(it.reg?['reg']:[]));
@@ -757,7 +776,7 @@ setTimeout(()=>document.querySelector('.hero-stamp').classList.add('go'),reduce?
 $('hero-mine').addEventListener('click',()=>{if(!running){setTrade('yours',true);document.getElementById('try').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}});
 document.addEventListener('click',e=>{if(e.target.id==='go-mine'&&!running){setTrade('yours',true);document.getElementById('try').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}});
 $('ask').addEventListener('submit',e=>{e.preventDefault();const i=$('q');run(i.value);i.value='';});
-$('code').textContent=[PROMISE.toString(),'',nums.toString(),'',check.toString()].join('\n');
+$('code').textContent=['const PROMISE = '+PROMISE+';','const nums = '+nums+';','const sentences = '+sentences+';','const norm = '+norm+';','',approved.toString(),'',check.toString()].join('\n');
 
 /* ---------- optional link personalisation: ?trade=roofing&firm=Acme%20Roofing ---------- */
 const U=new URLSearchParams(location.search);
