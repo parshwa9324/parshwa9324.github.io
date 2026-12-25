@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let css = null;
 const styles = () => css || (css = new Promise(done => {
   const l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = new URL('../css/scenes.css?v=22', import.meta.url).href;
+  l.rel = 'stylesheet'; l.href = new URL('../css/scenes.css?v=23', import.meta.url).href;
   l.onload = l.onerror = () => done();
   document.head.append(l);
 }));
