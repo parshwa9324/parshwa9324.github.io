@@ -90,7 +90,7 @@ html[data-mode="inspect"] span[data-depth]{display:inline-flex}
 .mode-btn:hover{color:var(--ink)}
 .mode-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
 .ask-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);font:500 .78rem/1 var(--sans);white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}
-.ask-btn[hidden]{display:none}
+.ask-btn[hidden]{visibility:hidden}
 .ask-btn:hover{border-color:var(--gold-line);color:var(--ink)}
 .ask-btn kbd{padding:3px 6px;border:1px solid var(--line-2);border-radius:5px;color:var(--ink-3);font:400 .66rem/1 var(--mono)}
 @media (max-width:1240px){.ask-btn{width:40px;padding:0;justify-content:center}.ask-btn span,.ask-btn kbd{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}

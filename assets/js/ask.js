@@ -2,7 +2,7 @@
    There is no AI in this box. It holds a list of sentences read from these pages (assets/data/ask.json, built and proved word for
    word by _tools/build-ask.mjs), finds the ones that match the question, and shows them as quotes with a link to where they stand.
    When nothing matches well enough it says so and offers the email address. It never writes a sentence of its own about the work. */
-const V = '?v=23';
+const V = '?v=24';
 const STOP = new Set('a an the and or of to in on at for with by from as is are was were be been am do does did done you your yours u ur i me my mine we can could would should will shall may might must what which who whom whose how where when why it its this that these those there here have has had having about any some tell show give get got please know want need like just also so than then too very more most much many kind kinds sort type types thing things anything something else up out if not no yes ok hi hello hey'.split(' '));
 /* words people use → words the site uses. Only for finding; nothing here is ever shown */
 const SYN = { cv: ['resume'], location: ['based'], located: ['based'], city: ['based'], country: ['based', 'india'], timezone: ['ist'], zone: ['ist'],

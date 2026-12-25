@@ -1,6 +1,6 @@
 /* Parshwa Panchiwala, portfolio: page behaviour. No cookies. Kept in the browser: the time the site was last open here (below and in intro.js),
    so the opening plays once per visit. Visits are counted without names by count.js, loaded at the end of this file. */
-import { mountPortrait } from './portrait.js?v=23';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
+import { mountPortrait } from './portrait.js?v=24';   /* ?v= changes with each release, so a browser never mixes an old cached file with new pages */
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 
 /* v19: the styles of the home page below the first screen (the two drawings, the doors, the face at Contact) are added here, after the
    first paint, so they never hold it back; without scripts a <noscript> link at the end of index.html loads the same file */
-if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=23'; document.head.appendChild(l); }
+if ($('#buildFig') && !$('link[href*="rooms.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/css/rooms.css?v=24'; document.head.appendChild(l); }
 
 /* a note for engineers who open DevTools */
 if ($('#bench')) try {
@@ -88,7 +88,7 @@ if (canvas && visual) {
     } catch (e) { portrait = null; }
     if (!portrait) noGL(); else canvas.addEventListener('portrait-failed', noGL);
     faceDock();
-    if (introMode) import('./intro.js?v=23').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
+    if (introMode) import('./intro.js?v=24').then(m => m.runIntro({ portrait, visual, hero, early: window.__introVideo, onDock: ready }))
       .catch(() => { document.documentElement.classList.remove('intro'); ready(); });
   };
   const idleStart = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 700 }) : setTimeout(start, 60));
@@ -169,7 +169,7 @@ if (canvas && visual) {
   const btn = $('#tourStart');
   if (btn) {
     btn.hidden = false;
-    const tour = () => import('./tour.js?v=23');
+    const tour = () => import('./tour.js?v=24');
     btn.addEventListener('click', () => { btn.classList.add('busy'); tour().then(m => m.start()).catch(() => {}).finally(() => btn.classList.remove('busy')); });
     /* after the first opening in this browser, the avatar says hello once (silent unless sound was turned on there); on later visits the opening plays without the card */
     document.addEventListener('intro-done', e => { if (!reduce && !(e.detail && e.detail.again)) setTimeout(() => tour().then(m => m.greet({ sound: !!(e.detail && e.detail.sound) })).catch(() => {}), 1500); }, { once: true });
@@ -216,7 +216,7 @@ if (canvas && visual) {
 {
   const demos = $$('[data-demo="pathfind"]');
   if (demos.length) {
-    const load = el => import('./pathfind.js?v=23').then(m => m.mount(el)).catch(() => {});
+    const load = el => import('./pathfind.js?v=24').then(m => m.mount(el)).catch(() => {});
     const showing = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
     document.addEventListener('case-open', e => { const d = e.detail && e.detail.querySelector('[data-demo="pathfind"]'); if (d) load(d); });
     if ('IntersectionObserver' in window) {
@@ -230,7 +230,7 @@ if (canvas && visual) {
 {
   const items = $$('[data-scene], video[data-case-video]');
   if (items.length) {
-    const go = el => import('./scenes.js?v=23').then(m => m.mount(el)).catch(() => {});
+    const go = el => import('./scenes.js?v=24').then(m => m.mount(el)).catch(() => {});
     const showing = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
     document.addEventListener('case-open', e => { e.detail && e.detail.querySelectorAll('[data-scene], video[data-case-video]').forEach(go); });
     if ('IntersectionObserver' in window) {
@@ -330,7 +330,7 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   const btn = $('#askBtn');
   if (btn && 'showModal' in document.createElement('dialog')) {
     btn.hidden = false;
-    const open = from => import('./ask.js?v=23').then(m => m.openAsk(from)).catch(() => {});
+    const open = from => import('./ask.js?v=24').then(m => m.openAsk(from)).catch(() => {});
     btn.addEventListener('click', () => open(btn));
     addEventListener('keydown', e => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || (e.target && e.target.isContentEditable);
@@ -348,6 +348,6 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
 
 /* v20: the small form at Contact loads when the page is scrolled near it */
 if ($('#leave') && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); import('./hello.js?v=23').catch(() => {}); } }, { rootMargin: '900px' });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); import('./hello.js?v=24').catch(() => {}); } }, { rootMargin: '900px' });
   io.observe($('#contact'));
 }
