@@ -73,9 +73,8 @@ button{font:inherit;color:inherit}
 /* how far you have read: a hairline along the capsule's lower edge */
 .scroll-line{position:absolute;left:50%;bottom:0;width:calc(var(--menu) - 64px);height:1px;margin-left:calc((var(--menu) - 64px) / -2);background:var(--gold-metal);opacity:.75;transform-origin:left;transform:scaleX(0);pointer-events:none}
 .brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none}
-.brand-mark{width:28px;height:28px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;color:var(--gold);transition:background .25s}
-.brand:hover .brand-mark{background:var(--gold-soft)}
-.brand-mark span{font:500 12px/1 var(--sans)}
+.brand-mark{width:30px;height:30px;background:var(--mark) center/contain no-repeat}
+.brand-mark span{display:none}
 .brand-name{font-size:.84rem;font-weight:550;letter-spacing:0}
 .nav{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
 .nav a{color:var(--ink-2);font-size:.8rem;text-decoration:none;transition:color .2s;white-space:nowrap}
@@ -716,8 +715,6 @@ html:has(meta[property="og:url"][content$="ai-kart.html"]) #p-title{view-transit
 
 /* look:start (copied from look.css by _tools/build-work.mjs: edit look.css, then run it) */
 @font-face{font-family:"Mona Sans";src:url(../fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 :root{
   --night:#0a0a0b; --night-2:#0f0f11; --night-3:#17171a; --night-4:#222226;
   --ink:#f1efe9; --ink-2:#b8b6b0; --ink-3:#86847f;
@@ -730,20 +727,23 @@ html:has(meta[property="og:url"][content$="ai-kart.html"]) #p-title{view-transit
   --fig:#131315; --screen:#131315; --bubble:#1e1e22; --mine:#2e2a22; --phone-hi:#2c2c31; --phone-bar:#1a1a1d;
   --sans:"Mona Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --disp:var(--sans);
-  --disp-w:430; --disp-stretch:100%; --disp-track:-.04em; --disp-opsz:normal;
+  --disp-w:600; --disp-stretch:80%; --disp-track:-.04em; --disp-opsz:normal;
   --em-style:normal;
   --name-size:min(6.4vw,calc(min(1320px,100vw - 64px) / 13.4));   
-  --name-w:300; --name-stretch:125%; --name-track:-.012em; --name-opsz:normal;
-  --num-w:300; --num-stretch:112%; --num-track:-.03em;
-  --head-lh:.98;
+  --name-w:600; --name-stretch:80%; --name-track:-.04em; --name-opsz:normal;
+  --num-w:480; --num-stretch:80%; --num-track:-.04em;
+  --head-lh:.92;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5.3 1.6h21.4l3.7 3.7v21.4l-3.7 3.7H5.3l-3.7-3.7V5.3z' fill='none' stroke='%23d8b56e' stroke-width='1.2'/%3E%3Cpath d='M7.3 24.6V8.6h3.4a4.3 4.3 0 0 1 0 8.6H7.3m11.4 7.4V8.6' fill='none' stroke='%23f1efe9' stroke-width='2.4'/%3E%3Cpath d='M18.7 8.6h3.4a4.3 4.3 0 0 1 0 8.6h-3.4z' fill='%23d8b56e' stroke='%23d8b56e' stroke-width='2.4'/%3E%3C/svg%3E");
 }
-.contact h2{font-weight:300;font-stretch:118%;letter-spacing:-.035em;line-height:.9;text-transform:uppercase}
+.contact h2{font-stretch:var(--disp-stretch);letter-spacing:-.045em;line-height:.88}
 .contact .mail{font-family:var(--disp);font-weight:400}
-.paper .sec-head h2,.sand .sec-head h2{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;font-stretch:100%;font-variation-settings:"opsz" 48;letter-spacing:-.02em}
-.paper .sec-head h2 em,.sand .sec-head h2 em{font-style:italic}
+.hall{display:inline-block;padding:7px 12px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--gold);font:500 .66rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.hall.o{border-radius:999px}
+.foot-stamps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.foot-stamps i{width:34px;height:34px;margin-right:6px;background:var(--mark) center/contain no-repeat}
 .site-footer{overflow:hidden;padding-bottom:0;container-type:inline-size}
 .site-footer::after{content:"Parshwa Panchiwala";content:"Parshwa Panchiwala"/"";display:block;margin:clamp(22px,3.4vw,52px) 0 -.16em;text-align:center;white-space:nowrap;pointer-events:none;user-select:none;-webkit-user-select:none;
-  font:var(--name-w) calc((100cqi - 2 * var(--gutter,24px)) / 12.9)/.82 var(--disp);font-stretch:var(--name-stretch);letter-spacing:var(--name-track);text-transform:uppercase;
+  font:var(--name-w) calc((100cqi - 2 * var(--gutter,24px)) / 8)/.8 var(--disp);font-stretch:var(--name-stretch);letter-spacing:var(--name-track);text-transform:uppercase;
   color:var(--ink);background:linear-gradient(180deg,var(--ink) 20%,color-mix(in srgb,var(--ink) 18%,transparent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
