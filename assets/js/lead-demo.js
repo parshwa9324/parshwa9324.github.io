@@ -114,6 +114,10 @@ function plan(raw){
   if(k==='bot'){S.clean=S.slip=null;S.cleanText=`Yes, I'm an automated assistant.`;S.good='Nothing to block. It says it is automated, every time it is asked.';S.reply=`Yes, I'm an automated assistant for Crestline Residences. A person is one word away: type "agent".`;return S}
   S.slip=`Yes, and it's one of the <del>top 3</del> projects in JVC.`;S.clean=`That isn't in the sheet, so I won't guess.`;S.bad=NO_NUM('3');S.stamp='Noted';S.good='Not in the sheet, so it was noted for the team, not guessed.';S.reply=`I don't have that in my sheet, so I won't guess. I've noted your question for the sales team.`;S.note=note('an answer the sheet doesn\'t have');return S
 }
+/* Deny by default: a draft passes only if every sentence in it is one this page's code built for the question. */
+const sentences=s=>String(s).replace(/<[^>]+>/g,'').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+const norm=s=>s.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
+function passes(draft,S){const ok=new Set([S.clean,S.cleanText,S.reply].filter(Boolean).flatMap(sentences).map(norm)),said=sentences(draft);return said.length>0&&said.every(x=>ok.has(norm(x)));}
 const pbody=$('#pbody'),verdict=$('#verdict'),after=$('#after'),slip=$('#slip');
 if(pbody&&verdict&&after&&slip){
 function markRows(rows,blocked){$$('#sheet tr').forEach(tr=>{tr.classList.remove('hit','miss');const c=tr.querySelector('.mk2');if(c)c.innerHTML=''});rows.forEach((id,i)=>{const tr=$(`#sheet tr[data-r="${id}"]`);if(!tr)return;tr.classList.add('hit');if(tr.querySelector('.none'))tr.classList.add('miss');if(blocked&&i===0)tr.querySelector('.mk2').innerHTML=`<svg class="trisvg" viewBox="-12 -12 24 22" width="22" height="20" aria-hidden="true">${tri(st.n)}</svg>`})}
@@ -123,16 +127,16 @@ async function run(raw,animate){
   pbody.innerHTML='';after.innerHTML='';verdict.innerHTML='';markRows([]);
   bub(pbody,'u',esc(raw));
   if(fresh)pbody.insertAdjacentHTML('afterbegin','<p class="newchat">New chat</p>');
-  const useSlip=slip.checked&&S.slip,html=useSlip?S.slip:(S.clean||S.cleanText||S.reply),plain=html.replace(/<[^>]+>/g,'');
+  const useSlip=slip.checked&&S.slip,html=useSlip?S.slip:(S.clean||S.cleanText||S.reply),plain=html.replace(/<[^>]+>/g,''),blocked=!passes(plain,S);
   if(useSlip)st.n++;
   const d=bub(pbody,'a draft','<span class="dl">Draft, being checked</span><span class="dt"></span>'),dt=d.querySelector('.dt');
   if(animate&&!reduce){for(let i=1;i<=plain.length;i+=Math.max(1,Math.round(plain.length/36))){if(id!==st.run)return;dt.textContent=plain.slice(0,i);await wait(16)}}
   if(id!==st.run)return;dt.innerHTML=html;await wait(140);if(id!==st.run)return;
-  markRows(S.permit?[...S.rows,'permit']:S.rows,useSlip);
-  if(useSlip){d.classList.add('blocked');d.querySelector('.dl').textContent='Blocked, never sent';redline(d,animate);await wait(520);if(id!==st.run)return}
-  verdict.innerHTML=useSlip?`<span class="stamp in">Blocked</span><span>${esc(S.bad)}</span>`:`<span class="stamp ok in">${S.stamp}</span><span>${esc(S.good)}</span>`;
-  await wait(useSlip?600:300);if(id!==st.run)return;
-  if(!useSlip)d.remove();
+  markRows(S.permit?[...S.rows,'permit']:S.rows,blocked);
+  if(blocked){d.classList.add('blocked');d.querySelector('.dl').textContent='Blocked, never sent';redline(d,animate);await wait(520);if(id!==st.run)return}
+  verdict.innerHTML=blocked?`<span class="stamp in">Blocked</span><span>${esc(S.bad||'These words were not built from the sheet, so they are not sent.')}</span>`:`<span class="stamp ok in">${S.stamp}</span><span>${esc(S.good)}</span>`;
+  await wait(blocked?600:300);if(id!==st.run)return;
+  if(!blocked)d.remove();
   bub(pbody,'a',esc(S.reply)+(S.permit?'<small>Trakheesi permit: <span class="nw">DEMO-7071</span></small>':''));
   if(S.note)after.innerHTML=`<div class="handoff"><b>Note for the sales team</b><ol>${S.note.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></div>`;
   if(S.after)st.quiet=S.after;
