@@ -2,7 +2,7 @@
    There is no AI in this box. It holds a list of sentences read from these pages (assets/data/ask.json, built and proved word for
    word by _tools/build-ask.mjs), finds the ones that match the question, and shows them as quotes with a link to where they stand.
    When nothing matches well enough it says so and offers the email address. It never writes a sentence of its own about the work. */
-const V = '?v=24';
+const V = '?v=25';
 const STOP = new Set('a an the and or of to in on at for with by from as is are was were be been am do does did done you your yours u ur i me my mine we can could would should will shall may might must what which who whom whose how where when why it its this that these those there here have has had having about any some tell show give get got please know want need like just also so than then too very more most much many kind kinds sort type types thing things anything something else up out if not no yes ok hi hello hey'.split(' '));
 /* words people use → words the site uses. Only for finding; nothing here is ever shown */
 const SYN = { cv: ['resume'], location: ['based'], located: ['based'], city: ['based'], country: ['based', 'india'], timezone: ['ist'], zone: ['ist'],
@@ -19,6 +19,9 @@ const stem = w => w.length > 4 ? w.replace(/ies$/, 'y').replace(/(ing|ed|es|s)$/
 const words = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 
 let data, units, vocab, avg, dlg, input, out, opener;
+/* the links in the list are written from the home page. On any other page they are read from the site's root, so the box works everywhere */
+const ROOT = new URL('../../', import.meta.url), HOME = !!document.getElementById('work') && !!document.getElementById('contact');
+const link = h => HOME ? h : new URL(h.startsWith('#') ? './' + h : h, ROOT).href;
 
 async function load() {
   if (data) return;
@@ -79,7 +82,7 @@ function show(q) {
     const li = el('li', 'ask-none'); li.append(el('b', '', 'Nothing on this site answers that, so it will not guess.'), ' Write to me and I will answer it myself: ');
     const a = el('a', '', data.mail); a.href = 'mailto:' + data.mail; li.append(a, '.'); out.append(li); return;
   }
-  hits.forEach(u => { const li = el('li'); const a = el('a', 'ask-src'); a.href = u.h; a.append(el('span', '', u.s), el('i', '', 'Open'));
+  hits.forEach(u => { const li = el('li'); const a = el('a', 'ask-src'); a.href = link(u.h); a.append(el('span', '', u.s), el('i', '', 'Open'));
     a.addEventListener('click', () => close());
     li.append(quote(u, groups), a); out.append(li); });
 }
@@ -88,7 +91,7 @@ function close() { if (dlg && dlg.open) dlg.close(); }
 
 function build() {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/ask.css' + V, import.meta.url).href; document.head.append(l);
-  dlg = el('dialog', 'ask'); dlg.setAttribute('aria-labelledby', 'askT');
+  dlg = el('dialog', 'askbox'); dlg.setAttribute('aria-labelledby', 'askT');
   const head = el('div', 'ask-head'); const x = el('button', 'ask-x', 'Close'); x.type = 'button'; x.addEventListener('click', close);
   const h = el('h2', '', 'Ask the site'); h.id = 'askT'; head.append(h, x);
   const lab = el('label', 'sr', 'Your question'); lab.htmlFor = 'askQ';

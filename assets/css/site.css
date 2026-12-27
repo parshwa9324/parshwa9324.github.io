@@ -82,6 +82,13 @@ button{font:inherit;color:inherit}
 .nav a[aria-current]{color:var(--gold)}
 .nav .nav-contact{padding:9px 18px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--dark);font-weight:560}
 .nav .nav-contact:hover{background:#fff;border-color:#fff;color:var(--dark)}
+.header-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ask-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);font:500 .78rem/1 var(--sans);white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}
+.ask-btn[hidden]{visibility:hidden}
+.btn[hidden]{display:none}
+.ask-btn:hover{border-color:var(--gold-line);color:var(--ink)}
+.ask-btn kbd{padding:3px 6px;border:1px solid var(--line-2);border-radius:5px;color:var(--ink-3);font:400 .66rem/1 var(--mono)}
+@media (max-width:1240px){.ask-btn{width:40px;padding:0;justify-content:center}.ask-btn span,.ask-btn kbd{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
 .menu-btn{display:none;min-height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;cursor:pointer;font-size:.8rem;font-weight:560}
 @media (max-width:980px){
   .menu-btn{display:inline-flex;align-items:center}
@@ -630,6 +637,8 @@ html:has(meta[property="og:url"][content$="ai-kart.html"]) #p-title{view-transit
 .ledger thead th:last-child,.ledger td{text-align:right}
 .ledger tbody th{padding-right:24px;color:var(--ink);font-weight:400;font-size:1.02rem;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:1.5px}
 .ledger td{color:var(--coral);font:400 .82rem/1.5 var(--mono)}
+.p-code{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(22px,3vw,34px)}
+.p-code>span{max-width:46ch;color:var(--ink-2);font-size:.9rem}
 .p-sub.after{max-width:62ch;margin-top:clamp(24px,3vw,36px);color:var(--ink)}
 .p-stage img.bare{border:0;background:none}
 @media (max-width:560px){
