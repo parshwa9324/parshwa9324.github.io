@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-RdaQqzOul3MbRRtTmlT+kfrh3aTlv7/WX/4AbqmS46M='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small ads that talk, by Parshwa Panchiwala</title>
+<meta name="description" content="Clay and cartoon ads for online brands. One joke, the product in it early, and several openings for one film.">
+<meta name="author" content="Parshwa Panchiwala">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parshwa Panchiwala">
+<meta property="og:title" content="Small ads that talk">
+<meta property="og:description" content="Clay and cartoon ads for online brands. One joke, the product in it early, and several openings for one film.">
+<meta property="og:url" content="https://parshwa9324.github.io/films/">
+<meta property="og:image" content="https://parshwa9324.github.io/films/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three film stills side by side on a dark ground">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg?v=24" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=24">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Small ads that talk. One idea: every film stands in the middle of its own first line, and the film is the only light in the room.
+   Phone: the line goes over the film and on below it. Laptop: it runs from the left of the film to the right, on one baseline. */
+@font-face{font-family:"Mona Sans";src:url(../assets/fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+/* stand-ins with about the same width, so nothing jumps while the font arrives */
+@font-face{font-family:"Narrow A";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:72%;ascent-override:125%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:"Narrow R";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:77%;ascent-override:117%;descent-override:28%;line-gap-override:0%}
+
+:root{
+  color-scheme:dark;
+  --room:#0b0b0c; --unlit:#131214; --cream:#f4ecdf; --dim:#c4bcae; --gold:#d8b56e; --hair:rgba(244,236,223,.2);
+  --sans:"Mona Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --disp:"Mona Sans","Narrow A","Narrow R",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --vh:1vh;                                   /* 1svh where the browser knows it */
+  --top:60px;                                 /* height of the top line */
+  --m:20px;                                   /* margin left and right */
+  --shell:calc(100vw - 2*var(--m));
+  --w:var(--shell);                           /* width of a film */
+  --title:calc(var(--shell)/6.2);             /* the title is exactly as wide as the film */
+  --say:calc(var(--shell)/6.9);               /* the spoken lines */
+  --ease:cubic-bezier(.22,.78,.22,1);
+}
+@supports (height:1svh){:root{--vh:1svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--room);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--room);color:var(--cream);font:400 1.0625rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,p,ol{margin:0}
+ol{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img,video,svg,canvas{display:block}
+[hidden]{display:none!important}
+::selection{background:var(--gold);color:var(--room)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;z-index:9;left:var(--m);top:8px;padding:12px 18px;border-radius:999px;background:var(--cream);color:var(--room);font-weight:600;text-decoration:none;transform:translateY(-80px)}
+.skip:focus{transform:none}
+.mono{font:400 .9375rem/1.45 var(--mono);color:var(--dim)}
+
+/* ---------- top line ---------- */
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;width:var(--shell);margin-inline:auto;height:var(--top)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:1rem;font-weight:550;text-decoration:none;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.write{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:1px;white-space:nowrap}
+.ways-in{display:flex;gap:32px}
+.more-films{display:none}
+.write:hover,.home:hover{text-decoration-thickness:2px}
+
+/* ---------- a film in its line ---------- */
+main{position:relative;z-index:0;isolation:isolate;margin-top:calc(var(--top)*-1);padding-top:var(--top);overflow-x:clip}   /* it reaches up behind the top line, so the light is not cut there */
+@supports not (overflow:clip){body{overflow-x:hidden}}
+.film{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:var(--shell);margin:0 auto 104px;scroll-margin-top:16px}
+.line{display:contents}
+.line>span,.title{font:600 var(--say)/.92 var(--disp);font-stretch:80%;letter-spacing:-.04em;text-wrap:balance}
+.line>span,.title>span,.sub{transition:opacity .7s var(--ease)}
+.line .a{grid-row:1;justify-self:start;margin-bottom:16px}
+.line i{position:absolute;font-style:normal}
+.line .a i{transform:translateX(-100%)}
+.line .b{grid-row:4;justify-self:end;margin:6px 0 22px;text-align:right}
+.nb{white-space:nowrap}
+.long{--say:calc(var(--shell)/8.4)}
+.screen{position:relative;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);width:var(--w);aspect-ratio:9/16;container-type:inline-size;background:var(--unlit);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.screen>img,.screen>video{grid-area:1/1;width:100%;height:100%;object-fit:fill}
+.screen>video{opacity:0}
+.film.shown .screen>video{opacity:1}
+.about{grid-row:5;justify-self:start}
+.about h2,.four h2,.how h2{font:600 1.75rem/1.05 var(--disp);font-stretch:80%;letter-spacing:-.025em}
+.about p{margin-top:6px;text-wrap:balance}
+
+/* the light of the film on the walls: a tiny canvas, stretched */
+.light{position:absolute;z-index:-1;grid-row:2/3;grid-column:1/2;left:50%;top:-30%;width:calc(var(--w)*3);height:160%;margin-left:calc(var(--w)*-1.5);opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none}
+.film.lit .light{opacity:.62}
+.film.on .light{opacity:1}
+/* fine grain, so the dark never shows steps */
+main::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the film speaks now, so its line on the wall goes quiet */
+.film.on .line>span,.film.on .title>span{opacity:.45}
+.film.on .sub{opacity:.68}
+
+/* the button on the film: it stays in sight while the lower edge of the film is still below the window,
+   and it leaves the lower right corner free, where some films carry a small star mark */
+.keys{grid-area:1/1;z-index:2;position:sticky;bottom:18px;align-self:end;justify-self:start;display:grid;justify-items:start;gap:10px;margin:18px 16px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:52px;padding:0 24px 0 20px;border:0;border-radius:999px;background:var(--cream);color:var(--room);font-weight:600;line-height:1.1;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 8px 30px rgba(11,11,12,.45);transition:opacity .3s}
+.pill:hover{background:#fff}
+.pill svg{width:16px;height:16px;flex:none}
+.row{display:flex;gap:8px}
+.pill.quiet{padding:0 20px;background:rgba(11,11,12,.88);color:var(--cream)}
+.pill.round{width:52px;padding:0}
+.pill.round span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pill.quiet:hover{background:var(--room)}
+@container (min-width:381px){.keys{justify-self:center;justify-items:center}}
+@container (max-width:330px){.next{padding:0 17px 0 16px;gap:9px}.next .more{display:none}}
+@container (max-width:290px){.more,.name,.want{display:none}}
+.film.on .pill{opacity:0}
+.film.on .pill:focus-visible{opacity:1}
+.film.on.wait .pill{opacity:.85}
+@media (hover:hover) and (pointer:fine){.film.on.stir .screen:hover .pill{opacity:1}}
+.film.on:not(.stir) .screen:hover{cursor:none}
+
+/* under the film: where it is, and the sound */
+.bar{grid-row:3;display:flex;align-items:center;gap:14px;width:var(--w);min-height:48px}
+.seek{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:32px;margin:0;background:none;cursor:pointer;--p:0%}
+.seek::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),var(--hair) var(--p))}
+.seek::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),var(--hair) var(--p))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .2s}
+.seek::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .2s}
+.seek:hover::-webkit-slider-thumb,.seek:focus-visible::-webkit-slider-thumb{opacity:1}
+.seek:hover::-moz-range-thumb,.seek:focus-visible::-moz-range-thumb{opacity:1}
+.seek:disabled{cursor:default}
+.seek:disabled::-webkit-slider-thumb{opacity:0}
+.time{flex:none;font-variant-numeric:tabular-nums;color:var(--cream)}
+.mute{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.mute svg{width:22px;height:22px}
+.mute:hover{background:rgba(244,236,223,.1)}
+
+/* ---------- first screen ---------- */
+.lead{margin-bottom:112px}
+.title{grid-row:1;justify-self:start;font-size:var(--title);white-space:nowrap}
+.sub{grid-row:2;justify-self:start;margin:10px 0 20px;font-size:1.0625rem;line-height:1.42;text-wrap:pretty}
+.lead .screen{grid-row:3}
+.lead .light{grid-row:3/4}
+.lead .bar{grid-row:4}
+.four{grid-row:5;justify-self:stretch;margin-top:14px}
+.four>p{margin-top:14px;text-wrap:pretty}
+.lead .about{grid-row:6;margin-top:14px}
+.lead .about h2{font:inherit;letter-spacing:0;font-weight:600;text-wrap:balance}
+.lead .about p{margin-top:2px}
+
+/* four openings run into one film: the switcher and the map of the film are the same drawing */
+.map{display:grid;grid-template-columns:112px 64px minmax(0,1fr);grid-template-rows:88px 88px;margin-top:10px}
+.ways{grid-row:1/3;display:grid;grid-template-rows:repeat(4,44px)}
+.way{display:flex;align-items:center;gap:9px;padding:0 12px 0 0;border:0;background:none;color:var(--dim);font-size:1.0625rem;line-height:1;text-align:left;white-space:nowrap;cursor:pointer}
+.way svg{width:11px;height:12px;flex:none;opacity:.75}
+.way:hover{color:var(--cream)}
+.way[aria-pressed=true]{color:var(--cream);font-weight:650}
+.way[aria-pressed=true] svg{color:var(--gold);opacity:1}
+.rails{grid-row:1/3;grid-column:2;width:64px;height:176px;overflow:visible;fill:none;stroke:var(--hair);stroke-width:1.5}
+.rails .now{stroke:var(--cream);stroke-width:1.5}
+.rails .ran{stroke:var(--gold);stroke-width:3;stroke-dasharray:100 200;stroke-dashoffset:100}
+.first{grid-row:1;grid-column:3;align-self:end;padding:0 0 12px 12px;font:600 1.3125rem/1.08 var(--disp);font-stretch:80%;letter-spacing:-.02em;text-wrap:balance}
+.trunk{grid-row:2;grid-column:3;position:relative;height:1.5px;margin-top:-.75px;background:var(--cream)}
+.trunk::before{content:"";position:absolute;left:0;right:0;top:-.75px;height:3px;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--q,0))}
+.trunk::after{content:"";position:absolute;right:0;top:-7px;width:1.5px;height:15px;background:var(--cream)}
+.same{grid-row:2;grid-column:3;padding:12px 0 0 12px}
+
+/* ---------- how, note, contact ---------- */
+.plain{width:var(--shell);margin:0 auto 88px}
+.how h2{font-size:2.5rem;line-height:.95;letter-spacing:-.04em}
+.how ol{position:relative;margin-top:30px;border-left:1.5px solid var(--cream)}
+.how li{position:relative;display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding:0 0 26px 26px}
+.how li:last-child{padding-bottom:4px}
+.how li::before{content:"";position:absolute;left:-1.5px;top:17px;width:15px;height:1.5px;background:var(--cream)}
+.how li b{font:480 2.25rem/1 var(--disp);font-stretch:80%;letter-spacing:-.04em;color:var(--gold)}
+.note p{font-size:1.3125rem;line-height:1.42;max-width:33em;text-wrap:pretty}
+.yours{margin-bottom:64px}
+.yours .screen{aspect-ratio:auto;height:calc(var(--w)*1.3);place-content:center;justify-items:center;gap:22px;border:1px solid var(--hair);cursor:auto}
+.yours .mail{padding:11px 0;font-size:min(1.375rem,calc((var(--w) - 52px)/15.9));font-weight:500;text-underline-offset:7px;text-decoration-color:var(--gold);text-decoration-thickness:1px}
+.yours .mail:hover{text-decoration-thickness:2px}
+.yours .screen::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(216,181,110,.2),transparent);opacity:0;transition:opacity .8s var(--ease);pointer-events:none}
+.yours .screen:hover::before,.yours .screen:focus-within::before{opacity:1}
+.yours .screen>*{position:relative}
+.still{flex:1;height:3px;border-radius:2px;background:var(--hair)}
+.foot{width:var(--shell);margin:0 auto;padding:12px 0 30px;border-top:1px solid var(--hair)}
+.home{display:inline-block;padding:10px 0;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:1px}
+
+/* ---------- tablets ---------- */
+@media (min-width:640px){
+  :root{--top:72px;--m:40px;--w:min(var(--shell),calc((100*var(--vh) - 150px)*.5625),460px);--say:calc(var(--shell)/8.4)}
+  .long{--say:calc(var(--shell)/11)}
+  .more-films{display:inline-flex}
+  .sub{max-width:33em;font-size:1.25rem}
+  .line .a{margin-bottom:22px}
+  .line .b{margin-top:12px}
+}
+
+/* ---------- phones held sideways: the film is as tall as the window ---------- */
+@media (max-width:1079px) and (max-height:520px) and (orientation:landscape){
+  :root{--top:52px;--w:clamp(196px,calc((100*var(--vh) - 16px)*.5625),290px);--title:min(calc(var(--shell)/6.2),68px);--say:44px}
+  .long{--say:36px}
+  .sub{margin:6px 0 14px;font-size:1.0625rem}
+  .keys{margin:12px 6px}
+  .pill{min-height:46px;padding:0 16px 0 14px;font-size:1rem}
+  .yours{--w:320px}
+}
+
+/* ---------- laptops: the line runs through the film ---------- */
+@media (min-width:1080px){
+  :root{
+    --top:76px;
+    --m:max(40px,calc((100vw - 1480px)/2),4.2vw);
+    --gap:clamp(24px,3.2vw,52px);
+  }
+  .film{
+    --h:clamp(300px,calc(100*var(--vh) - 190px),720px);
+    --w:calc(var(--h)*.5625);
+    --side:calc((var(--shell) - var(--w))/2 - var(--gap));
+    --title:calc(var(--side)/3.24);
+    --say:calc(var(--side)/4.6);
+  }
+  .lead{--h:clamp(300px,calc(100*var(--vh) - 142px),820px)}
+  .yours{--h:clamp(530px,calc(100*var(--vh) - 260px),620px)}
+  .film{grid-template-columns:minmax(0,1fr) var(--w) minmax(0,1fr);grid-template-rows:calc(var(--h)*.5) calc(var(--h)*.5) auto;column-gap:var(--gap);margin-bottom:150px}
+  .long{--say:calc(var(--side)/6.4)}
+  .line,.title{display:grid;grid-column:1/-1;grid-row:1;align-self:end;justify-self:stretch;grid-template-columns:inherit;column-gap:inherit;margin:0}
+  .line .a,.title .a{grid-row:1;grid-column:1;justify-self:end;align-self:end;margin:0;text-align:right}
+  .line .b,.title .b{grid-row:1;grid-column:3;justify-self:start;align-self:end;height:.92em;margin:0;text-align:left}
+  .title .a{margin-right:.045em}
+  .screen,.lead .screen,.light,.lead .light{grid-row:1/3;grid-column:2/3}
+  .bar,.lead .bar{grid-row:3;grid-column:2}
+  .about{grid-row:2;grid-column:3;align-self:end}
+  .lead{grid-template-rows:calc(var(--h)*.34) calc(var(--h)*.66) auto;margin-bottom:170px}
+  .sub{grid-row:2;grid-column:1;align-self:start;margin:22px 0 0;font-size:clamp(1.0625rem,1.5vw,1.375rem);line-height:1.45;max-width:21em}
+  .four{grid-row:2;grid-column:3;align-self:start;justify-self:stretch;max-width:460px;margin:26px 0 0}
+  .lead .about{grid-row:2;grid-column:1;align-self:end;margin:0}
+  .how h2{font-size:clamp(3rem,4.6vw,4.5rem)}
+  .how ol{display:grid;grid-template-columns:.85fr 1.15fr .8fr 1.35fr;margin-top:104px;border-left:0;border-top:1.5px solid var(--cream)}
+  .how ol::after{content:"";position:absolute;right:0;top:-8px;width:1.5px;height:15px;background:var(--cream)}
+  .how li,.how li:last-child{display:block;padding:20px 34px 0 0;font-size:1.1875rem;text-wrap:pretty}
+  .how li::before{left:0;top:-8px;width:1.5px;height:15px}
+  .how li b{position:absolute;left:0;top:-66px;font-size:3rem}
+  .plain{margin-bottom:140px}
+  .note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);column-gap:var(--gap)}
+  .note p{grid-column:2;font-size:1.625rem;line-height:1.36}
+  .yours{margin-bottom:90px}
+  .yours .screen{height:auto;aspect-ratio:9/16}
+  .foot{padding-bottom:56px}
+}
+
+/* no scripts: a plain list of films with the browser's own controls */
+html:not(.js) .screen>img,html:not(.js) .map,html:not(.js) .copy{display:none}
+html:not(.js) .screen{cursor:auto}
+html:not(.js) .lead .screen{aspect-ratio:auto;gap:16px;background:none}
+html:not(.js) .screen noscript{display:contents}
+noscript video{width:100%;height:auto;aspect-ratio:9/16;opacity:1!important}
+@media (min-width:1080px){
+  html:not(.js) .lead{grid-template-rows:auto auto auto}
+  html:not(.js) .title{display:block}
+  html:not(.js) .lead .screen{grid-row:3;grid-column:1/-1;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the films</a>
+<header class="top">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.3 1.6h21.4l3.7 3.7v21.4l-3.7 3.7H5.3l-3.7-3.7V5.3z" fill="none" stroke="#d8b56e" stroke-width="1.2"/><path d="M7.3 24.6V8.6h3.4a4.3 4.3 0 0 1 0 8.6H7.3m11.4 7.4V8.6" fill="none" stroke="#f4ecdf" stroke-width="2.4"/><path d="M18.7 8.6h3.4a4.3 4.3 0 0 1 0 8.6h-3.4z" fill="#d8b56e" stroke="#d8b56e" stroke-width="2.4"/></svg><span>Parshwa Panchiwala</span></a>
+  <nav class="ways-in" aria-label="On this page"><a class="write more-films" href="#tenants">Six more films</a><a class="write" href="#contact">Write to me</a></nav>
+</header>
+
+<main id="main">
+
+<!-- the cat film: four openings, one shared ending. data-ends is the second where an opening is over and the shared film starts -->
+<section class="film lead" id="cat" data-slot="ready" data-name="The glass, the tap, the bowl and the cat" data-src="media/cat-1-glass.mp4" data-len="25" aria-labelledby="title">
+  <h1 class="title" id="title"><span class="a">Small ads</span> <span class="b">that talk.</span></h1>
+  <p class="sub">Clay and cartoon ads for online brands. One joke, the product in it early, and several openings for one film.</p>
+  <div class="screen">
+    <img src="media/cat-1-glass.webp" fetchpriority="high" width="720" height="1280" alt="A still from the film with the glass, the tap, the bowl and the cat">
+        <noscript>
+      <video controls playsinline preload="none" width="720" height="1280" poster="media/cat-1-glass.webp" src="media/cat-1-glass.mp4"></video>
+      <video controls playsinline preload="none" width="720" height="1280" poster="media/cat-2-tap.webp" src="media/cat-2-tap.mp4"></video>
+      <video controls playsinline preload="none" width="720" height="1280" poster="media/cat-3-bowl.webp" src="media/cat-3-bowl.mp4"></video>
+      <video controls playsinline preload="none" width="720" height="1280" poster="media/cat-4-cat.webp" src="media/cat-4-cat.mp4"></video>
+    </noscript>
+  </div>
+  <div class="four">
+    <h2 id="four">One film, four openings</h2>
+    <div class="map" role="group" aria-labelledby="four">
+      <div class="ways">
+        <button class="way" type="button" aria-pressed="true" data-file="cat-1-glass" data-ends="8.208" data-len="25" data-line="It’s three a.m. I can hear her paws.">The glass</button>
+        <button class="way" type="button" aria-pressed="false" data-file="cat-2-tap" data-ends="8.25" data-len="25" data-line="She sits. She stares. I run.">The tap</button>
+        <button class="way" type="button" aria-pressed="false" data-file="cat-3-bowl" data-ends="8.042" data-len="25" data-line="Fresh water. Every morning. Four years.">The bowl</button>
+        <button class="way" type="button" aria-pressed="false" data-file="cat-4-cat" data-ends="5" data-len="22" data-line="Still water? What am I, a plant?">The cat</button>
+      </div>
+      <svg class="rails" viewBox="0 0 64 176" aria-hidden="true"><path d="M0 22H8C38 22 26 88 64 88"/><path d="M0 66H8C34 66 32 88 64 88"/><path d="M0 110H8C34 110 32 88 64 88"/><path d="M0 154H8C38 154 26 88 64 88"/><path class="now"/><path class="ran" pathLength="100"/></svg>
+      <p class="first">“It’s three a.m. I can hear her paws.”</p>
+      <div class="trunk" aria-hidden="true"></div>
+      <p class="same mono">the same film</p>
+    </div>
+    <p>The film stays the same. Only the opening changes, so four first lines can be tested with one film.</p>
+  </div>
+  <div class="about">
+    <h2>The glass, the tap, the bowl and the cat</h2>
+    <p class="mono" id="cat-type">cat fountain, cartoon, 22 to 25&nbsp;s</p>
+  </div>
+</section>
+
+<article class="film" id="tenants" data-name="The tenants" data-src="media/tenants.mp4" data-len="27">
+  <p class="line"><span class="a"><i>“</i>Two years</span> <span class="b">in this <span class="nb">dog.<i>”</i></span></span></p>
+  <div class="screen">
+    <img src="media/tenants.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Two furry green creatures sit under a lamp inside a dog’s mouth, one in a deckchair, one with a cup of tea">
+    <noscript><video controls playsinline preload="none" width="720" height="1280" poster="media/tenants.webp" src="media/tenants.mp4"></video></noscript>
+  </div>
+  <div class="about">
+    <h2>The tenants</h2>
+    <p>Plaque creatures who live in a corgi.</p>
+    <p class="mono">dog chew, cartoon, 27&nbsp;s</p>
+  </div>
+</article>
+
+<article class="film" id="spoon" data-name="The spoon" data-src="media/spoon.mp4" data-len="17">
+  <p class="line"><span class="a"><i>“</i>Not collagen,</span> <span class="b"><span class="nb">please!<i>”</i></span></span></p>
+  <div class="screen">
+    <img src="media/spoon.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A frightened teaspoon clings to a cup of hot chocolate and points at a smiling blue pouch">
+    <noscript><video controls playsinline preload="none" width="720" height="1280" poster="media/spoon.webp" src="media/spoon.mp4"></video></noscript>
+  </div>
+  <div class="about">
+    <h2>The spoon</h2>
+    <p>A teaspoon that is scared of collagen.</p>
+    <p class="mono">chocolate collagen, cartoon, 17&nbsp;s</p>
+  </div>
+</article>
+
+<article class="film" id="cupboard" data-name="The cupboard" data-src="media/cupboard.mp4" data-len="12">
+  <p class="line"><span class="a"><i>“</i>It’s January!</span> <span class="b">She’s back for <span class="nb">me!<i>”</i></span></span></p>
+  <div class="screen">
+    <img src="media/cupboard.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A clay hand reaches past a hopeful jar of vitamins for the blue collagen pouch beside it">
+    <noscript><video controls playsinline preload="none" width="720" height="1280" poster="media/cupboard.webp" src="media/cupboard.mp4"></video></noscript>
+  </div>
+  <div class="about">
+    <h2>The cupboard</h2>
+    <p>A dusty jar of vitamins thinks January is finally his month.</p>
+    <p class="mono">collagen, clay, 12&nbsp;s</p>
+  </div>
+</article>
+
+<article class="film" id="thatsit" data-name="That’s it" data-src="media/thatsit.mp4" data-len="11">
+  <p class="line"><span class="a"><i>“</i>Aqua. Sodium</span> <span class="b">laureth <span class="nb">sulfate.<i>”</i></span></span></p>
+  <div class="screen">
+    <img src="media/thatsit.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A green clay bottle of shower gel, worn out by its own label, beside an unimpressed bar of soap">
+    <noscript><video controls playsinline preload="none" width="720" height="1280" poster="media/thatsit.webp" src="media/thatsit.mp4"></video></noscript>
+  </div>
+  <div class="about">
+    <h2>That’s it</h2>
+    <p>A shower gel reads out its ingredients, a bar of soap answers.</p>
+    <p class="mono">soap, clay, 11&nbsp;s</p>
+  </div>
+</article>
+
+<article class="film long" id="story" data-name="The mother-in-law" data-src="media/story.mp4" data-len="35">
+  <p class="line"><span class="a"><i>“</i>Two hours before my wedding,</span> <span class="b">my <span class="nb">mother-in-law</span> locked herself in the <span class="nb">bathroom.<i>”</i></span></span></p>
+  <div class="screen">
+    <img src="media/story.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A drawn mother-in-law in purple stares in horror, a wrapped bar of soap in her hand">
+    <noscript><video controls playsinline preload="none" width="720" height="1280" poster="media/story.webp" src="media/story.mp4"></video></noscript>
+  </div>
+  <div class="about">
+    <h2>The mother-in-law</h2>
+    <p>A mother-in-law, a dustbin and a bar of soap.</p>
+    <p class="mono">soap, cartoon drama, 35&nbsp;s</p>
+  </div>
+</article>
+
+<article class="film" id="therapy" data-name="The therapy session" data-src="media/therapy.mp4" data-len="9">
+  <p class="line"><span class="a"><i>“</i>He only looks at me</span> <span class="b">when I’m on <span class="nb">sale.<i>”</i></span></span></p>
+  <div class="screen">
+    <img src="media/therapy.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A serum bottle with a sale tag lies on a couch, a cardboard box with glasses takes notes">
+    <noscript><video controls playsinline preload="none" width="720" height="1280" poster="media/therapy.webp" src="media/therapy.mp4"></video></noscript>
+  </div>
+  <div class="about">
+    <h2>The therapy session</h2>
+    <p>A serum bottle on the couch. Her therapist is the box she ships in.</p>
+    <p class="mono">skincare, cartoon, 9&nbsp;s</p>
+  </div>
+</article>
+
+<section class="plain how" aria-labelledby="how">
+  <h2 id="how">How one gets made</h2>
+  <ol>
+    <li><b>1</b><p>Hooks first: three opening lines, you pick one.</p></li>
+    <li><b>2</b><p>Pictures and lines before anything moves, while changes are cheap.</p></li>
+    <li><b>3</b><p>Then movement, voices, sound.</p></li>
+    <li><b>4</b><p>Captions on the exact words, checks, and the finished 9:16 file with its extra openings.</p></li>
+  </ol>
+</section>
+
+<section class="plain note" aria-label="About these samples">
+  <p>These are my own samples. No brand ordered them and there’s no ad spend behind them. Pictures, movement and voices are made with AI; the clay films are real 3D.</p>
+</section>
+
+<section class="film yours" id="contact" aria-labelledby="yours">
+  <h2 class="line" id="yours"><span class="a">Tell me about</span> <span class="b">your product.</span></h2>
+  <div class="screen">
+    <a class="mail" href="mailto:parshwapanchiwala@gmail.com?subject=An%20ad%20for%20...">parshwapanchiwala@gmail.com</a>
+    <button class="pill copy" type="button">Copy the address</button>
+    <span class="sr" role="status"></span>
+  </div>
+  <div class="bar" aria-hidden="true"><i class="still"></i><span class="time mono">0:00</span></div>
+</section>
+
+</main>
+<footer class="foot">
+  <p><a class="home" href="../">Who makes these: Parshwa Panchiwala, AI engineer in Ahmedabad, India</a></p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  try {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+    const svg = (box, d) => `<svg viewBox="0 0 ${box} ${box}" aria-hidden="true" focusable="false">${d}</svg>`;
+    const icon = {
+      play: svg(16, '<path d="M3 1.7v12.6a.7.7 0 0 0 1.1.6l10-6.3a.7.7 0 0 0 0-1.2l-10-6.3a.7.7 0 0 0-1.1.6z" fill="currentColor"/>'),
+      pause: svg(16, '<path d="M3 1.5h3.5v13H3zM9.5 1.5H13v13H9.5z" fill="currentColor"/>'),
+      again: svg(16, '<path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.6.6v4.6H9z" fill="currentColor"/>'),
+      loud: svg(24, '<path d="M3 9.2v5.6h3.6l5.4 4.7v-15L6.6 9.2z" fill="currentColor"/><path d="M15.3 8.6a4.8 4.8 0 0 1 0 6.8M18 5.9a8.6 8.6 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
+      quiet: svg(24, '<path d="M3 9.2v5.6h3.6l5.4 4.7v-15L6.6 9.2z" fill="currentColor"/><path d="M15.8 9.3l5.4 5.4M21.2 9.3l-5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>')
+    };
+    const add = (tag, cls, to) => { const e = document.createElement(tag); e.className = cls; if (tag === 'button') e.type = 'button'; if (to) to.append(e); return e; };
+    const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0');
+
+    let muted = false;      // one switch for all films
+    let idle = false;       // the page has settled, silent previews are allowed
+    let now = null;         // the film that has the room
+
+    /* ---------- the light on the walls ----------
+       A frame is averaged down in steps to 8 x 14 points, spread softly over the wall around the film and faded out.
+       The steps and the shifted copies do the smoothing, so it looks the same in every browser. Nothing is read back. */
+    const small = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; return g; };
+    const half = small(96, 170), tenth = small(24, 43), soft = small(36, 36);
+    const shifts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(k => [Math.cos(k * 2.4) * Math.sqrt(k) * 1.25, Math.sin(k * 2.4) * Math.sqrt(k) * 1.25]);
+    const LW = 90, LH = 86, wall = (() => {
+      const c = document.createElement('canvas'); c.width = LW; c.height = LH;
+      const g = c.getContext('2d'), px = g.createImageData(LW, LH);
+      for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
+        const dx = Math.max(0, Math.abs((x + .5) / LW * 3 - 1.5) - .47) / 1.0, dy = Math.max(0, Math.abs((y + .5) / LH * 1.6 - .8) - .47) / .32;
+        const d = Math.min(1, Math.hypot(dx, dy)), k = 1 - d * d * (3 - 2 * d);
+        px.data[(y * LW + x) * 4 + 3] = 255 * .46 * k * k;
+      }
+      g.putImageData(px, 0, 0); return c;
+    })();
+
+    const toContact = () => { const c = $('#contact'); c.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); $('.mail', c).focus({ preventScroll: true }); };
+    const films = [], byScreen = new Map();
+    const eye = new IntersectionObserver(list => list.forEach(e => { const f = byScreen.get(e.target); if (f) f.inView(e.intersectionRatio); }), { threshold: [0, .05, .15, .5, .9] });
+    let raf = 0;
+    const roll = t => { raf = 0; if (now && now.state === 'play') { now.tick(t); raf = requestAnimationFrame(roll); } };
+
+    class Film {
+      constructor(el) {
+        this.el = el; this.name = el.dataset.name; this.src = el.dataset.src; this.len = +el.dataset.len || 0;
+        this.screen = $('.screen', el); this.img = $('.screen > img', el);
+        this.state = 'idle'; this.ratio = 0; this.lastGlow = 0;
+
+        const keys = add('div', 'keys', this.screen);
+        this.next = add('button', 'pill next', keys); this.next.hidden = true;
+        const row = add('div', 'row', keys);
+        this.pill = add('button', 'pill', row);
+        this.want = add('button', 'pill quiet want', row); this.want.textContent = 'I want one'; this.want.hidden = true;
+        const bar = add('div', 'bar'); this.screen.after(bar);
+        this.seek = add('input', 'seek', bar);
+        Object.assign(this.seek, { type: 'range', min: 0, max: 1000, step: 1, value: 0, disabled: true });
+        this.seek.setAttribute('aria-label', 'Place in the film: ' + this.name);
+        this.time = add('span', 'time mono', bar); this.time.setAttribute('aria-hidden', 'true');
+        this.mute = add('button', 'mute', bar);
+
+        const light = add('canvas', 'light', el); light.width = LW; light.height = LH; light.setAttribute('aria-hidden', 'true');
+        this.wall = light.getContext('2d'); this.low = small(8, 14);
+
+        /* a tap on a button must not count for the film below it too; the path is asked, because the label under the finger may be gone by now */
+        this.screen.addEventListener('click', e => { if (!e.composedPath().some(n => n.tagName === 'BUTTON' || n.tagName === 'A')) this.toggle(); });
+        this.pill.addEventListener('click', () => this.toggle());
+        this.next.addEventListener('click', () => this.onward());
+        this.want.addEventListener('click', toContact);
+        this.mute.addEventListener('click', () => setMuted(!muted));
+        this.seek.addEventListener('input', () => {
+          const v = this.video, d = this.length(); if (!v || !d) return;
+          v.currentTime = Math.min(d - .05, this.seek.value / 1000 * d);
+          if (this.state === 'end') this.set('pause');
+          this.show(v.currentTime, d);
+        });
+        this.screen.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') this.hover = setTimeout(() => this.peek(), 200); });
+        this.screen.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; this.el.classList.add('stir'); clearTimeout(this.rests); this.rests = setTimeout(() => this.el.classList.remove('stir'), 1300); });
+        this.screen.addEventListener('pointerleave', () => { clearTimeout(this.hover); this.unpeek(); });
+        this.img.addEventListener('load', () => this.poster());
+        if (this.img.complete && this.img.naturalWidth) this.poster();
+        byScreen.set(this.screen, this); eye.observe(this.screen);
+        this.show(0, this.len); this.set('idle');
+      }
+
+      /* the <video> is made when it is first needed, so no film loads before that */
+      tape() {
+        if (this.video) return this.video;
+        const v = this.video = document.createElement('video');
+        v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.disablePictureInPicture = true; v.setAttribute('disableremoteplayback', '');
+        v.width = 720; v.height = 1280; v.tabIndex = -1; v.setAttribute('aria-label', this.name);
+        v.src = this.src;
+        v.addEventListener('loadedmetadata', () => { this.seek.disabled = false; this.show(v.currentTime, this.length()); });
+        v.addEventListener('playing', () => { clearTimeout(this.stall); if (!this.peeking && now === this) this.set('play'); });
+        v.addEventListener('waiting', () => { clearTimeout(this.stall); this.stall = setTimeout(() => { if (!this.peeking && this.state === 'play' && v.readyState < 3) this.set('load'); }, 450); });
+        v.addEventListener('pause', () => { if (!this.peeking && !v.ended && (this.state === 'play' || this.state === 'load')) this.set('pause'); });
+        v.addEventListener('ended', () => { if (this.peeking) { v.currentTime = 0; v.play().catch(() => {}); } else this.set('end'); });
+        v.addEventListener('error', () => { if (!this.peeking && v.getAttribute('src')) this.set('fail'); this.peeking = false; });
+        this.img.after(v);
+        return v;
+      }
+      length() { const d = this.video && this.video.duration; return d && isFinite(d) ? d : this.len; }
+      unveil() {        // the picture changes from poster to film only when the first frame is there
+        const v = this.video, go = () => this.el.classList.add('shown');
+        if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener('timeupdate', go, { once: true });
+      }
+
+      play(from) {
+        if (now && now !== this) now.rest();
+        now = this;
+        const v = this.tape();
+        if (this.state === 'fail') v.load();
+        if (this.peeking || from === 0) { this.peeking = false; if (v.currentTime > 0) v.currentTime = 0; }
+        v.muted = muted;
+        this.set('load'); this.unveil();
+        const p = v.play();          // straight in the tap, so phones allow the sound
+        if (p) p.then(() => { if (now === this && !v.paused && !v.ended) this.set('play'); })
+          .catch(e => { if (now === this && e.name !== 'AbortError' && this.state === 'load') this.set(e.name === 'NotAllowedError' ? 'pause' : 'fail'); });
+        if (this.ratio < .97) this.centre();
+      }
+      rest() { this.unpeek(); if (this.video && !this.video.paused) this.video.pause(); if (this.state === 'load') this.set('pause'); }
+      toggle() {
+        if (this.state === 'play' || this.state === 'load') this.rest();
+        else this.play(this.state === 'pause' ? undefined : 0);
+      }
+      centre() { this.screen.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); }
+      onward() {
+        const f = films[films.indexOf(this) + 1];
+        if (!f && this.el.dataset.to) return $(this.el.dataset.to).scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+        if (!f) return toContact();
+        f.play(0); f.pill.focus({ preventScroll: true });
+      }
+
+      set(state) {
+        this.state = state;
+        const c = this.el.classList;
+        c.toggle('on', state === 'play' || state === 'load'); c.remove('wait'); clearTimeout(this.slow);
+        if (state === 'load') this.slow = setTimeout(() => c.add('wait'), 400);      // "Loading" shows only when it really takes a moment
+        const words = {
+          idle: [icon.play, muted ? 'Play without sound' : 'Play with sound'], load: ['', 'Loading'], play: [icon.pause, 'Pause'],
+          pause: [icon.play, 'Play'], end: [icon.again, 'Play again'], fail: [icon.again, 'It didn’t load. Try again']
+        }[state];
+        this.pill.innerHTML = words[0] + '<span></span>'; this.pill.lastChild.innerHTML = words[1].replace(/^Play (with.*)/, 'Play<span class="more"> $1</span>');
+        this.pill.setAttribute('aria-label', words[1] + ': ' + this.name);
+        const ended = state === 'end', f = films[films.indexOf(this) + 1];
+        this.pill.classList.toggle('quiet', ended); this.pill.classList.toggle('round', ended && !!f);
+        this.next.hidden = !ended; this.want.hidden = !ended || !f;
+        if (ended) {
+          const last = this.el.dataset.then || 'Tell me about your product', text = f ? `Next: ${f.name}, ${f.len} s` : last;
+          this.next.innerHTML = f ? icon.play + `<span>Next<span class="name">: ${f.name}</span><span class="more">, ${f.len}&nbsp;s</span></span>` : '<span>' + last + '</span>';
+          this.next.setAttribute('aria-label', text);
+          this.show(this.length(), this.length());
+        }
+        if (state === 'play' && !raf) raf = requestAnimationFrame(roll);
+        this.sound();
+      }
+      sound() {
+        this.mute.innerHTML = muted ? icon.quiet : icon.loud;
+        this.mute.setAttribute('aria-label', muted ? 'Turn the sound on' : 'Turn the sound off');
+      }
+      show(t, d) {
+        const p = d ? Math.min(1, t / d) : 0;
+        this.seek.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+        if (document.activeElement !== this.seek || this.state === 'play') this.seek.value = Math.round(p * 1000);
+        const all = this.len || Math.round(d), label = this.state === 'idle' ? (all ? clock(all) : '') : clock(d - t < .15 ? all : Math.min(t, all)) + ' / ' + clock(all);
+        if (label !== this.time.textContent) { this.time.textContent = label; this.seek.setAttribute('aria-valuetext', `${Math.floor(t)} of ${all} seconds`); }
+        if (this.map) this.map(t, d);
+      }
+      tick(t) {
+        const v = this.video;
+        this.show(v.currentTime, this.length());
+        if (!calm.matches && t - this.lastGlow > 110 && v.readyState > 1) { this.lastGlow = t; this.glow(v, .3); }
+      }
+
+      poster() { if (this.state === 'idle') this.glow(this.img, 1); this.el.classList.toggle('lit', this.ratio > 0); this.painted = true; }
+      glow(from, mix) {
+        const l = this.low, g = this.wall;
+        half.drawImage(from, 0, 0, 96, 170); tenth.drawImage(half.canvas, 0, 0, 24, 43);
+        l.globalAlpha = mix; l.drawImage(tenth.canvas, 0, 0, 8, 14);                      // mixed into the last one, so the light never flickers
+        shifts.forEach(([x, y], k) => { soft.globalAlpha = 1 / (k + 1); soft.drawImage(l.canvas, x - 5, y - 5, 46, 46); });
+        soft.globalCompositeOperation = 'saturation'; soft.globalAlpha = .34; soft.fillStyle = '#f00'; soft.fillRect(0, 0, 36, 36); soft.globalCompositeOperation = 'source-over';   // averaging makes colours grey, this gives them back
+        g.globalCompositeOperation = 'copy'; g.drawImage(soft.canvas, 0, 0, LW, LH);
+        g.globalCompositeOperation = 'darken'; g.fillStyle = '#a39e96'; g.fillRect(0, 0, LW, LH);      // never so bright that text on it gets hard to read
+        g.globalCompositeOperation = 'destination-in'; g.drawImage(wall, 0, 0);
+      }
+      inView(r) {
+        this.ratio = r;
+        if (this.painted) this.el.classList.toggle('lit', r > 0);
+        if (r > .5) this.seen = true;
+        else if (r < .1 && this.seen) { this.seen = false; if (this.state === 'play' || this.state === 'load') this.rest(); }   // out of sight, out of hearing
+      }
+
+      /* a silent look on hover: only with a mouse, only when the page has settled, never while a film is talking */
+      peek() {
+        if (!idle || !mouse.matches || calm.matches || this.state !== 'idle' || (now && (now.state === 'play' || now.state === 'load')) || (navigator.connection && navigator.connection.saveData)) return;
+        this.peeking = true; const v = this.tape(); v.muted = true; this.unveil();
+        const p = v.play(); if (p) p.catch(() => { this.peeking = false; });
+      }
+      unpeek() {
+        if (!this.peeking) return;
+        this.peeking = false; this.video.pause(); this.video.currentTime = 0; this.el.classList.remove('shown');
+      }
+    }
+    const setMuted = m => { muted = m; films.forEach(f => { if (f.video && !f.peeking) f.video.muted = m; f.state === 'idle' ? f.set('idle') : f.sound(); }); };
+
+    /* ---------- one film, four openings ---------- */
+    const lead = $('#cat'), ways = $$('.way', lead), rails = $$('.rails path:not(.now):not(.ran)', lead);
+    const drawn = $('.rails .now', lead), ran = $('.rails .ran', lead), trunk = $('.trunk', lead), first = $('.first', lead);
+    let way = 0, cat = null;
+    const choose = i => {
+      way = i;
+      ways.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      drawn.setAttribute('d', rails[i].getAttribute('d')); ran.setAttribute('d', rails[i].getAttribute('d'));
+      ran.style.strokeDashoffset = 100; trunk.style.setProperty('--q', 0);
+      first.textContent = '“' + ways[i].dataset.line + '”';
+    };
+    ways.forEach((b, i) => {
+      b.insertAdjacentHTML('afterbegin', icon.play);
+      b.addEventListener('click', () => {
+        choose(i);
+        const base = lead.dataset.src.replace(/[^/]+$/, '') + b.dataset.file, v = cat.tape();
+        if (cat.src !== base + '.mp4') {
+          cat.src = base + '.mp4'; cat.len = +b.dataset.len || cat.len; cat.peeking = false; cat.state = 'idle'; cat.el.classList.remove('shown');
+          cat.img.src = base + '.webp'; v.src = cat.src;
+        }
+        cat.play(0);                 // the chosen opening starts at once, from the beginning, with sound
+      });
+    });
+    choose(0);
+
+    cat = new Film(lead); films.push(cat);
+    cat.map = (t, d) => {            // the gold line runs along the opening first, then along the shared film
+      const ends = +ways[way].dataset.ends || d * .4;
+      ran.style.strokeDashoffset = 100 - 100 * Math.min(1, t / ends || 0);
+      trunk.style.setProperty('--q', d > ends ? Math.max(0, Math.min(1, (t - ends) / (d - ends))) : 0);
+    };
+    $$('article.film').forEach(el => films.push(new Film(el)));
+    /* posters further down are fetched well before they come into view (about a window and a half ahead, the same in every browser) */
+    const near = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; near.unobserve(e.target); } }), { rootMargin: '1300px 0px' });
+    $$('article.film .screen > img').forEach(i => near.observe(i));
+
+    /* ---------- the address ---------- */
+    const copy = $('.copy'), said = $('.yours [role=status]'), mail = $('.mail');
+    copy.addEventListener('click', async () => {
+      const text = mail.textContent; let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { ok = document.execCommand('copy'); } catch (e2) { /* the address stays selected */ }
+      }
+      copy.textContent = ok ? 'Copied' : 'Selected, now copy it'; said.textContent = ok ? 'Address copied' : 'Address selected';
+      clearTimeout(copy.t); copy.t = setTimeout(() => { copy.textContent = 'Copy the address'; said.textContent = ''; }, 2600);
+    });
+
+    const settle = () => (window.requestIdleCallback || (f => setTimeout(f, 700)))(() => { idle = true; });
+    document.readyState === 'complete' ? settle() : addEventListener('load', settle);
+  } catch (err) {                    // anything unexpected: fall back to plain videos with the browser's own controls
+    root.classList.remove('js');
+    $$('noscript').forEach(n => { const d = document.createElement('div'); d.innerHTML = n.textContent; n.replaceWith(...d.childNodes); });
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
