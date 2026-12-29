@@ -2,7 +2,7 @@
 const btn = document.getElementById('askBtn');
 if (btn && 'showModal' in document.createElement('dialog')) {
   btn.hidden = false;
-  const open = () => import('./ask.js?v=25').then(m => m.openAsk(btn)).catch(() => {});
+  const open = () => import('./ask.js?v=26').then(m => m.openAsk(btn)).catch(() => {});
   btn.addEventListener('click', open);
   addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || (e.target && e.target.isContentEditable);
