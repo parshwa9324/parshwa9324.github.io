@@ -270,13 +270,21 @@ noscript video{width:100%;height:auto;aspect-ratio:9/16;opacity:1!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* the one wide film: it has its own page */
+.wide{width:min(var(--shell),1040px);margin:0 auto 104px}
+.wide a{display:block;text-decoration:none}
+.wide img{width:100%;height:auto;margin-bottom:22px}
+.wide h2{font:600 1.75rem/1.05 var(--disp);font-stretch:80%;letter-spacing:-.025em}
+.wide a:hover h2,.wide a:focus-visible h2{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
+.wide p{margin-top:6px;text-wrap:balance}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the films</a>
 <header class="top">
   <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.3 1.6h21.4l3.7 3.7v21.4l-3.7 3.7H5.3l-3.7-3.7V5.3z" fill="none" stroke="#d8b56e" stroke-width="1.2"/><path d="M7.3 24.6V8.6h3.4a4.3 4.3 0 0 1 0 8.6H7.3m11.4 7.4V8.6" fill="none" stroke="#f4ecdf" stroke-width="2.4"/><path d="M18.7 8.6h3.4a4.3 4.3 0 0 1 0 8.6h-3.4z" fill="#d8b56e" stroke="#d8b56e" stroke-width="2.4"/></svg><span>Parshwa Panchiwala</span></a>
-  <nav class="ways-in" aria-label="On this page"><a class="write more-films" href="#jacket">Seven more films</a><a class="write" href="#contact">Write to me</a></nav>
+  <nav class="ways-in" aria-label="On this page"><a class="write more-films" href="#jacket">Eight more films</a><a class="write" href="#contact">Write to me</a></nav>
 </header>
 
 <main id="main">
@@ -406,6 +414,15 @@ noscript video{width:100%;height:auto;aspect-ratio:9/16;opacity:1!important}
     <p class="mono">skincare, cartoon, 9&nbsp;s</p>
   </div>
 </article>
+
+<section class="wide" aria-labelledby="night-off">
+  <a href="night-off/">
+    <img src="media/night-off/poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Ruth, a night operator with a headset and a golden party hat, in a dark empty office with balloons">
+    <h2 id="night-off">Who answers the phone?</h2>
+    <p>New Year’s Eve, everyone is out dancing, and the night operator isn’t real.</p>
+    <p class="mono">phone assistant, film, 37&nbsp;s</p>
+  </a>
+</section>
 
 <section class="plain how" aria-labelledby="how">
   <h2 id="how">How one gets made</h2>
